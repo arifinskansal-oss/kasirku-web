@@ -1,4 +1,8 @@
-/* KasirKu v2.0.7 — logika kasir toko lokal (web standar murni).
+/* KasirKu v2.0.8 — logika kasir toko lokal (web standar murni).
+   v2.0.8 (30 Nov 2026, laporan ARIFIN: tombol ✕ di struk menutupi grid):
+   TOMBOL ✕ STRUK DIHAPUS — penutup struk kini hanya tombol "Tutup" di
+   bawah panel + tombol kembali + tab Kasir (jalur itu sudah ada sejak
+   v2.0.2). Tidak ada perubahan produk, harga, atau satuan apa pun.
    v2.0.7 (30 Nov 2026, laporan ARIFIN: ketuk "0,5 Liter" tidak masuk keranjang):
    PANEL JUMLAH — tombol cepat kini LANGSUNG menambah ke keranjang (dulu
    hanya mengisi kotak jumlah, produk baru masuk bila ketuk "Masukkan ke
@@ -1625,7 +1629,7 @@
      TANPA ?auth=, TANPA secret (secret TIDAK PERNAH masuk aplikasi).
      Mengembalikan Promise berisi isi node {versi, vc, tautan} atau
      null bila node tidak ada / fetch gagal / tidak ada internet. */
-  var VERSI_KODE = 43;   /* HARUS sama dengan versionCode AndroidManifest */
+  var VERSI_KODE = 44;   /* HARUS sama dengan versionCode AndroidManifest */
   var LINK_UPDATE = "https://lynk.id/immangarif/4dvo1rqp7r3v"; /* listing gratis */
   var KEY_UPDATE_TERAKHIR = "kasirku_update_terakhir_v1"; /* tanggal YYYY-MM-DD terakhir dialog tampil */
   function bacaInfoVersi(dbUrl, fetchFn) {
@@ -2708,10 +2712,10 @@
       for (var k = 0; k < kontrol.length; k++) sasaran.push(kontrol[k]);
     }
     /* v2.0.2 — tombol panel struk bila panel terbuka (bug ARIFIN 30 Nov:
-       ia terjebak di struk; mic tidak boleh menutupi WA/Cetak/Tutup/✕). */
+       ia terjebak di struk; mic tidak boleh menutupi WA/Cetak/Tutup). */
     var panelStruk = el("panel-struk");
     if (panelStruk && panelStruk.style.display === "block" && panelStruk.querySelectorAll) {
-      var tombolStruk = panelStruk.querySelectorAll(".btn, .btn-tutup-x");
+      var tombolStruk = panelStruk.querySelectorAll(".btn");
       for (var q = 0; q < tombolStruk.length; q++) sasaran.push(tombolStruk[q]);
     }
     for (var percobaan = 0; percobaan < 5; percobaan++) {
@@ -3874,7 +3878,7 @@
      daftar peringatan. Teks singkat: nama + sisa stok, maks 3 nama
      lalu "dan N lagi". Tampil sebagai SATU BARIS TIPIS di dalam panel
      struk (bukan dialog besar, bukan overlay) — tidak menutupi tile,
-     tidak menghalangi ✕/Tutup. */
+     tidak menghalangi Tutup. */
   function stokMenipisSesudahJual(items) {
     var daftar = [];
     items.forEach(function (it) {
@@ -3897,7 +3901,7 @@
   }
   /* v2.0.2 — tutup panel struk (bug ARIFIN 30 Nov: ia terjebak, tombol
      Tutup di bawah lipatan). SATU jalan keluar dipakai semua jalur:
-     tombol Tutup, tombol ✕, tab Kasir, tombol kembali. Sesudah ditutup
+     tombol Tutup, tab Kasir, tombol kembali. Sesudah ditutup
      kasir kembali ke tampilan awal yang bersih: keranjang kosong +
      sembunyi, kolom bayar direset. */
   function tutupStruk() {
@@ -3928,7 +3932,7 @@
     tutupPanelJumlah();
     el("struk-teks").textContent = L.teksStruk(trx, namaWarungTampil());
     /* v2.0.4 — baris tipis peringatan stok (bila ada): tepat di bawah
-       kepala panel, tidak menghalangi ✕/Tutup, tidak menutupi tile. */
+       kepala panel, tidak menghalangi Tutup, tidak menutupi tile. */
     var w = el("struk-stok-menipis");
     if (w) {
       var teks = teksPeringatanStok(menipis || []);
@@ -3936,7 +3940,7 @@
       w.style.display = teks ? "" : "none";
     }
     el("panel-struk").style.display = "block";
-    /* v2.0.2 — panel digulir dari atas (kepala + ✕ kelihatan dulu);
+    /* v2.0.2 — panel digulir dari atas (kepala kelihatan dulu);
        grid menciut ke strip supaya panel dapat ruang; mic menjauh
        dari tombol struk. */
     var p = el("panel-struk");
@@ -5824,10 +5828,10 @@
     el("btn-kirim-wa").addEventListener("click", kirimStrukWa);
     /* v1.4 — cetak struk sesudah bayar (Bluetooth bila ada, bila tidak dialog print sistem) */
     el("btn-cetak-struk").addEventListener("click", cetakStrukTerakhir);
-    /* v2.0.2 — keluar struk: tombol Tutup di bawah + tombol ✕ di kepala
-       panel (selalu kelihatan) — keduanya lewat tutupStruk() yang sama. */
+    /* v2.0.2 — keluar struk: tombol Tutup di bawah panel lewat
+       tutupStruk() yang sama. v2.0.8 — tombol ✕ di kepala panel
+       DIHAPUS; tombol kembali + tab Kasir tetap menutup struk. */
     el("btn-tutup-struk").addEventListener("click", tutupStruk);
-    el("btn-tutup-struk-x").addEventListener("click", tutupStruk);
     el("bayar").addEventListener("input", function () { formatInputUang(this); renderKeranjang(); });
     /* v2.0.2 — kolom Kode Promo di keranjang: cocok = potongan langsung
        diterapkan (Total berkurang saat mengetik); tidak cocok = toast

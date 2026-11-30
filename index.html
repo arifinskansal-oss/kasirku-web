@@ -368,14 +368,14 @@
   .struk-stok-menipis { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 8px; margin: 6px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* v2.0.2 — panel struk BISA DIGULIR di dalam tab (bug ARIFIN 30 Nov:
      tombol Tutup di bawah lipatan, ia terjebak di struk): panel mengembang
-     + gulir sendiri sampai Tutup; kepala panel menempel di atas (sticky)
-     supaya tombol tutup ✕ SELALU kelihatan; saat struk terbuka grid
-     menciut ke strip 120px supaya panel dapat ruang. */
+     + gulir sendiri sampai Tutup; kepala panel menempel di atas (sticky);
+     saat struk terbuka grid menciut ke strip 120px supaya panel dapat
+     ruang. v2.0.8 — tombol ✕ di kepala panel DIHAPUS (menutupi grid di
+     belakangnya); satu-satunya penutup di panel adalah tombol Tutup. */
   #panel-struk { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
   #tab-kasir.ada-struk #grid-kasir { flex: 0 0 120px; }
   .struk-kepala { position: sticky; top: 0; z-index: 2; background: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 4px; }
   .struk-kepala h2 { margin: 0; }
-  .btn-tutup-x { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--garis); background: #fff; font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer; }
   .pengaturan-opsi label { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--teks); margin: 0; padding: 12px 4px; border-bottom: 1px solid var(--garis); cursor: pointer; }
   .pengaturan-opsi input { width: auto; accent-color: var(--hijau); }
   /* v2.0.2 — Pengaturan gaya WhatsApp: daftar menu rapi (ikon + judul +
@@ -548,12 +548,11 @@
     <div class="kartu" id="panel-struk" style="display:none">
       <div class="struk-kepala">
         <h2 style="margin:0">Struk tersimpan ✅</h2>
-        <button id="btn-tutup-struk-x" class="btn-tutup-x" aria-label="Tutup struk">✕</button>
       </div>
       <!-- v2.0.4 — PERINGATAN STOK MENIPIS, TIPIS (perintah ARIFIN 30 Nov 2026,
            "tidak ada peringatan stok kamu sisa satu"): SATU BARIS TIPIS di
            dalam panel struk, tepat di bawah kepala panel — tidak menutupi
-           tile produk sama sekali, tidak menghalangi ✕/Tutup. Tampil hanya
+           tile produk sama sekali, tidak menghalangi Tutup. Tampil hanya
            bila ada produk yang baru dijual dan stoknya kini <= batas
            menipis (atau habis); teks singkat: nama + sisa stok. -->
       <div id="struk-stok-menipis" class="struk-stok-menipis" style="display:none"></div>
