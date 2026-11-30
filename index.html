@@ -15,7 +15,7 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root { --hijau: #0D9488; --hijau-tua: #0F766E; --hijau-muda: #CCFBF1; --amber: #F59E0B; --merah: #DC2626; --teks: #1F2937; --abu: #6B7280; --garis: #E5E7EB; --latar: #F3F4F6; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--latar); color: var(--teks); padding-bottom: 76px; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--latar); color: var(--teks); padding-bottom: 68px; }
   header { background: linear-gradient(135deg, #10B981, var(--hijau)); color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
   header .logo { width: 44px; height: 44px; flex: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
   header h1 { font-size: 20px; line-height: 1.1; }
@@ -23,8 +23,18 @@
   main { padding: 12px; max-width: 640px; margin: 0 auto; }
   .tab { display: none; }
   .tab.aktif { display: block; }
-  h2 { font-size: 17px; margin: 6px 2px 10px; }
-  input, select { width: 100%; padding: 11px 12px; font-size: 16px; border: 1px solid var(--garis); border-radius: 10px; background: #fff; }
+  h2 { font-size: 18px; margin: 6px 2px 10px; }
+  /* v1.9.2 (perintah ARIFIN 27 Nov 13:11): kolom diperbesar — padding
+     vertikal 15px, huruf 18px, garis 2px — supaya gampang diketuk +
+     gampang dibaca (pengguna utama usia 30-40an ke atas). Berlaku
+     semua tab + dialog lewat aturan bersama ini; tinggi total
+     ±56px (dari ±44px). scroll-margin 84px: nearest TIDAK boleh
+     mendaratkan kolom di tepi viewport — nav bawah (fixed, ±76px)
+     dan header (sticky, ±72px) menutupi tepi; tanpa margin ini
+     kolom yang digulir ke tepi bawah berakhir DI BALIK nav
+     (terbukti di tangkapan QC 02: label minstok terpotong, kolom
+     tak terlihat walau rect-nya "di dalam viewport"). */
+  input, select { width: 100%; padding: 15px 14px; font-size: 18px; border: 2px solid var(--garis); border-radius: 10px; background: #fff; scroll-margin-top: 84px; scroll-margin-bottom: 84px; }
   input:focus { outline: 2px solid var(--hijau); border-color: transparent; }
   label { display: block; font-size: 13px; color: var(--abu); margin: 10px 2px 4px; }
   .kartu { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
@@ -34,12 +44,12 @@
   .pi-nama { display: block; font-weight: 700; font-size: 15px; }
   .pi-harga { display: block; color: var(--hijau-tua); font-weight: 700; margin-top: 2px; }
   .pi-stok { display: block; font-size: 12px; color: var(--abu); margin-top: 2px; }
-  .pi-stok.menipis { color: var(--merah); font-weight: 700; }
+  .pi-stok.menipis { color: var(--merah); font-weight: 700; animation: denyutMenipisTeks 1.5s ease-in-out infinite; }
   .kosong { color: var(--abu); text-align: center; padding: 18px 8px; font-size: 14px; }
   .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--garis); }
   .cart-item:last-child { border-bottom: none; }
-  .ci-info b { display: block; font-size: 14px; }
-  .ci-info span { font-size: 13px; color: var(--abu); }
+  .ci-info b { display: block; font-size: 15px; }
+  .ci-info span { font-size: 14px; color: var(--abu); }
   .ci-aksi { display: flex; align-items: center; gap: 6px; flex: none; }
   .ci-aksi button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--garis); background: #fff; font-size: 17px; cursor: pointer; }
   .ci-aksi button.hapus { color: var(--merah); }
@@ -53,8 +63,7 @@
   .btn-utama { background: var(--hijau); color: #fff; }
   .btn-utama:disabled { background: #9CA3AF; cursor: not-allowed; }
   .btn-garis { background: #fff; color: var(--teks); border: 1px solid var(--garis); }
-  .btn-scan-besar { padding: 16px; font-size: 19px; margin-top: 0; }
-  .total-besar { background: linear-gradient(135deg, #10B981, var(--hijau)); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 22px; font-weight: 800; text-align: center; margin-top: 10px; }
+  .btn-scan-besar { padding: 14px; font-size: 16px; margin-top: 0; }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
   .form-grid .lebar { grid-column: 1 / -1; }
   details.lanjutan { margin-top: 12px; border: 1px dashed var(--garis); border-radius: 10px; padding: 8px 10px; }
@@ -62,7 +71,7 @@
   .produk-kartu { display: flex; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--garis); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; }
   .pk-info b { display: block; font-size: 15px; }
   .pk-info span { display: block; font-size: 13px; color: var(--abu); margin-top: 2px; }
-  .pk-stok.menipis { color: var(--merah); font-weight: 700; }
+  .pk-stok.menipis { color: var(--merah); font-weight: 700; animation: denyutMenipisTeks 1.5s ease-in-out infinite; }
   .pk-stok.habis { color: var(--merah); font-weight: 700; animation: denyutHabis 1.2s ease-in-out infinite; }
   .pk-aksi { display: flex; flex-direction: column; gap: 6px; flex: none; }
   .pk-aksi button { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--garis); background: #fff; font-size: 13px; cursor: pointer; }
@@ -89,11 +98,51 @@
   .baris-scan { display: flex; gap: 8px; }
   .baris-scan input { flex: 1; }
   .baris-scan button { flex: none; width: auto; padding: 11px 14px; margin-top: 0; font-size: 15px; }
+  /* v1.8.6 — SATU mic mengambang (ganti 4 tombol mic tetap v1.8.5):
+     bulat hijau 56px, fixed pojok kanan bawah, selalu kelihatan di
+     semua tab. bottom 140px (bukan 90px): tombol nempel "Simpan
+     Produk" / "Lihat Keranjang" menempel di bottom:76px setinggi
+     ±48px (zona 76–124px) — mic di 90px akan menutupinya; 140px
+     memberi jarak ±16px di atasnya. z-index 40: di atas konten, nav
+     (10) dan toast (20), di bawah modal (50+).
+     v1.9.1 (perintah ARIFIN 27 Nov 09:09): mic SELALU tampil —
+     aturan sembunyi saat keyboard buka DIHAPUS — dan 90% terlihat
+     (opacity: 0.9) supaya tidak menghalangi isi; saat sedang
+     mendengarkan (.mendengarkan) opacity penuh (1) supaya status
+     merahnya kebaca. v1.9.2 (koreksi ARIFIN 27 Nov 13:11): 0.1 di
+     v1.9.1 KELIRU — "transparan 90%" maksudnya 90% TERLIHAT, bukan
+     90% tembus pandang (bukti video uji HP: mic nyaris tak terlihat
+     menimpa dropdown Satuan); opacity dibetulkan 0.1 -> 0.9.
+     v1.9.3 (perintah ARIFIN 27 Nov 16:01): transparansi + tampil/
+     sembunyi mic diatur di Pengaturan (JS mengganti kelas mic-op-*
+     dan display) — kelas di bawah ini HARUS di atas aturan
+     .mendengarkan supaya saat mendengarkan tetap opacity 1. */
+  .tombol-mic { width: 56px; height: 56px; border: none; border-radius: 50%; background: var(--hijau); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+  .tombol-mic:active { background: var(--hijau-tua); }
+  .tombol-mic svg { width: 28px; height: 28px; display: block; }
+  .mic-mengambang { position: fixed; right: 16px; bottom: 140px; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,.25); opacity: 0.9; touch-action: none; }
+  /* v2.0.0 (perintah ARIFIN 30 Nov 2026): mic BISA DISERET — posisi
+     disimpan JS (left/top inline); touch-action none supaya seret
+     jari tidak diganggu gulir browser. */
+  .mic-mengambang.mic-op-1 { opacity: 1; }
+  .mic-mengambang.mic-op-09 { opacity: 0.9; }
+  .mic-mengambang.mic-op-05 { opacity: 0.5; }
+  .mic-mengambang.mic-op-01 { opacity: 0.1; }
+  .tombol-mic.mendengarkan { background: var(--merah); opacity: 1; }
   /* v1.8.4 — perapian form produk: keterangan kecil, tombol sebaris, simpan nempel */
   .keterangan { font-size: 12px; color: var(--abu); margin: 2px 2px 0; }
   .baris-tombol { display: flex; gap: 8px; margin-top: 8px; }
   .baris-tombol button { flex: 1; margin-top: 0; }
   .simpan-nempel { position: sticky; bottom: 76px; z-index: 5; }
+  /* v1.9.0 — KETUK-GULIR (bukti foto uji HP v1.8.8): selama keyboard
+     buka (body.keyboard-buka, ditandai JS saat kolom ketik fokus),
+     tombol nempel jadi statis — ikut mengalir dengan konten, tidak
+     lagi menempel di bawah viewport yang menyusut dan menutupi kolom
+     di bawah kolom yang difokuskan. v1.9.1 (perintah ARIFIN 27 Nov
+     09:09): mic TIDAK lagi disembunyikan saat keyboard buka — mic
+     selalu tampil, 90% terlihat (opacity: 0.9, koreksi v1.9.2 atas
+     tafsiran 0.1) — aturan sembunyi mic saat keyboard buka DIHAPUS. */
+  body.keyboard-buka .simpan-nempel { position: static; }
   #scan-modal { display: none; position: fixed; left: 0; right: 0; top: 0; bottom: 0; background: rgba(0,0,0,.85); z-index: 50; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
   #scan-reader { width: 100%; max-width: 420px; background: #000; border-radius: 12px; overflow: hidden; }
   #scan-reader video { width: 100% !important; }
@@ -117,30 +166,220 @@
   #panel-jumlah { display: none; border: 2px solid var(--hijau); }
   #panel-jumlah h2 { margin-top: 0; }
   .jml-harga { font-size: 18px; font-weight: 800; color: var(--hijau-tua); margin: 2px 0 6px; }
-  .chip-baris { display: flex; gap: 8px; margin: 8px 0 4px; }
-  .chip { flex: 1; padding: 11px 4px; font-size: 15px; font-weight: 700; border-radius: 10px; border: 1px solid var(--hijau); background: var(--hijau-muda); color: var(--hijau-tua); cursor: pointer; }
+  .chip-baris { display: flex; gap: 8px; margin: 6px 0 4px; }
+  .chip { flex: 1; padding: 9px 4px; font-size: 15px; font-weight: 700; border-radius: 10px; border: 1px solid #D1D5DB; background: #E5E7EB; color: #374151; cursor: pointer; }
   .chip:active { background: var(--hijau); color: #fff; }
-  .chip-aktif { background: var(--hijau); color: #fff; }
-  #pilih-kategori .chip { flex: none; padding: 11px 16px; }
+  .chip-aktif { background: var(--hijau); color: #fff; border-color: var(--hijau); }
+  /* v2.0.1 — tombol metode bayar di keranjang (Tunai/QRIS): yang tidak
+     aktif garis tepi pucat + latar mint sangat pucat, seperti di gambar
+     referensi ARIFIN 30 Nov 2026; yang aktif teal penuh (chip-aktif). */
+  #bayar-metode .chip:not(.chip-aktif) { background: #F0FDFA; border-color: #99F6E4; color: var(--hijau-tua); }
   header .logo-img { width: 44px; height: 44px; flex: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
   header .spacer { flex: 1; }
   header .btn-gear { background: rgba(255,255,255,.2); color: #fff; border: none; border-radius: 10px; width: 40px; height: 40px; font-size: 20px; cursor: pointer; flex: none; }
-  .grid-judul { font-size: 14px; color: var(--abu); margin: 14px 2px 8px; }
-  .grid-pilih { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .tile { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--garis); border-radius: 12px; padding: 12px; cursor: pointer; min-height: 76px; }
+  .grid-judul { font-size: 18px; font-weight: 700; color: var(--teks); margin: 6px 2px 4px; }
+  .grid-pilih { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  /* v2.0.1 — LAYAR KASIR SATU LAYAR (koreksi ARIFIN 30 Nov 2026, gambar
+     referensi): grid 2 kolom × 3 baris tile KOTAK (bukan 2 kolom ×
+     ±1 baris seperti v2.0.0). Keranjang SEMBUNYI di tampilan awal —
+     grid mengembang mengisi ruang, 3 baris penuh terlihat; sesudah
+     produk dipilih/scan, keranjang muncul di bawah grid (max-height
+     32vh, gulir sendiri) dan hilang lagi sesudah bayar. Bar Total
+     hijau v2.0.0 DIHAPUS (tidak ada di gambar referensi, dobel
+     dengan baris Total di dalam keranjang) — Total dibaca di dalam
+     keranjang. Tab jadi flex kolom setinggi viewport (header ±72px
+     + nav fixed ±61px + padding main 24px + padding bawah body 68px
+     = 164px + spanduk trial bila tampil ±40px: perlu gulir sedikit). */
+  #tab-kasir.aktif { display: flex; flex-direction: column; height: calc(100vh - 164px); height: calc(100dvh - 164px); }
+  #tab-kasir .baris-cari-kasir, #tab-kasir .grid-judul { flex: none; }
+  #kasir-kategori { flex: none; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scroll-behavior: smooth; scrollbar-width: none; }
+  #kasir-kategori::-webkit-scrollbar { display: none; }
+  /* GULIR HALUS (tambahan ARIFIN 30 Nov 18:27 + v2.0.1 "tambah mulus"):
+     momentum sentuh + rantai gulir ditahan di dalam area + gulir
+     programatik halus + touch-action pan-y (browser tidak menunggu
+     keputusan gestur) + will-change scroll-position. */
+  #grid-kasir { flex: 1 1 auto; min-height: 120px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scroll-behavior: smooth; touch-action: pan-y; will-change: scroll-position; }
+  /* v2.0.4 — LAYAR PRODUK + HALAMAN TRANSAKSI (SATU LAYAR SATU URUSAN):
+     #layar-produk = grid penuh; #layar-transaksi = halaman bayar penuh
+     (kepala + isi bergulir + tombol Simpan nempel di bawah). Hanya satu
+     yang tampil dalam satu waktu; bolak-balik tidak menyentuh keranjang. */
+  #layar-produk { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  #layar-transaksi { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  #transaksi-isi { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scroll-behavior: smooth; touch-action: pan-y; }
+  .transaksi-kepala { flex: none; display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .transaksi-kepala h2 { margin: 0; flex: 1; }
+  #btn-kembali-produk { flex: none; width: auto; margin-top: 0; padding: 10px 14px; }
+  #kartu-transaksi { background: var(--hijau-muda); margin-bottom: 8px; }
+  #kartu-transaksi .ringkas.total b { font-size: 22px; }
+  #kartu-transaksi #bayar { font-size: 18px; padding: 14px; }
+  .transaksi-bawah { flex: none; padding-top: 4px; }
+  .transaksi-bawah #btn-simpan { width: 100%; height: 56px; font-size: 18px; margin-top: 0; }
+  .transaksi-bawah #btn-bersihkan { width: 100%; margin-top: 8px; }
+  /* Bar bayar sembunyi saat halaman transaksi terbuka (bar hanya milik layar produk). */
+  #tab-kasir.ada-transaksi #bar-bayar { display: none; }
+  /* v2.0.2 — UKURAN KOLOM PRODUK (perintah ARIFIN 30 Nov 2026,
+     "kolomnya masih besar" + "fitur memperkecil/memperbesar kolom"):
+     tiga ukuran, diatur di Pengaturan > Ukuran Kolom Produk, bawaan
+     Sedang (v2.0.4 — dulu Kecil; ARIFIN: tile kecil-kecil banget, samakan
+     yang di kafe-kafe). Kelas ukuran dipasang di #tab-kasir supaya grid
+     + judul ikut menyesuaikan. Tile tetap persegi 1:1 di semua ukuran.
+     Kecil = 3 kolom, tile ringkas (nama/harga 13px, stepper 26px),
+     judul "Produk" disembunyikan (hemat ruang). Sedang = ukuran v2.0.1
+     (2 kolom, tanpa aturan tambahan, stepper 30px). Besar = 2 kolom
+     dengan isi diperbesar (nama/harga 17px, stepper 34px) — lebar tile
+     terikat lebar layar, jadi yang membesar isinya, bukan jumlah kolom.
+     v2.0.5 — tombol + di tile DIHAPUS; stepper − jumlah + hanya muncul
+     sesudah produk ada di keranjang, di baris bawah tile (di bawah
+     gambar, sebaris dengan harga). */
+  #tab-kasir.ukuran-kecil .grid-pilih { grid-template-columns: repeat(3, 1fr); }
+  #tab-kasir.ukuran-kecil .grid-judul { display: none; }
+  #tab-kasir.ukuran-kecil .tile { padding: 6px; border-radius: 10px; contain-intrinsic-size: 118px; }
+  #tab-kasir.ukuran-kecil .tile-nama { font-size: 13px; }
+  #tab-kasir.ukuran-kecil .tile-harga { font-size: 13px; }
+  #tab-kasir.ukuran-kecil .tile-harga-baris { min-height: 26px; }
+  #tab-kasir.ukuran-kecil .tile-stok { font-size: 11px; }
+  #tab-kasir.ukuran-kecil .tile-foto-kosong { font-size: 22px; }
+  #tab-kasir.ukuran-kecil .tile-stepper button { width: 26px; height: 26px; font-size: 15px; line-height: 26px; }
+  #tab-kasir.ukuran-kecil .tile-qty { font-size: 13px; min-width: 18px; }
+  #tab-kasir.ukuran-besar .tile { padding: 10px; contain-intrinsic-size: 200px; }
+  #tab-kasir.ukuran-besar .tile-nama { font-size: 17px; }
+  #tab-kasir.ukuran-besar .tile-harga { font-size: 17px; }
+  #tab-kasir.ukuran-besar .tile-harga-baris { min-height: 34px; }
+  #tab-kasir.ukuran-besar .tile-stok { font-size: 13px; }
+  #tab-kasir.ukuran-besar .tile-foto-kosong { font-size: 36px; }
+  #tab-kasir.ukuran-besar .tile-stepper button { width: 34px; height: 34px; font-size: 20px; line-height: 34px; }
+  #tab-kasir.ukuran-besar .tile-qty { font-size: 16px; min-width: 24px; }
+  /* v2.0.2 — baris diskon kode promo di keranjang (hijau tua). */
+  .ringkas.promo span, .ringkas.promo b { color: var(--hijau-tua); }
+  /* v2.0.3 — BAR BAYAR NEMPEL (perintah ARIFIN 30 Nov 2026, video uji HP:
+     tombol Simpan di bawah keranjang tidak kelihatan — ketutup keyboard /
+     harus gulir dulu). Total + tombol Simpan BESAR (±56px) menyatu di satu
+     bar tetap di bawah tab Kasir, tepat di atas nav bawah; SELALU kelihatan
+     — tidak ikut gulir, tidak ketutup keyboard (adjustResize mengecilkan
+     viewport, bar fixed naik ke atas keyboard). Satu-satunya tombol Simpan
+     (yang di dalam keranjang DIHAPUS) supaya tidak dobel. Bar boleh
+     menutupi ujung bawah grid/keranjang saat gulir (ARIFIN setuju); isi
+     yang bergulir diberi padding-bawah supaya tetap bisa digulir penuh ke
+     atas bar. bottom: 61px = tinggi nav (diperbaiki live oleh aturBarBayar
+     di JS bila nav terukur beda). z-index 15: di atas konten + nav (10),
+     di bawah toast (20), mic (40), modal (50+). */
+  #bar-bayar { position: fixed; left: 0; right: 0; bottom: 61px; z-index: 15; background: #fff; border-top: 1px solid var(--garis); box-shadow: 0 -2px 10px rgba(0,0,0,.08); padding: 6px 12px; }
+  .bar-bayar-dalam { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  .bar-total { flex: 1 1 auto; min-width: 0; }
+  .bar-total-label { display: block; font-size: 12px; color: var(--abu); }
+  #bar-total { display: block; font-size: 22px; font-weight: 800; color: var(--teks); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #bar-bayar #btn-buka-transaksi { flex: none; width: auto; min-width: 180px; height: 56px; margin-top: 0; font-size: 17px; padding: 0 20px; }
+  /* Padding-bawah isi bergulir supaya butir terakhir bisa digulir penuh
+     ke atas bar (bar menutupi ±49px bawah tab). */
+  #grid-kasir, #panel-struk { padding-bottom: 76px; }
+  /* v2.0.2 — daftar kode promo di Pengaturan. */
+  .promo-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px solid var(--garis); font-size: 15px; }
+  .promo-item:last-child { border-bottom: none; }
+  .promo-item b { font-weight: 700; }
+  .promo-item .promo-diskon { color: var(--hijau-tua); font-weight: 700; white-space: nowrap; }
+  .promo-item button { flex: none; background: none; border: 1px solid var(--garis); border-radius: 8px; color: var(--merah); font-size: 14px; font-weight: 700; cursor: pointer; padding: 4px 10px; }
+  /* ANIMASI SUKSES (tambahan ARIFIN 30 Nov 18:27): overlay ringan
+     ±1 detik, tidak menghalangi — latar tidak menangkap ketuk
+     (pointer-events none) sehingga kasir bisa langsung jualan lagi;
+     hanya kartunya yang bisa diketuk untuk menutup lebih cepat. */
+  .anim-sukses { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .anim-sukses-kartu { pointer-events: auto; background: #fff; border-radius: 16px; padding: 22px 28px; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.25); animation: animSuksesMasuk .25s ease-out; }
+  .anim-centang { width: 72px; height: 72px; }
+  .anim-lingkaran { stroke: #10B981; stroke-width: 3; stroke-dasharray: 151; stroke-dashoffset: 151; animation: animCentangLingkaran .5s ease-out forwards; }
+  .anim-tanda { stroke: #10B981; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 36; stroke-dashoffset: 36; animation: animCentangTanda .3s .35s ease-out forwards; }
+  @keyframes animCentangLingkaran { to { stroke-dashoffset: 0; } }
+  @keyframes animCentangTanda { to { stroke-dashoffset: 0; } }
+  @keyframes animSuksesMasuk { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .anim-sukses-judul { font-size: 18px; font-weight: 800; color: var(--hijau-tua); margin-top: 10px; }
+  .anim-sukses-kembalian { font-size: 16px; font-weight: 700; margin-top: 6px; }
+  .anim-sukses-ketuk { font-size: 12px; color: var(--abu); margin-top: 10px; }
+  .baris-cari-kasir { display: flex; gap: 8px; align-items: stretch; }
+  .baris-cari-kasir #btn-scan { flex: none; width: auto; margin-top: 0; white-space: nowrap; }
+  .baris-cari-kasir input { flex: 1; min-width: 0; }
+  /* v2.0.1 — FONT STANDAR layar kasir (perintah ARIFIN 30 Nov 2026):
+     teks isi 16px di seluruh tab Kasir (cari, diskon, bayar, jumlah)
+     — menggantikan 18px bawaan input global di tab ini saja.
+     v2.0.3 — scroll-margin-bawah 140px: bar bayar (±68px) + nav (±61px)
+     + jarak — kolom yang difokuskan tidak boleh mendarat di balik bar. */
+  #tab-kasir input, #tab-kasir select { font-size: 16px; padding: 12px 14px; scroll-margin-bottom: 140px; }
+  #kasir-kategori .chip { flex: none; padding: 9px 16px; }
+  /* v2.0.1 — TILE KOTAK 2 KOLOM (koreksi ARIFIN 30 Nov 2026, gambar
+     referensi): tile SELALU persegi 1:1 (aspect-ratio), ada gambar
+     atau tidak — tanpa gambar tampil kotak placeholder mint dengan
+     ikon 📦. Foto mengisi sisa ruang tile (flex). Nama/harga/stok
+     satu baris + elipsis supaya tidak meluber. v2.0.5 — tombol +
+     lingkaran di pojok DIHAPUS (menutupi gambar); ketuk tile langsung
+     menambah ke keranjang, stepper − jumlah + muncul di baris bawah
+     tile hanya bila produk sudah di keranjang. */
+  .tile { display: flex; flex-direction: column; position: relative; width: 100%; text-align: left; background: #fff; border: 1px solid var(--garis); border-radius: 12px; padding: 8px; cursor: pointer; aspect-ratio: 1 / 1; overflow: hidden; content-visibility: auto; contain-intrinsic-size: 180px; }
   .tile:active { background: var(--hijau-muda); }
+  /* v2.0.4 — UMPAN TEKAN (perintah ARIFIN 30 Nov 2026: "animasi ketika
+     menekan tombol kurang"): tiap tombol/tile yang ditekan langsung
+     mengecil ±6% + sedikit gelap, minimal 150 ms (dipegang JS lewat
+     kelas .tekan) supaya ketuk cepat pun KELIHATAN — :active saja di
+     WebView sering tidak sempat tampil. Transisi di semua tombol/tile/
+     chip supaya perubahan skala + warnanya halus. */
+  button, .tile, .chip { transition: transform .08s ease, filter .08s ease, background-color .08s ease; }
+  .tekan { transform: scale(.94); filter: brightness(.94); }
+  .tile.tekan { background: var(--hijau-muda); }
+  .chip.tekan { background: var(--hijau); color: #fff; }
+  /* v2.0.4 — POP "+1" DI TILE: tiap produk masuk keranjang, angka +1
+     (atau +jumlah) muncul sebentar di sudut kanan atas tile lalu naik +
+     memudar — kasir melihat ketukannya terdaftar. v2.0.5 — dulu di atas
+     tombol + yang kini dihapus; kini di sudut kanan atas (di atas
+     gambar, sesaat saja, pointer-events none). */
+  .tile-pop { position: absolute; right: 8px; top: 8px; z-index: 3; background: var(--hijau); color: #fff; font-size: 14px; font-weight: 800; padding: 2px 9px; border-radius: 12px; pointer-events: none; box-shadow: 0 2px 6px rgba(0,0,0,.25); animation: tilePop .6s ease-out forwards; }
+  @keyframes tilePop { 0% { transform: scale(.6) translateY(4px); opacity: 0; } 25% { transform: scale(1.12) translateY(0); opacity: 1; } 100% { transform: scale(1) translateY(-8px); opacity: 0; } }
   /* v1.8.2 — tile stok habis berdenyut merah PELAN (1,2 dtk sekali, lembut, infinite). */
   @keyframes denyutHabis { 0%, 100% { border-color: #DC2626; opacity: 1; } 50% { border-color: rgba(220, 38, 38, .35); opacity: .7; } }
   .tile.habis { border: 2px solid var(--merah); animation: denyutHabis 1.2s ease-in-out infinite; }
   .tile.habis .tile-stok { color: var(--merah); font-weight: 700; }
-  .tile-nama { display: block; font-weight: 700; font-size: 15px; }
-  .tile-harga { display: block; color: var(--hijau-tua); font-weight: 700; margin-top: 4px; font-size: 14px; }
-  .tile-stok { display: block; font-size: 12px; color: var(--abu); margin-top: 2px; }
+  .tile-nama { display: block; flex: none; font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* v2.0.5 — baris harga + stepper: harga mengisi sisa lebar, stepper
+     − jumlah + duduk di kanan baris (di bawah gambar, tidak pernah
+     menutupi gambar); stepper HANYA ada bila produk sudah di keranjang.
+     flex:none di semua baris teks (nama, harga, stok): hanya FOTO yang
+     boleh mengecil (flex 1 1 auto) — tanpa ini, flex mengecilkan juga
+     baris teks (overflow:hidden membuat min-height otomatisnya 0)
+     sehingga huruf terpotong setengah saat foto asli (512px) masuk tile;
+     terbukti di QC Chrome v2.0.5: nama 8px + stok 6px di Kecil. */
+  .tile-harga-baris { display: flex; flex: none; align-items: center; gap: 6px; margin-top: 4px; min-height: 30px; }
+  .tile-harga { flex: 1 1 auto; min-width: 0; color: var(--hijau); font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile-stok { display: block; flex: none; font-size: 12px; color: var(--abu); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .chip-barcode { display: inline-block; background: var(--hijau-muda); color: var(--hijau-tua); font-weight: 700; font-size: 14px; border-radius: 16px; padding: 6px 6px 6px 12px; margin: 4px 4px 0 0; }
   .chip-barcode button { background: none; border: none; color: var(--merah); font-size: 16px; font-weight: 700; cursor: pointer; padding: 0 6px; }
   .struk-teks { white-space: pre-wrap; font-family: monospace; font-size: 14px; background: #F9FAFB; border: 1px solid var(--garis); border-radius: 10px; padding: 12px; margin: 8px 0; }
+  /* v2.0.4 — PERINGATAN STOK MENIPIS, TIPIS: satu baris ramping di dalam
+     panel struk (di bawah kepala panel, di atas teks struk) — merah muda,
+     teks singkat nama + sisa stok, satu baris (elipsis bila panjang). */
+  .struk-stok-menipis { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 8px; margin: 6px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* v2.0.2 — panel struk BISA DIGULIR di dalam tab (bug ARIFIN 30 Nov:
+     tombol Tutup di bawah lipatan, ia terjebak di struk): panel mengembang
+     + gulir sendiri sampai Tutup; kepala panel menempel di atas (sticky)
+     supaya tombol tutup ✕ SELALU kelihatan; saat struk terbuka grid
+     menciut ke strip 120px supaya panel dapat ruang. */
+  #panel-struk { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  #tab-kasir.ada-struk #grid-kasir { flex: 0 0 120px; }
+  .struk-kepala { position: sticky; top: 0; z-index: 2; background: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 4px; }
+  .struk-kepala h2 { margin: 0; }
+  .btn-tutup-x { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--garis); background: #fff; font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer; }
   .pengaturan-opsi label { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--teks); margin: 0; padding: 12px 4px; border-bottom: 1px solid var(--garis); cursor: pointer; }
   .pengaturan-opsi input { width: auto; accent-color: var(--hijau); }
+  /* v2.0.2 — Pengaturan gaya WhatsApp: daftar menu rapi (ikon + judul +
+     subjudul singkat) dikelompokkan per bagian; ketuk baris -> halaman
+     detailnya. Palet tetap netral (putih/abu-abu muda, aksen teal). */
+  .pengaturan-grup { font-size: 13px; font-weight: 700; color: var(--abu); margin: 18px 4px 6px; }
+  .pengaturan-grup:first-of-type { margin-top: 4px; }
+  .pengaturan-kelompok { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.06); overflow: hidden; }
+  .pengaturan-baris { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: #fff; border: none; border-bottom: 1px solid var(--garis); padding: 12px 10px; cursor: pointer; font: inherit; }
+  .pengaturan-baris:last-child { border-bottom: none; }
+  .pengaturan-baris:active { background: var(--hijau-muda); }
+  .pengaturan-ikon { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--hijau-muda); color: var(--hijau-tua); font-size: 20px; display: flex; align-items: center; justify-content: center; }
+  .pengaturan-teks { flex: 1 1 auto; min-width: 0; }
+  .pengaturan-judul { display: block; font-size: 16px; font-weight: 700; }
+  .pengaturan-sub { display: block; font-size: 13px; color: var(--abu); margin-top: 2px; }
+  .pengaturan-panah { flex: none; color: var(--abu); font-size: 20px; font-weight: 700; }
+  .pengaturan-kembali { display: block; background: none; border: none; color: var(--hijau-tua); font-size: 16px; font-weight: 700; padding: 8px 4px; margin-bottom: 8px; cursor: pointer; font: inherit; }
   /* v1.4 — banner trial + layar kunci */
   /* v1.7.3 — spanduk trial adalah tombol (bisa diketuk ke kolom kode). */
   #trial-banner { display: block; width: 100%; border: none; font: inherit; cursor: pointer; background: #FEF3C7; color: #92400E; font-size: 13px; text-align: center; padding: 8px 12px; }
@@ -154,13 +393,27 @@
   .kunci-beli { background: var(--hijau); color: #fff; }
   .kunci-email { background: #fff; color: var(--teks); border: 1px solid var(--garis); }
   /* v1.4 — foto produk */
-  .tile-foto { width: 100%; height: 72px; object-fit: cover; border-radius: 8px; margin-bottom: 6px; display: block; }
+  .tile-foto { width: 100%; flex: 1 1 auto; min-height: 0; height: auto; object-fit: cover; border-radius: 8px; margin-bottom: 6px; display: block; }
+  .tile-foto-kosong { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; background: var(--hijau-muda); color: var(--hijau-tua); font-size: 28px; border-radius: 8px; margin-bottom: 6px; }
+  /* v2.0.5 — STEPPER DI BARIS BAWAH TILE (menggantikan tombol + ala
+     kafe v2.0.4 yang DIHAPUS karena menutupi gambar): stepper duduk
+     dalam alur baris harga (position static), bukan overlay absolut;
+     gambar produk tidak pernah tertutup kontrol apa pun. */
+  .tile-stepper { flex: none; display: inline-flex; align-items: center; gap: 2px; background: var(--hijau); border-radius: 20px; padding: 2px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  .tile-stepper button { width: 30px; height: 30px; border: none; border-radius: 50%; background: #fff; color: var(--hijau-tua); font-size: 18px; font-weight: 800; line-height: 30px; text-align: center; cursor: pointer; padding: 0; margin-top: 0; }
+  .tile-qty { min-width: 22px; text-align: center; color: #fff; font-weight: 800; font-size: 15px; }
   .ci-foto { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; flex: none; }
   .pk-foto { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; flex: none; }
   .produk-kartu { align-items: flex-start; }
-  /* v1.5 — tile stok menipis (merah) + spinner loading printer + baris rekap */
-  .tile.menipis { border: 2px solid var(--merah); }
-  .tile.menipis .tile-stok { color: var(--merah); font-weight: 700; }
+  /* v1.5 — tile stok menipis (merah) + spinner loading printer + baris rekap
+     v2.0.2 — menipis ikut berdenyut LEMBUT (1,5 dtk: garis tepi + teks stok),
+     beda dari habis (1,2 dtk, tile ikut meredup) supaya keduanya tetap bisa
+     dibedakan. Hanya opacity/border-color — tanpa properti layout — supaya
+     gulir tetap mulus. */
+  @keyframes denyutMenipis { 0%, 100% { border-color: #DC2626; } 50% { border-color: rgba(220, 38, 38, .45); } }
+  @keyframes denyutMenipisTeks { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+  .tile.menipis { border: 2px solid var(--merah); animation: denyutMenipis 1.5s ease-in-out infinite; }
+  .tile.menipis .tile-stok { color: var(--merah); font-weight: 700; animation: denyutMenipisTeks 1.5s ease-in-out infinite; }
   .spinner { width: 22px; height: 22px; border: 3px solid var(--garis); border-top-color: var(--hijau); border-radius: 50%; animation: putar .8s linear infinite; flex: none; }
   @keyframes putar { to { transform: rotate(360deg); } }
   #printer-loading { display: none; align-items: center; gap: 10px; font-size: 14px; color: var(--abu); margin: 8px 0; }
@@ -206,27 +459,23 @@
   /* v1.7.6 — TATA LETAK TABLET OTOMATIS (lebar layar >= 768px).
      Di HP layar kecil TIDAK ADA perubahan: aturan dasar di atas tetap
      berlaku apa adanya. Di tablet: konten melebar (main 960px), grid
-     Pilih Produk 3 kolom, tab Kasir 2 kolom (kiri keranjang + subtotal
-     + total, kanan diskon/bayar/kembalian/tombol), dialog/modal melebar
-     (560px). Urutan DOM TIDAK diubah — penempatan kolom murni lewat
+     produk tetap 2 kolom (koreksi ARIFIN 30 Nov 2026: '3 kolom'
+     dicabut — 2 kolom, 3 baris ke bawah), tab Kasir 2 kolom (kiri
+     keranjang + subtotal + total, kanan metode bayar + bersihkan;
+     panel bayar terpisah satu kolom), dialog/modal melebar (560px).
+     Urutan DOM TIDAK diubah — penempatan kolom murni lewat
      grid-column; logika JS (termasuk gulir #btn-simpan saat fokus
      #bayar/#diskon, v1.6) tidak berubah. */
   @media screen and (min-width: 768px) {
     main { max-width: 960px; }
-    .grid-pilih { grid-template-columns: 1fr 1fr 1fr; }
-    #kartu-keranjang { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; align-items: start; }
-    #kartu-keranjang > h2, #kartu-keranjang > #keranjang,
-    #kartu-keranjang > .ringkas:nth-of-type(4),
-    #kartu-keranjang > .ringkas:nth-of-type(5) { grid-column: 1; }
-    #kartu-keranjang > #bayar-metode, #kartu-keranjang > #area-qris,
-    #kartu-keranjang > label, #kartu-keranjang > input,
-    #kartu-keranjang > .ringkas:nth-of-type(6),
-    #kartu-keranjang > #btn-simpan, #kartu-keranjang > #btn-bersihkan { grid-column: 2; }
+    .grid-pilih { grid-template-columns: 1fr 1fr; }
     #layar-kunci .kunci-kartu, #layar-sambutan .kunci-kartu,
     #cetak-modal .kunci-kartu, #dlg-latar .kunci-kartu,
     #hapus-latar .kunci-kartu, #cadangan-latar .kunci-kartu,
     #update-latar .kunci-kartu, #cetak-pilih-latar .kunci-kartu, #keluar-latar .kunci-kartu { max-width: 560px; }
     #scan-reader, #btn-flash, #btn-tutup-scan { max-width: 560px; }
+    /* v2.0.3 — bar bayar selebar konten tablet (main 960px). */
+    .bar-bayar-dalam { max-width: 960px; }
   }
   @media print {
     body * { visibility: hidden; }
@@ -250,8 +499,8 @@
 </head>
 <body>
 <header>
-  <img class="logo-img" src="icon-192.png" alt="KasirKu">
-  <div><h1>KasirKu</h1><p>Hitung cepat, jualan tenang.</p></div>
+  <img class="logo-img" id="logo-depan" src="icon-192.png" alt="KasirKu">
+  <div><h1 id="judul-warung">KasirKu</h1><p>Hitung cepat, jualan tenang.</p></div>
   <div class="spacer"></div>
   <button id="btn-pengaturan" class="btn-gear" aria-label="Pengaturan">⚙️</button>
 </header>
@@ -259,9 +508,14 @@
 
 <main>
   <section id="tab-kasir" class="tab aktif">
-    <button id="btn-scan" class="btn btn-utama btn-scan-besar">📷 Scan Barcode</button>
-    <button id="btn-pilih-produk" class="btn btn-garis" style="font-size:17px">🛒 Pilih Produk (ketuk nama)</button>
-    <div class="total-besar" id="total-besar">Total: Rp0</div>
+    <div id="layar-produk">
+    <div class="baris-cari-kasir">
+      <button id="btn-scan" class="btn btn-utama btn-scan-besar">📷 Scan Barcode</button>
+      <input id="cari-kasir" type="search" placeholder="Cari produk..." autocomplete="off" aria-label="Cari produk">
+    </div>
+    <div class="chip-baris" id="kasir-kategori"></div>
+    <h3 class="grid-judul" id="judul-produk">Produk</h3>
+    <div id="grid-kasir"></div>
     <div class="kartu" id="panel-sambung" style="display:none">
       <h2 style="margin-top:0">Barcode baru: <span id="sambung-kode"></span></h2>
       <p style="font-size:14px;color:var(--abu)">Barcode ini belum terdaftar. Sambungkan ke produk yang sudah ada, atau buat produk baru — jangan bikin duplikat.</p>
@@ -279,7 +533,17 @@
       <button id="btn-jml-batal" class="btn btn-garis">Batal</button>
     </div>
     <div class="kartu" id="panel-struk" style="display:none">
-      <h2 style="margin-top:0">Struk tersimpan ✅</h2>
+      <div class="struk-kepala">
+        <h2 style="margin:0">Struk tersimpan ✅</h2>
+        <button id="btn-tutup-struk-x" class="btn-tutup-x" aria-label="Tutup struk">✕</button>
+      </div>
+      <!-- v2.0.4 — PERINGATAN STOK MENIPIS, TIPIS (perintah ARIFIN 30 Nov 2026,
+           "tidak ada peringatan stok kamu sisa satu"): SATU BARIS TIPIS di
+           dalam panel struk, tepat di bawah kepala panel — tidak menutupi
+           tile produk sama sekali, tidak menghalangi ✕/Tutup. Tampil hanya
+           bila ada produk yang baru dijual dan stoknya kini <= batas
+           menipis (atau habis); teks singkat: nama + sisa stok. -->
+      <div id="struk-stok-menipis" class="struk-stok-menipis" style="display:none"></div>
       <div class="struk-teks" id="struk-teks"></div>
       <label for="wa-nomor">Nomor WA pelanggan (opsional — kosong = pilih kontak sendiri di WA)</label>
       <input id="wa-nomor" type="tel" inputmode="tel" placeholder="cth: 082353013214">
@@ -287,39 +551,73 @@
       <button id="btn-cetak-struk" class="btn btn-garis">🖨️ Cetak Struk</button>
       <button id="btn-tutup-struk" class="btn btn-garis">Tutup</button>
     </div>
-    <div class="kartu" id="kartu-keranjang">
-      <h2 style="margin-top:0">Keranjang</h2>
-      <div id="keranjang"></div>
-      <!-- v1.7.7 — pilihan pembayaran per transaksi (kembali ke Tunai tiap transaksi baru) -->
-      <div class="chip-baris" id="bayar-metode">
-        <button type="button" class="chip chip-aktif" id="btn-metode-tunai">💵 Tunai</button>
-        <button type="button" class="chip" id="btn-metode-qris">📱 QRIS</button>
-      </div>
-      <div id="area-qris" style="display:none">
-        <img id="qris-gambar-kasir" src="" alt="Kode QRIS" style="width:100%;max-width:280px;border-radius:12px;display:block;margin:10px auto 4px">
-        <div class="ringkas total"><span>Total</span><b id="qris-total">Rp0</b></div>
-        <p style="font-size:13px;color:var(--abu);text-align:center">Pembeli scan kode ini, lalu ketik jumlahnya di aplikasi banknya.</p>
-      </div>
-      <label for="diskon">Diskon (Rp, opsional)</label>
-      <input id="diskon" type="text" inputmode="numeric" placeholder="0">
-      <label for="bayar" id="label-bayar">Uang diterima (Rp)</label>
-      <input id="bayar" type="text" inputmode="numeric" placeholder="0">
-      <div class="ringkas"><span>Subtotal</span><b id="subtotal">Rp0</b></div>
-      <div class="ringkas total"><span>Total</span><b id="total">Rp0</b></div>
-      <div class="ringkas" id="baris-kembalian"><span>Kembalian</span><b id="kembalian">Rp0</b></div>
-      <button id="btn-simpan" class="btn btn-utama" disabled>Simpan Transaksi</button>
-      <button id="btn-bersihkan" class="btn btn-garis">Bersihkan Keranjang</button>
     </div>
-  </section>
-
-  <section id="tab-pilih" class="tab">
-    <h2>Pilih Produk — ketuk nama</h2>
-    <input id="cari-pilih" type="search" placeholder="Cari nama produk..." autocomplete="off">
-    <div class="chip-baris" id="pilih-kategori" style="flex-wrap:wrap"></div>
-    <div id="grid-pilih"></div>
-    <button id="btn-lihat-keranjang" class="btn btn-utama" style="position:sticky;bottom:76px">🛒 Lihat Keranjang</button>
-    <p class="catatan">Ketuk nama produk untuk memasukkan ke keranjang. Produk curah (Liter/mili/Kg/Gram) akan meminta jumlah dulu.</p>
-    <div style="height:56px"></div>
+    <!-- v2.0.4 — HALAMAN TRANSAKSI LAYAR PENUH (perintah ARIFIN 30 Nov 2026,
+         "kenapa ketika membayar itu harusnya tampilan penuh... ini ribet
+         banget"): SATU LAYAR SATU URUSAN — kartu keranjang inline di bawah
+         grid DIHAPUS; semua unsur bayar pindah ke halaman ini (daftar
+         keranjang besar + Uang diterima besar + Subtotal/Total/Kembalian
+         besar + Kode Promo + Tunai/QRIS + Simpan besar di bawah).
+         Bolak-balik produk <-> transaksi bebas, keranjang TIDAK PERNAH
+         hilang (hanya tampilannya yang berganti); tombol kembali
+         "‹ Produk" + tombol kembali Android kembali ke layar produk
+         tanpa kehilangan isi keranjang. -->
+    <div id="layar-transaksi" style="display:none">
+      <div class="transaksi-kepala">
+        <button id="btn-kembali-produk" class="btn btn-garis" type="button">‹ Produk</button>
+        <h2>Bayar</h2>
+      </div>
+      <div id="transaksi-isi">
+        <div class="kartu" id="kartu-transaksi">
+          <h2 style="margin-top:0">Keranjang</h2>
+          <div id="keranjang"></div>
+          <label for="bayar" id="label-bayar">Uang diterima (Rp)</label>
+          <input id="bayar" type="text" inputmode="numeric" placeholder="0">
+          <div class="ringkas"><span>Subtotal</span><b id="subtotal">Rp0</b></div>
+          <div class="ringkas promo" id="baris-promo" style="display:none"><span id="promo-label">Kode promo</span><b id="promo-nilai">-Rp0</b></div>
+          <div class="ringkas total"><span>Total</span><b id="total">Rp0</b></div>
+          <div class="ringkas" id="baris-kembalian"><span>Kembalian</span><b id="kembalian">Rp0</b></div>
+          <!-- v1.7.7 — pilihan pembayaran per transaksi (kembali ke Tunai tiap transaksi baru).
+               v2.0.5 — tiga pilihan sama besar: Tunai / QRIS / Transfer Bank. -->
+          <div class="chip-baris" id="bayar-metode">
+            <button type="button" class="chip chip-aktif" id="btn-metode-tunai">💵 Tunai</button>
+            <button type="button" class="chip" id="btn-metode-qris">📱 QRIS</button>
+            <button type="button" class="chip" id="btn-metode-transfer">🏦 Transfer</button>
+          </div>
+          <div id="area-qris" style="display:none">
+            <img id="qris-gambar-kasir" src="" alt="Kode QRIS" style="width:100%;max-width:280px;border-radius:12px;display:block;margin:10px auto 4px">
+            <div class="ringkas total"><span>Total</span><b id="qris-total">Rp0</b></div>
+            <p style="font-size:13px;color:var(--abu);text-align:center">Pembeli scan kode ini, lalu ketik jumlahnya di aplikasi banknya.</p>
+          </div>
+          <!-- v2.0.5 — area Transfer Bank: detail rekening tersimpan tampil jelas di halaman bayar. -->
+          <div id="area-transfer" style="display:none">
+            <p style="font-size:13px;color:var(--abu);margin:10px 0 4px">Pembeli transfer ke rekening warung berikut:</p>
+            <div class="ringkas"><span>Bank</span><b id="transfer-bank">—</b></div>
+            <div class="ringkas"><span>Nomor rekening</span><b id="transfer-nomor">—</b></div>
+            <div class="ringkas"><span>Nama pemilik</span><b id="transfer-nama">—</b></div>
+            <div class="ringkas total"><span>Total</span><b id="transfer-total">Rp0</b></div>
+          </div>
+          <label for="kode-promo">Kode Promo (opsional)</label>
+          <input id="kode-promo" type="text" placeholder="cth: KOPI10" autocomplete="off">
+        </div>
+      </div>
+      <div class="transaksi-bawah">
+        <button id="btn-simpan" class="btn btn-utama" disabled>Simpan Transaksi</button>
+        <button id="btn-bersihkan" class="btn btn-garis">Bersihkan Keranjang</button>
+      </div>
+    </div>
+    <!-- v2.0.3 — BAR BAYAR NEMPEL (perintah ARIFIN 30 Nov 2026, video uji
+         HP): Total + tombol BESAR menyatu di bar tetap di bawah tab
+         Kasir, tepat di atas nav bawah; SELALU kelihatan.
+         v2.0.4 — tombol bar kini "Bayar": membuka halaman transaksi
+         layar penuh (bukan menyimpan langsung); keranjang kosong = bar
+         abu-abu + Rp0, tidak bisa diketuk. -->
+    <div id="bar-bayar">
+      <div class="bar-bayar-dalam">
+        <div class="bar-total"><span class="bar-total-label">Total</span><b id="bar-total">Rp0</b></div>
+        <button id="btn-buka-transaksi" class="btn btn-utama" disabled>Bayar</button>
+      </div>
+    </div>
   </section>
 
   <section id="tab-produk" class="tab">
@@ -428,7 +726,7 @@
       <p style="font-size:13px;color:var(--abu);margin-bottom:6px">Omset, laba, dan jumlah transaksi tiap tanggal — terbaru dulu. Ketuk tanggal untuk melihat rinciannya.</p>
       <div id="lap-rekap"></div>
     </div>
-    <p class="catatan">KasirKu v1.8.4 — semua data tersimpan di perangkat ini saja.</p>
+    <p class="catatan">KasirKu v2.0.5 — semua data tersimpan di perangkat ini saja.</p>
     </div>
     <!-- v1.8.3 — tampilan Tunai/QRIS satu hari (di dalam tab Laporan) -->
     <div id="lap-metode-detail" style="display:none">
@@ -442,12 +740,48 @@
   </section>
 
   <section id="tab-pengaturan" class="tab">
-    <h2>Pengaturan</h2>
+    <h2 id="pengaturan-judul">Pengaturan</h2>
+    <!-- v2.0.2 — Pengaturan gaya WhatsApp: daftar menu rapi (ikon +
+         judul + subjudul singkat) sebagai tampilan utama; ketuk baris
+         -> halaman detailnya. Semua kartu lama tetap ada, hanya
+         pindah ke dalam detail masing-masing. -->
+    <div id="pengaturan-daftar">
+      <div class="pengaturan-grup">Akun</div>
+      <div class="pengaturan-kelompok">
+        <button type="button" class="pengaturan-baris" id="pengaturan-baris-lisensi" data-detail="lisensi"><span class="pengaturan-ikon">🔑</span><span class="pengaturan-teks"><span class="pengaturan-judul">Lisensi</span><span class="pengaturan-sub">Kode aktivasi, masa percobaan</span></span><span class="pengaturan-panah">›</span></button>
+      </div>
+      <div class="pengaturan-grup">Toko</div>
+      <div class="pengaturan-kelompok">
+        <button type="button" class="pengaturan-baris" id="pengaturan-baris-warung" data-detail="warung"><span class="pengaturan-ikon">🏪</span><span class="pengaturan-teks"><span class="pengaturan-judul">Warung</span><span class="pengaturan-sub">Nama dan logo warung, tampil di struk</span></span><span class="pengaturan-panah">›</span></button>
+        <button type="button" class="pengaturan-baris" id="pengaturan-baris-promo" data-detail="promo"><span class="pengaturan-ikon">🎟️</span><span class="pengaturan-teks"><span class="pengaturan-judul">Kode Promo</span><span class="pengaturan-sub">Potongan harga di kasir</span></span><span class="pengaturan-panah">›</span></button>
+        <button type="button" class="pengaturan-baris" id="pengaturan-baris-kolom" data-detail="kolom"><span class="pengaturan-ikon">🔲</span><span class="pengaturan-teks"><span class="pengaturan-judul">Ukuran Kolom Produk</span><span class="pengaturan-sub">Kecil, sedang, atau besar</span></span><span class="pengaturan-panah">›</span></button>
+      </div>
+      <div class="pengaturan-grup">Pembayaran & Cetak</div>
+      <div class="pengaturan-kelompok">
+        <button type="button" class="pengaturan-baris" id="pengaturan-baris-printer" data-detail="printer"><span class="pengaturan-ikon">🖨️</span><span class="pengaturan-teks"><span class="pengaturan-judul">Printer Bluetooth</span><span class="pengaturan-sub">Cetak struk ke printer thermal</span></span><span class="pengaturan-panah">›</span></button>
+        <button type="button" class="pengaturan-baris" id="pengaturan-baris-qris" data-detail="qris"><span class="pengaturan-ikon">📱</span><span class="pengaturan-teks"><span class="pengaturan-judul">Pembayaran QRIS</span><span class="pengaturan-sub">Gambar QRIS warung untuk pembeli</span></span><span class="pengaturan-panah">›</span></button>
+        <button type="button" class="pengaturan-baris" id="pengaturan-baris-rekening" data-detail="rekening"><span class="pengaturan-ikon">🏦</span><span class="pengaturan-teks"><span class="pengaturan-judul">Rekening Bank</span><span class="pengaturan-sub">Transfer bank ke rekening warung</span></span><span class="pengaturan-panah">›</span></button>
+      </div>
+      <div class="pengaturan-grup">Tampilan & Suara</div>
+      <div class="pengaturan-kelompok">
+        <button type="button" class="pengaturan-baris" id="pengaturan-baris-huruf" data-detail="huruf"><span class="pengaturan-ikon">🔠</span><span class="pengaturan-teks"><span class="pengaturan-judul">Ukuran Huruf</span><span class="pengaturan-sub">Normal, besar, sangat besar</span></span><span class="pengaturan-panah">›</span></button>
+        <button type="button" class="pengaturan-baris" id="pengaturan-baris-suara" data-detail="suara"><span class="pengaturan-ikon">🎙️</span><span class="pengaturan-teks"><span class="pengaturan-judul">Tombol Suara</span><span class="pengaturan-sub">Tampil, transparansi, bisa diseret</span></span><span class="pengaturan-panah">›</span></button>
+      </div>
+      <div class="pengaturan-grup">Data</div>
+      <div class="pengaturan-kelompok">
+        <button type="button" class="pengaturan-baris" id="pengaturan-baris-cadangan" data-detail="cadangan"><span class="pengaturan-ikon">💾</span><span class="pengaturan-teks"><span class="pengaturan-judul">Cadangan Data</span><span class="pengaturan-sub">Buat, pulihkan, ekspor rekap</span></span><span class="pengaturan-panah">›</span></button>
+        <button type="button" class="pengaturan-baris" id="pengaturan-baris-hapus" data-detail="hapus"><span class="pengaturan-ikon">🗑️</span><span class="pengaturan-teks"><span class="pengaturan-judul">Hapus Semua Data</span><span class="pengaturan-sub">Hapus produk, transaksi, dan kasbon</span></span><span class="pengaturan-panah">›</span></button>
+        <button type="button" class="pengaturan-baris" id="pengaturan-baris-tentang" data-detail="tentang"><span class="pengaturan-ikon">ℹ️</span><span class="pengaturan-teks"><span class="pengaturan-judul">Tentang KasirKu</span><span class="pengaturan-sub">Versi 2.0.5</span></span><span class="pengaturan-panah">›</span></button>
+      </div>
+    </div>
+    <div class="pengaturan-detail" id="pengaturan-detail-lisensi" style="display:none">
+      <button type="button" class="pengaturan-kembali" id="pengaturan-kembali-lisensi" data-detail="lisensi">‹ Pengaturan</button>
     <div class="kartu" id="lisensi-kartu">
       <h2 style="margin-top:0">Lisensi</h2>
       <p style="font-size:14px"><b id="lisensi-status">—</b></p>
       <p style="font-size:13px;color:var(--abu)" id="lisensi-device"></p>
-      <p style="font-size:13px;color:var(--abu)">Masa percobaan 7 hari sejak install pertama. Sesudah aktif dengan kode, aplikasi kebuka selamanya dan tetap offline.</p>
+      <p style="font-size:13px;color:var(--abu)" id="lisensi-keterangan">Masa percobaan 7 hari sejak install pertama. Sesudah aktif dengan kode, aplikasi kebuka selamanya dan tetap offline.</p>
+      <p id="lisensi-perpanjang-bungkus" style="display:none;font-size:14px;margin-top:6px"><a id="lisensi-perpanjang" href="https://lynk.id/immangarif">🛒 Perpanjang Langganan di lynk.id</a></p>
       <div id="lisensi-kode-bungkus">
         <label for="lisensi-kode">Masukkan kode unik</label>
         <input id="lisensi-kode" type="text" placeholder="KSR-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters">
@@ -463,6 +797,22 @@
       </div>
       <button id="btn-keluar-perangkat" class="btn btn-garis" style="display:none">🚪 Keluar dari perangkat ini</button>
     </div>
+    </div>
+    <div class="pengaturan-detail" id="pengaturan-detail-warung" style="display:none">
+      <button type="button" class="pengaturan-kembali" id="pengaturan-kembali-warung" data-detail="warung">‹ Pengaturan</button>
+    <div class="kartu">
+      <h2 style="margin-top:0">Warung</h2>
+      <label for="warung-nama">Nama warung</label>
+      <input id="warung-nama" type="text" placeholder="cth: Warung Berkah" autocomplete="off">
+      <div class="baris-scan" style="margin-top:8px"><img id="warung-logo-pratinjau" src="icon-192.png" alt="Logo warung" style="width:44px;height:44px;border-radius:12px;flex:none">
+      <button id="btn-ganti-logo" type="button" class="btn btn-garis">Ganti Logo</button>
+      <button id="btn-hapus-logo" type="button" class="btn btn-garis">Hapus Logo</button></div>
+      <input id="logo-file" type="file" accept="image/*" style="display:none">
+      <p class="catatan" style="text-align:left">Nama dan logo tampil di depan aplikasi. Nama warung juga tampil di atas struk.</p>
+    </div>
+    </div>
+    <div class="pengaturan-detail" id="pengaturan-detail-printer" style="display:none">
+      <button type="button" class="pengaturan-kembali" id="pengaturan-kembali-printer" data-detail="printer">‹ Pengaturan</button>
     <div class="kartu">
       <h2 style="margin-top:0">Printer Bluetooth</h2>
       <p style="font-size:14px"><b id="printer-status">—</b></p>
@@ -473,6 +823,9 @@
       <button id="btn-cetak-tes" class="btn btn-garis">🖨️ Cetak Tes</button>
       <button id="btn-lupakan-printer" class="btn btn-garis">Lupakan Printer</button>
     </div>
+    </div>
+    <div class="pengaturan-detail" id="pengaturan-detail-qris" style="display:none">
+      <button type="button" class="pengaturan-kembali" id="pengaturan-kembali-qris" data-detail="qris">‹ Pengaturan</button>
     <div class="kartu" id="qris-kartu">
       <h2 style="margin-top:0">Pembayaran QRIS</h2>
       <p style="font-size:14px;color:var(--abu)">Unggah gambar QRIS warung supaya pembeli bisa scan di kasir. Tiap warung pakai QRIS-nya sendiri.</p>
@@ -480,9 +833,29 @@
       <button id="btn-hapus-qris" type="button" class="btn btn-garis">Hapus QRIS</button></div>
       <div id="qris-pratinjau"></div>
     </div>
+    </div>
+    <!-- v2.0.5 — Rekening Bank (Transfer Bank): nama bank + nomor rekening + nama pemilik. -->
+    <div class="pengaturan-detail" id="pengaturan-detail-rekening" style="display:none">
+      <button type="button" class="pengaturan-kembali" id="pengaturan-kembali-rekening" data-detail="rekening">‹ Pengaturan</button>
+    <div class="kartu" id="rekening-kartu">
+      <h2 style="margin-top:0">Rekening Bank</h2>
+      <p style="font-size:14px;color:var(--abu)">Rekening pribadi warung untuk pembayaran Transfer Bank. Pembeli melihat detail ini di halaman bayar.</p>
+      <label for="rekening-bank">Nama bank</label>
+      <input id="rekening-bank" type="text" placeholder="cth: BRI" autocomplete="off">
+      <label for="rekening-nomor">Nomor rekening</label>
+      <input id="rekening-nomor" type="text" inputmode="numeric" placeholder="cth: 1234567890" autocomplete="off">
+      <label for="rekening-nama">Nama pemilik rekening</label>
+      <input id="rekening-nama" type="text" placeholder="cth: Budi Santoso" autocomplete="off">
+      <p style="font-size:13px;color:var(--abu)" id="rekening-info">Belum ada rekening tersimpan.</p>
+      <button id="btn-simpan-rekening" type="button" class="btn btn-utama">💾 Simpan Rekening</button>
+      <button id="btn-hapus-rekening" type="button" class="btn btn-garis">Hapus Rekening</button>
+    </div>
+    </div>
+    <div class="pengaturan-detail" id="pengaturan-detail-cadangan" style="display:none">
+      <button type="button" class="pengaturan-kembali" id="pengaturan-kembali-cadangan" data-detail="cadangan">‹ Pengaturan</button>
     <div class="kartu">
       <h2 style="margin-top:0">Cadangan Data</h2>
-      <p style="font-size:14px;color:var(--abu)">Simpan cadangan (produk, riwayat, kasbon, gambar QRIS) ke satu file. Kirim file itu ke WA sendiri atau Google Drive supaya aman kalau HP hilang.</p>
+      <p style="font-size:14px;color:var(--abu)">Simpan cadangan (produk, riwayat, kasbon, gambar QRIS, rekening bank, logo warung) ke satu file. Kirim file itu ke WA sendiri atau Google Drive supaya aman kalau HP hilang.</p>
       <p id="cadangan-terakhir" style="font-size:14px">Cadangan terakhir: Belum pernah</p>
       <button id="btn-backup-buat" class="btn btn-utama">💾 Buat Cadangan</button>
       <button id="btn-backup-pulihkan" class="btn btn-garis">📥 Pulihkan dari Cadangan</button>
@@ -490,6 +863,9 @@
       <button id="btn-ekspor-csv" class="btn btn-garis">📊 Ekspor Rekap ke Excel (CSV)</button>
       <p class="catatan" style="text-align:left">Pulihkan mengganti data yang ada sekarang di HP. Cadangan tidak berisi kode lisensi.</p>
     </div>
+    </div>
+    <div class="pengaturan-detail" id="pengaturan-detail-huruf" style="display:none">
+      <button type="button" class="pengaturan-kembali" id="pengaturan-kembali-huruf" data-detail="huruf">‹ Pengaturan</button>
     <div class="kartu">
       <h2 style="margin-top:0">Ukuran huruf</h2>
       <div class="pengaturan-opsi">
@@ -499,26 +875,93 @@
       </div>
       <p class="catatan" style="text-align:left">Pilihan tersimpan di perangkat dan berlaku untuk semua halaman.</p>
     </div>
+    </div>
+    <div class="pengaturan-detail" id="pengaturan-detail-suara" style="display:none">
+      <button type="button" class="pengaturan-kembali" id="pengaturan-kembali-suara" data-detail="suara">‹ Pengaturan</button>
+    <div class="kartu">
+      <h2 style="margin-top:0">Tombol Suara</h2>
+      <div class="pengaturan-opsi">
+        <label><input type="checkbox" id="mic-tampil" checked> Tampilkan tombol suara</label>
+      </div>
+      <label for="mic-opacity">Transparansi tombol suara</label>
+      <select id="mic-opacity">
+        <option value="1">Jelas</option>
+        <option value="0.9" selected>Terlihat</option>
+        <option value="0.5">Samar</option>
+        <option value="0.1">Sangat samar</option>
+      </select>
+      <p class="catatan" style="text-align:left">Bila disembunyikan, tombol suara tidak muncul di semua tab. Tombol suara bisa diseret ke mana saja di dalam aplikasi — tekan lalu geser.</p>
+    </div>
+    </div>
+    <div class="pengaturan-detail" id="pengaturan-detail-kolom" style="display:none">
+      <button type="button" class="pengaturan-kembali" id="pengaturan-kembali-kolom" data-detail="kolom">‹ Pengaturan</button>
+    <div class="kartu">
+      <h2 style="margin-top:0">Ukuran Kolom Produk</h2>
+      <div class="pengaturan-opsi">
+        <label><input type="radio" name="ukuran-kolom" value="kecil"> Kecil — paling banyak produk kelihatan</label>
+        <label><input type="radio" name="ukuran-kolom" value="sedang" checked> Sedang</label>
+        <label><input type="radio" name="ukuran-kolom" value="besar"> Besar</label>
+      </div>
+      <p class="catatan" style="text-align:left">Pilihan tersimpan di perangkat dan langsung berlaku di layar kasir, tanpa perlu buka ulang aplikasi. Kolom produk selalu kotak, di semua ukuran.</p>
+    </div>
+    </div>
+    <div class="pengaturan-detail" id="pengaturan-detail-promo" style="display:none">
+      <button type="button" class="pengaturan-kembali" id="pengaturan-kembali-promo" data-detail="promo">‹ Pengaturan</button>
+    <div class="kartu">
+      <h2 style="margin-top:0">Kode Promo</h2>
+      <p style="font-size:14px;color:var(--abu)">Kode promo memberi potongan harga di kasir. Tambah kode di sini, lalu ketik kodenya di kolom Kode Promo di keranjang saat bayar.</p>
+      <div id="promo-daftar"></div>
+      <label for="promo-kode-baru">Kode baru</label>
+      <input id="promo-kode-baru" type="text" placeholder="cth: KOPI10" autocomplete="off">
+      <label for="promo-diskon-baru">Diskon (Rp)</label>
+      <input id="promo-diskon-baru" type="text" inputmode="numeric" placeholder="cth: 10000">
+      <button id="btn-promo-tambah" class="btn btn-utama">+ Tambah Kode Promo</button>
+    </div>
+    </div>
+    <div class="pengaturan-detail" id="pengaturan-detail-hapus" style="display:none">
+      <button type="button" class="pengaturan-kembali" id="pengaturan-kembali-hapus" data-detail="hapus">‹ Pengaturan</button>
     <div class="kartu">
       <h2 style="margin-top:0">Hapus Semua Data</h2>
-      <p style="font-size:14px;color:var(--abu)">Hapus semua produk, transaksi, dan kasbon — misalnya data uji coba. Lisensi, gambar QRIS, dan printer tetap tersimpan.</p>
+      <p style="font-size:14px;color:var(--abu)">Hapus semua produk, transaksi, dan kasbon — misalnya data uji coba. Lisensi, nama warung, logo, gambar QRIS, dan printer tetap tersimpan.</p>
       <button id="btn-hapus-data" class="btn btn-bahaya">🗑️ Hapus Semua Data</button>
     </div>
+    </div>
+    <div class="pengaturan-detail" id="pengaturan-detail-tentang" style="display:none">
+      <button type="button" class="pengaturan-kembali" id="pengaturan-kembali-tentang" data-detail="tentang">‹ Pengaturan</button>
     <div class="kartu">
       <h2 style="margin-top:0">Tentang KasirKu</h2>
-      <p style="font-size:14px;color:var(--abu)">Versi 1.8.4 — Kasir toko offline: scan barcode atau ketuk nama produk, total terhitung otomatis, struk bisa dikirim via WA atau dicetak ke printer Bluetooth. Semua data tersimpan di perangkat ini saja, tanpa server dan tanpa internet (internet hanya dipakai sekali saat aktivasi kode).</p>
+      <p style="font-size:14px;color:var(--abu)">Versi 2.0.5 — Kasir toko offline: scan barcode atau ketuk nama produk, total terhitung otomatis, struk bisa dikirim via WA atau dicetak ke printer Bluetooth. Semua data tersimpan di perangkat ini saja, tanpa server dan tanpa internet (internet hanya dipakai sekali saat aktivasi kode).</p>
+    </div>
     </div>
   </section>
 </main>
 
 <nav>
   <button id="nav-kasir" class="aktif"><span class="ikon">🧾</span>Kasir</button>
-  <button id="nav-pilih"><span class="ikon">🛒</span>Pilih</button>
   <button id="nav-produk"><span class="ikon">📦</span>Produk</button>
   <button id="nav-riwayat"><span class="ikon">📋</span>Riwayat</button>
   <button id="nav-laporan"><span class="ikon">📊</span>Laporan</button>
   <button id="nav-kasbon"><span class="ikon">📒</span>Kasbon</button>
 </nav>
+  <!-- v1.8.6 — SATU mic mengambang perintah suara (ganti 4 tombol tetap) -->
+  <button type="button" class="tombol-mic mic-mengambang" id="mic-mengambang" aria-label="Isi pakai suara"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff" stroke="none"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg></button>
+  <!-- v2.0.0 — ANIMASI SUKSES: muncul ±1 detik sesudah transaksi
+       tersimpan (centang beranimasi + "Pembayaran Berhasil" +
+       kembalian bila ada). Latar tidak menangkap ketuk supaya kasir
+       bisa langsung jualan lagi; ketuk kartu menutup lebih cepat. -->
+  <div id="anim-sukses" class="anim-sukses" style="display:none" role="status" aria-live="polite">
+    <div class="anim-sukses-kartu" id="anim-sukses-kartu">
+      <svg class="anim-centang" viewBox="0 0 52 52" aria-hidden="true"><circle class="anim-lingkaran" cx="26" cy="26" r="24" fill="none"/><path class="anim-tanda" fill="none" d="M14 27l8 8 16-16"/></svg>
+      <div class="anim-sukses-judul">Pembayaran Berhasil</div>
+      <div class="anim-sukses-kembalian" id="anim-sukses-kembalian"></div>
+      <div class="anim-sukses-ketuk">Ketuk untuk lanjut</div>
+    </div>
+  </div>
+  <!-- v2.0.0 — PEMUTAR BUNYI SUKSES: MP3 final pilihan ARIFIN
+       (Ka-Ching viral, awal hening di-trim) sebagai bunyi-bayar.mp3
+       di assets; dimainkan bersamaan dengan animasi sukses.
+       preload none = tidak diunduh sebelum dibutuhkan. -->
+  <audio id="audio-sukses" src="bunyi-bayar.mp3" preload="none"></audio>
 
 <div id="scan-modal">
   <div id="scan-reader"></div>
@@ -544,10 +987,13 @@
 
 <div id="layar-sambutan">
   <div class="kunci-kartu">
-    <h2>Selamat datang di KasirKu 👋</h2>
+    <h2 id="sambutan-judul">Selamat datang di KasirKu 👋</h2>
     <p>Kasir warung yang simpel: scan atau ketuk nama, total langsung terhitung. Pilih salah satu di bawah ini.</p>
     <button id="btn-sambutan-trial" class="btn btn-utama" style="font-size:18px;padding:16px">🎉 Coba Gratis 7 Hari</button>
     <button id="btn-sambutan-kode" class="btn btn-garis" style="font-size:17px;padding:14px">🔑 Masukkan Kode Unik</button>
+    <!-- v1.9.0 — pilihan ketiga: langganan bulanan Rp13.000/bulan -->
+    <button id="btn-sambutan-langganan" class="btn btn-garis" style="font-size:17px;padding:14px">💳 Langganan Rp13.000/bulan</button>
+    <p style="font-size:13px;margin-top:8px">Langganan aktif 30 hari sejak kode dimasukkan. Perpanjang tiap bulan.</p>
     <p style="font-size:13px;margin-top:14px">Sudah beli? Kode dikirim ke email sesudah pembayaran. Ada pertanyaan? Hubungi kami:</p>
     <p style="font-size:14px"><a id="sambutan-email" href="mailto:arifinskansal@gmail.com">✉️ arifinskansal@gmail.com</a></p>
     <p style="font-size:14px"><a id="sambutan-beli" href="https://lynk.id/immangarif/gz5eplyzomoo">🛒 Beli Kode di lynk.id</a></p>

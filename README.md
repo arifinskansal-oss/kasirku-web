@@ -8,7 +8,7 @@ KasirKu adalah aplikasi kasir untuk warung dan toko kecil. Semua kebutuhan kasir
 
 - Pindai barcode atau ketuk nama produk, total langsung terhitung otomatis.
 - Struk bisa dikirim lewat WhatsApp atau dicetak ke printer Bluetooth 58 mm.
-- Pembayaran tunai atau QRIS.
+- Pembayaran tunai, QRIS, atau transfer bank.
 - Laporan omzet dan laba, rekap harian, dan daftar produk terlaris.
 - Catatan kasbon pelanggan.
 - Cadangan data, supaya riwayat jualan tetap aman jika ganti perangkat.

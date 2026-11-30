@@ -1,4 +1,151 @@
-/* KasirKu v1.8.4 — logika kasir toko lokal (web standar murni).
+/* KasirKu v2.0.5 — logika kasir toko lokal (web standar murni).
+   v2.0.5 (30 Nov 2026, perintah ARIFIN): (1) GULIR PENGATURAN — kembali
+   dari halaman detail tidak lagi lompat ke atas (posisi gulir daftar
+   disimpan + dipulihkan); (2) RIWAYAT + LAPORAN MODEL PENGATURAN —
+   Riwayat kini hanya baris TANGGAL + ringkasan, ketuk tanggal baru
+   rincian hari itu terbuka (Laporan sudah begitu sejak v1.8.3);
+   (3) GAMBAR AI PRODUK CONTOH — 7 produk contoh kini punya foto
+   (produk/p1..p7.jpg, AI sederhana, bisa diganti pemilik warung);
+   (4) TOMBOL + DI TILE DIHAPUS — menutupi gambar produk; ketuk tile
+   langsung menambah ke keranjang; stepper − jumlah + hanya muncul
+   sesudah produk ada di keranjang, di baris bawah tile (di bawah
+   gambar, sebaris dengan harga); (5) TRANSFER BANK — metode bayar
+   ketiga (Tunai / QRIS / Transfer Bank), ikut pola QRIS (bayar =
+   total, tanpa kembalian); rekening warung diisi di Pengaturan >
+   Rekening Bank dan tampil jelas di halaman bayar.
+   v2.0.4 (30 Nov 2026, perintah ARIFIN, uji HP): (1) UMPAN TEKAN —
+   tiap tombol/tile yang ditekan mengecil ±6% + sedikit gelap minimal
+   150 ms (kelas .tekan, bukan :active saja) + pop "+1" di tile tiap
+   produk masuk keranjang; (2) PERINGATAN STOK TIPIS — sesudah bayar,
+   produk yang stoknya kini <= batas menipis (atau habis) tampil SATU
+   BARIS TIPIS di dalam panel struk (nama + sisa stok), tidak menutupi
+   tile, tidak menghalangi ✕/Tutup; (3) KARTU ALA KAFE — tombol + BESAR
+   nempel di tile (44px Sedang), tile yang ada isinya menampilkan
+   stepper mini − jumlah + di tile; bawaan ukuran kolom kembali Sedang
+   (2 kolom), Kecil/Sedang/Besar tetap bisa dipilih di Pengaturan;
+   (4) HALAMAN TRANSAKSI LAYAR PENUH — SATU LAYAR SATU URUSAN: kartu
+   keranjang inline di bawah grid DIHAPUS; tab Kasir hanya menampilkan
+   layar produk ATAU halaman bayar penuh; tombol bar kini "Bayar"
+   (membuka halaman transaksi); bolak-balik produk <-> transaksi
+   bebas, keranjang TIDAK PERNAH hilang; bar bayar selalu menampilkan
+   Total terkini; Simpan di halaman transaksi = alur simpan lama.
+   v2.0.3 (30 Nov 2026, perintah ARIFIN, video uji HP): BAR BAYAR NEMPEL
+   — tombol Simpan di bawah keranjang tidak kelihatan (ketutup keyboard /
+   harus gulir dulu). Total + tombol Simpan BESAR (±56px) menyatu di satu
+   bar tetap di bawah tab Kasir, tepat di atas nav bawah; SELALU kelihatan
+   (tidak ikut gulir, naik ke atas keyboard saat adjustResize mengecilkan
+   viewport). Satu-satunya tombol Simpan (yang di dalam keranjang DIHAPUS,
+   id btn-simpan tetap sama supaya logika disabled + klik + hindari-mic
+   tidak berubah); keranjang kosong = bar abu-abu + Rp0, tidak bisa diketuk.
+   Bar boleh menutupi ujung bawah grid/keranjang saat gulir (ARIFIN setuju);
+   isi bergulir diberi padding-bawah 76px supaya butir terakhir tetap bisa
+   digulir penuh ke atas bar; gulirBayarKeTampilan menjepit batas bawah
+   yang kelihatan ke tepi atas bar supaya Total + Kembalian tidak berhenti
+   di balik bar; scroll-margin-bawah kolom kasir jadi 140px.
+   v2.0.2 (30 Nov 2026, perintah ARIFIN): UKURAN KOLOM PRODUK
+   (Kecil/Sedang/Besar di Pengaturan, bawaan Kecil — kolom v2.0.1
+   masih besar, semua produk tidak kelihatan sekaligus; Kecil = 3
+   kolom ringkas, Sedang = ukuran v2.0.1, Besar = 2 kolom isi
+   diperbesar; tile tetap persegi 1:1) + REVISI ALUR BAYAR
+   (tangkapan layar HP ARIFIN: kolom Uang diterima tidak kelihatan,
+   Total terpotong, mic menutupi tombol + jumlah): panel bayar
+   terpisah DIHAPUS, semua kolom bayar digabung ke DALAM keranjang
+   (Uang diterima selalu kelihatan begitu keranjang muncul, grid
+   tetap kelihatan); DISKON diganti KODE PROMO (kolom Kode Promo di
+   keranjang + kartu manajemen Kode Promo di Pengaturan; cocok =
+   potongan langsung diterapkan, tidak cocok = toast "Kode promo
+   tidak dikenal"); keyboard tidak boleh menutupi kolom + Total +
+   Kembalian (gulir otomatis ke kolom yang difokuskan); mic juga
+   menghindar dari kontrol jumlah keranjang (- / +). + BUG STRUK
+   (ARIFIN terjebak di panel "Struk tersimpan", tombol Tutup di
+   bawah lipatan): panel struk bisa digulir di dalam tab + tombol
+   tutup ✕ di kepala panel yang selalu kelihatan; tab Kasir dan
+   tombol kembali juga menutup struk; sesudah ditutup kasir kembali
+   bersih (keranjang kosong + sembunyi, kolom bayar direset); mic
+   ikut menghindar dari tombol struk. + ANIMASI STOK MENIPIS
+   (ARIFIN: kenapa tidak berkedip?): tile menipis ikut berdenyut
+   LEMBUT 1,5 dtk (garis tepi + teks stok; beda dari habis 1,2 dtk
+   yang tile-nya ikut meredup); teks stok menipis di tab Produk
+   ikut berdenyut; hanya opacity/border-color supaya gulir mulus.
+   + PENGATURAN GAYA WHATSAPP (ARIFIN: daftar pengaturan masih
+   amburadul): tab Pengaturan jadi daftar menu rapi (ikon + judul +
+   subjudul singkat, dikelompokkan per bagian); ketuk baris -> halaman
+   detailnya dengan tombol kembali ke daftar; semua 11 pengaturan lama
+   (Lisensi, Warung, Printer, QRIS, Cadangan, Huruf, Suara, Kolom,
+   Promo, Hapus Data, Tentang) tetap ada dan berfungsi, hanya pindah
+   ke dalam detail; pindah tab / tombol kembali menutup detail dulu.
+   v2.0.1 (30 Nov 2026, koreksi ARIFIN + gambar referensi): KERANJANG
+   SEMBUNYI di tampilan awal (muncul hanya sesudah produk dipilih/
+   scan, hilang lagi sesudah bayar); TILE KOTAK 1:1 dua kolom × 3
+   baris penuh (placeholder kotak bila tanpa gambar, tombol + teal);
+   judul kategori per kelompok DIHAPUS (gambar referensi: satu judul
+   "Produk" saja, chip kategori sebagai penyaring); bar Total hijau
+   DIHAPUS (tidak ada di gambar referensi, dobel dengan Total di
+   keranjang); PALET NETRAL sesuai referensi (chip abu-abu muda,
+   aktif teal; harga teal; keranjang mint pucat; nav putih, aktif
+   teal); FONT STANDAR layar kasir (isi 16px, nama/harga 15px,
+   judul bagian 18px, Total maks 18px); mic menghindar dari baris
+   Total + tombol Tunai/QRIS + Simpan (bukan hanya Total).
+   v2.0.0 (30 Nov 2026, perintah ARIFIN "segera jalankan"): LAYAR
+   KASIR SATU LAYAR — grid produk pindah dari tab Pilih ke tab Kasir
+   (Scan + cari + chip kategori + grid 2 kolom + keranjang menempel
+   di atas nav); tab Pilih dihapus (nav jadi 5). MIC BISA DISERET
+   bebas di dalam aplikasi, posisi tersimpan + tidak boleh menutupi
+   baris Total. KETUK SAJA — kartu produk + kolom hanya bereaksi
+   pada ketuk sungguhan (gerak <= 12px, <= 600 ms); gulir tidak lagi
+   memfokuskan kolom / membuka keyboard sendiri. PERBAIKAN LAYOUT
+   30 Nov 18:2x (QC visual: kartu sticky MENUTUPI grid — tile tidak
+   terlihat): tab Kasir jadi flex kolom setinggi viewport (100dvh -
+   172px), grid mengembang + gulir di dalam, kartu keranjang
+   max-height 40vh + gulir di dalam (sticky DIHAPUS). GULIR HALUS
+   (18:27): -webkit-overflow-scrolling touch + overscroll-behavior
+   contain + scroll-behavior smooth di grid/kartu; gulir programatik
+   (scrollIntoView) smooth; foto tile loading lazy + decoding async;
+   tile content-visibility auto. ANIMASI SUKSES (18:27): sesudah
+   transaksi tersimpan, overlay centang beranimasi + "Pembayaran
+   Berhasil" + kembalian (±1 dtk, ketuk kartu = tutup cepat, latar
+   tidak menangkap ketuk supaya kasir langsung jualan lagi). BUNYI
+   SUKSES (18:34, FINAL 18:37 "ini aja bro"): MP3 pilihan ARIFIN
+   (Ka-Ching viral) dikunci sebagai assets/bunyi-bayar.mp3 (awal
+   hening di-trim, durasi 1,58 dtk); dimainkan bersamaan dengan
+   animasi sukses; BUNYI_SUKSES_SRC = "bunyi-bayar.mp3". E/F tidak
+   dipakai.
+   v1.8.8 (27 Nov 2026): (1) KETUK-SATU-KALI — uji HP v1.8.7: kolom
+   suara harus diketuk dua kali baru jadi target mic. Sekarang ketukan
+   pertama (pointerdown) langsung mendaftarkan kolom sebagai target +
+   memfokuskan kolomnya ("langsung menuju ke arah kolom"); focusin
+   tetap sebagai cadangan; ketuk mic juga memfokuskan kolom targetnya.
+   (2) ANGKA DESIMAL LEWAT SUARA — "nol koma lima" -> 0.5, "satu koma
+   dua lima" -> 1.25, "setengah" -> 0.5, "tiga perempat" -> 0.75;
+   token berkoma = desimal ("20,50" -> 20.5); kolom uang tampil koma
+   Indonesia ("20,5"), kolom stok bertitik ("20.5"); satuan di ujung
+   ucapan jumlah mengisi f-satuan ("nol koma lima kilo" -> stok 0.5 +
+   satuan Kg).
+   v1.8.7 (27 Nov 2026): PERBAIKAN SUARA LANJUTAN — uji HP v1.8.6
+   tetap gagal, dialog Google tidak sempat jalan: cabang else di
+   onError langsung kirim "gagal" tanpa fallback. Sekarang fallback
+   berlaku untuk SEMUA galat (kode API 33 baru dipetakan:
+   TOO_MANY_REQUESTS -> "terlalu-sering", SERVER_DISCONNECTED ->
+   "server", LANGUAGE_NOT_SUPPORTED / LANGUAGE_UNAVAILABLE ->
+   "bahasa-tidak-tersedia"); galat tak dikenal membawa kode mentah
+   ("gagal:N") supaya tampil di toast. EXTRA_PREFER_OFFLINE DIHAPUS
+   di kedua intent — suara lewat jaringan saja (paket suara offline
+   Indonesia yang belum ada di HP membuat pengenal menolak duluan).
+   Target mic DIPERLUAS ke SEMUA kolom isi data (barcode, HPP, stok,
+   minstok, kategori, satuan, jumlah + keterangan kasbon).
+   v1.8.6 (27 Nov 2026): PERBAIKAN SUARA — bila SpeechRecognizer di
+   dalam aplikasi gagal (ERROR_CLIENT / BUSY / AUDIO / SERVER),
+   native otomatis lanjut ke dialog suara Google; pesan galat kini
+   dirinci per penyebab (sibuk / mikrofon / server /
+   dialog-tidak-tersedia) — generik "Suara gagal" hanya untuk galat
+   yang benar-benar tidak dikenal. SATU mic mengambang (perintah
+   07:09) ganti 4 tombol mic tetap: mengisi kolom yang sedang dipakai
+   (terakhir difokuskan, bila belum ada kolom utama tab aktif).
+   v1.8.5 (27 Nov 2026): PERINTAH SUARA — 4 tombol mic (cari produk,
+   uang diterima, nama produk, harga) + pengurai angka Indonesia
+   (angkaDariUcapan: "lima puluh ribu" -> 50000). Pengenal suara native
+   (SpeechBridge, id-ID, EXTRA_PREFER_OFFLINE); bila gagal karena
+   jaringan, toast "Suara butuh internet, periksa jaringan dulu".
    v1.8.4 (26 Nov 2026): FORM PRODUK DIRAPIKAN — (1) label "Nama merek"
    -> "Nama produk" (termasuk placeholder cari + toast). (2) Opsi satuan
    dipendekkan ("Pcs", "Liter", ...) supaya tidak terpotong; label harga
@@ -134,6 +281,9 @@
   var KEY_PRODUK = "kasirku_products_v1";
   var KEY_TRX = "kasirku_txns_v1";
   var KEY_HURUF = "kasirku_huruf_v1";
+  /* v2.0.2 — ukuran kolom produk + daftar kode promo (Pengaturan). */
+  var KEY_UKURAN_KOLOM = "kasirku_ukuran_kolom_v1";
+  var KEY_PROMO = "kasirku_promo_v1";
   var MIN_STOK_DEFAULT = 5;
   var DURASI_GETAR = 12; /* ms — getar halus tiap ketukan tombol */
   /* v1.4 — lisensi + trial */
@@ -142,14 +292,34 @@
   var KEY_PRINTER = "kasirku_printer_v1";
   /* v1.7.7 — gambar QRIS warung tersimpan (data URL, di Pengaturan) */
   var KEY_QRIS = "kasirku_qris_v1";
+  /* v2.0.5 — rekening bank warung (Pengaturan > Rekening Bank) */
+  var KEY_REKENING = "kasirku_rekening_v1";
+  /* v1.9.3 — nama + logo warung (Pengaturan > Warung) dan kontrol
+     tombol suara (Pengaturan > Tombol Suara), tersimpan di perangkat. */
+  var KEY_WARUNG = "kasirku_warung_v1";
+  var KEY_MIC = "kasirku_mic_v1";
   var TRIAL_HARI = 7;          /* install -> pakai bebas 7 hari, hari ke-8 terkunci */
   var MASA_KODE_HARI = 30;     /* kode berlaku 30 hari sejak diterbitkan */
+  /* v1.9.0 — LANGGANAN BULANAN: kode bulanan berlaku 30 hari SEJAK
+     DIMASUKKAN ke aplikasi (aktifMs), bukan sejak dibeli/diterbitkan.
+     Sekali bayar tetap selamanya (tanpa aktifMs). */
+  var MASA_LANGGANAN_HARI = 30;
 
   /* Skala ukuran huruf: Normal 1, Besar 1.15, Sangat Besar 1.3. */
   var SKALA_HURUF = { normal: 1, besar: 1.15, sangat: 1.3 };
   function skalaHuruf(nama) {
     var s = SKALA_HURUF[String(nama || "").toLowerCase()];
     return s ? s : 1;
+  }
+
+  /* v2.0.2 — ukuran kolom produk: kecil / sedang / besar.
+     v2.0.4 — bawaan kembali Sedang (ARIFIN 30 Nov 2026: tile Kecil
+     kecil-kecil banget, samakan yang di kafe-kafe). Nilai apa pun di
+     luar itu (termasuk kosong) jatuh ke "sedang". */
+  var UKURAN_KOLOM_VALID = ["kecil", "sedang", "besar"];
+  function normalisasiUkuranKolom(nama) {
+    var n = String(nama || "").toLowerCase();
+    return UKURAN_KOLOM_VALID.indexOf(n) !== -1 ? n : "sedang";
   }
 
   /* Getar aman: panggil vibrate bila tersedia, diam bila tidak ada/tidak
@@ -172,9 +342,11 @@
 
   /* v1.6 — baca uang yang diketik dengan pemisah ribuan ("20.000" -> 20000).
      angka() memakai parseFloat mentah ("20.000" terbaca 20), jadi uang yang
-     tampil berformat ribuan WAJIB dibaca lewat helper ini, bukan angka(). */
+     tampil berformat ribuan WAJIB dibaca lewat helper ini, bukan angka().
+     v1.8.8 — desimal koma Indonesia: "20,5" -> 20.5, "20.000,50" -> 20000.5
+     (titik = ribuan dihapus, koma = desimal diganti titik). */
   function bacaUang(v) {
-    var s = String(v == null ? "" : v).replace(/\./g, "").trim();
+    var s = String(v == null ? "" : v).replace(/\./g, "").replace(",", ".").trim();
     var n = parseFloat(s);
     return isNaN(n) ? 0 : n;
   }
@@ -183,6 +355,150 @@
   function formatRibu(n) {
     n = Math.round(Number(n) || 0);
     return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+
+  /* v1.8.5 — ubah ucapan angka Indonesia jadi digit ("lima puluh ribu"
+     -> 50000, "50 ribu" -> 50000, "50.000" -> 50000, "dua juta" ->
+     2000000). Dipakai tombol mic di kolom uang (bayar + harga).
+     v1.8.8 — DESIMAL: "nol koma lima" -> 0.5, "dua puluh koma lima
+     puluh" -> 20.5, "nol koma nol lima" -> 0.05, "satu koma dua lima"
+     -> 1.25 (kata "koma"/"titik" = pemisah desimal; bagian pecahan
+     dibaca sebagai rangkaian digit); token digit berkoma = desimal
+     ("20,50" -> 20.5, titik tetap pemisah ribuan: "1.000" -> 1000);
+     kata pecahan: "setengah" -> 0.5, "seperempat" -> 0.25, "tiga
+     perempat" -> 0.75 (boleh sesudah bilangan bulat: "satu setengah"
+     -> 1.5). Mengembalikan angka, atau null bila tidak ada angka
+     yang dikenali. */
+  var SATUAN_KATA = { nol: 0, satu: 1, dua: 2, tiga: 3, empat: 4, lima: 5, enam: 6, tujuh: 7, delapan: 8, sembilan: 9 };
+  /* v1.8.8 — parse bilangan BULAT dari daftar kata (logika v1.8.5,
+     dipindah ke helper supaya dipakai ulang untuk bagian sebelum koma).
+     Token digit berkoma = desimal ("20,50" -> 20.5); token bertitik
+     = ribuan ("1.000" -> 1000). */
+  function angkaBulatDariKata(kata) {
+    var hasil = 0, sementara = 0, satuanTerakhir = 0, ketemu = false;
+    function tambahSatuan(n) { sementara += n; satuanTerakhir = n; ketemu = true; }
+    for (var i = 0; i < kata.length; i++) {
+      var k = kata[i];
+      if (!k) continue;
+      if (SATUAN_KATA[k] !== undefined) { tambahSatuan(SATUAN_KATA[k]); continue; }
+      if (/^\d+([.,]\d+)*$/.test(k)) {
+        var tokenAngka;
+        if (k.indexOf(",") !== -1) tokenAngka = parseFloat(k.replace(/\./g, "").replace(",", "."));
+        else tokenAngka = parseInt(k.replace(/\./g, ""), 10);
+        tambahSatuan(tokenAngka); continue;
+      }
+      if (k === "sepuluh") { tambahSatuan(10); continue; }
+      if (k === "sebelas") { tambahSatuan(11); continue; }
+      if (k === "belas") { sementara += 10; ketemu = true; continue; } /* "dua belas" */
+      if (k === "puluh") { sementara = sementara - satuanTerakhir + satuanTerakhir * 10; ketemu = true; continue; } /* "dua puluh" */
+      if (k === "seratus") { sementara += 100; ketemu = true; continue; }
+      if (k === "ratus") { sementara = sementara === 0 ? 100 : sementara * 100; ketemu = true; continue; } /* "dua ratus" */
+      if (k === "seribu") { hasil += 1000; sementara = 0; satuanTerakhir = 0; ketemu = true; continue; }
+      if (k === "ribu") { hasil += sementara * 1000; sementara = 0; satuanTerakhir = 0; ketemu = true; continue; }
+      if (k === "sejuta") { hasil += 1000000; sementara = 0; satuanTerakhir = 0; ketemu = true; continue; }
+      if (k === "juta") { hasil += (sementara === 0 ? 1000000 : sementara * 1000000); sementara = 0; satuanTerakhir = 0; ketemu = true; continue; }
+      var gabung = k.match(/^(satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)(belas|puluh|ratus)$/);
+      if (gabung) {
+        var n = SATUAN_KATA[gabung[1]];
+        if (gabung[2] === "belas") sementara += 10 + n;
+        else if (gabung[2] === "puluh") sementara += n * 10;
+        else sementara += n * 100;
+        ketemu = true; continue;
+      }
+      /* kata lain (mis. "rupiah") diabaikan */
+    }
+    if (!ketemu) return null;
+    return hasil + sementara;
+  }
+  /* v1.8.8 — parse bagian PECAHAN sesudah "koma"/"titik" sebagai
+     rangkaian digit ("lima" -> 0.5, "lima puluh" -> 0.50, "nol lima"
+     -> 0.05, "dua lima" -> 0.25). Kata yang bukan angka menghentikan
+     pembacaan (mis. satuan "kilo" di ujung ucapan). */
+  function pecahanDigitDariKata(kata) {
+    var digit = "";
+    for (var i = 0; i < kata.length; i++) {
+      var k = kata[i];
+      if (!k) continue;
+      if (/^\d[\d.,]*$/.test(k)) { digit += k.replace(/[.,]/g, ""); continue; }
+      if (SATUAN_KATA[k] !== undefined) {
+        var n = SATUAN_KATA[k];
+        var berikut = kata[i + 1];
+        if (berikut === "puluh") { digit += String(n * 10); i++; continue; }
+        if (berikut === "belas") { digit += String(10 + n); i++; continue; }
+        if (berikut === "ratus") { digit += String(n * 100); i++; continue; }
+        digit += String(n); continue;
+      }
+      if (k === "sepuluh") { digit += "10"; continue; }
+      if (k === "sebelas") { digit += "11"; continue; }
+      if (k === "seratus") { digit += "100"; continue; }
+      var gabung = k.match(/^(satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)(belas|puluh|ratus)$/);
+      if (gabung) {
+        var m = SATUAN_KATA[gabung[1]];
+        if (gabung[2] === "belas") digit += String(10 + m);
+        else if (gabung[2] === "puluh") digit += String(m * 10);
+        else digit += String(m * 100);
+        continue;
+      }
+      break;
+    }
+    if (!digit) return null;
+    return parseInt(digit, 10) / Math.pow(10, digit.length);
+  }
+  function angkaDariUcapan(teks) {
+    if (teks == null) return null;
+    var bersih = String(teks).toLowerCase().replace(/rp(?=\d)/g, "").replace(/[^a-z0-9.,]/g, " ");
+    var kata = bersih.split(/\s+/).filter(function (k) { return !!k; });
+    if (!kata.length) return null;
+    /* kata pecahan: "setengah" / "seperempat" / "<n> perempat" */
+    var idxSeperempat = kata.indexOf("seperempat");
+    if (idxSeperempat !== -1) {
+      var bulatSeperempat = angkaBulatDariKata(kata.slice(0, idxSeperempat));
+      return (bulatSeperempat || 0) + 0.25;
+    }
+    var idxSetengah = kata.indexOf("setengah");
+    if (idxSetengah !== -1) {
+      var bulatSetengah = angkaBulatDariKata(kata.slice(0, idxSetengah));
+      return (bulatSetengah || 0) + 0.5;
+    }
+    var idxPerempat = kata.indexOf("perempat");
+    if (idxPerempat !== -1) {
+      var pembilangKata = kata[idxPerempat - 1];
+      var pembilang = pembilangKata !== undefined && SATUAN_KATA[pembilangKata] !== undefined ? SATUAN_KATA[pembilangKata] : null;
+      if (pembilang !== null) {
+        var bulatPerempat = angkaBulatDariKata(kata.slice(0, idxPerempat - 1));
+        return (bulatPerempat || 0) + pembilang / 4;
+      }
+    }
+    /* pemisah desimal: kata "koma" / "titik" */
+    var idxDes = -1;
+    for (var i = 0; i < kata.length; i++) { if (kata[i] === "koma" || kata[i] === "titik") { idxDes = i; break; } }
+    if (idxDes !== -1) {
+      var bulat = angkaBulatDariKata(kata.slice(0, idxDes));
+      var pecah = pecahanDigitDariKata(kata.slice(idxDes + 1));
+      if (bulat === null && pecah === null) return null;
+      return (bulat || 0) + (pecah || 0);
+    }
+    return angkaBulatDariKata(kata);
+  }
+
+  /* v1.8.7 — barcode dari ucapan: kata digit (nol–sembilan) digabung
+     jadi rangkaian digit ("delapan sembilan sembilan" -> "899");
+     token yang sudah berupa digit dipakai apa adanya (termasuk
+     campuran kata + digit: "delapan 99" -> "899"); bila ada kata
+     lain, teks mentah dipakai dengan spasi dibersihkan. */
+  function digitDariUcapan(teks) {
+    if (teks == null) return "";
+    var bersih = String(teks).trim().toLowerCase().replace(/[^a-z0-9]/g, " ");
+    var kata = bersih.split(/\s+/).filter(function (k) { return !!k; });
+    if (!kata.length) return "";
+    var digit = [];
+    for (var i = 0; i < kata.length; i++) {
+      var k = kata[i];
+      if (/^\d+$/.test(k)) { digit.push(k); continue; }
+      if (SATUAN_KATA[k] !== undefined) { digit.push(String(SATUAN_KATA[k])); continue; }
+      return bersih.replace(/\s+/g, "");
+    }
+    return digit.join("");
   }
 
   /* Format jumlah: 2 -> "2", 0.5 -> "0,5", 100 -> "100". */
@@ -238,15 +554,30 @@
     return [1, 2, 5];
   }
 
+  /* v2.0.0 — KETUK SAJA (keluhan ARIFIN 30 Nov 2026: gulir ke bawah
+     langsung membuka kolom sendiri). Ketuk = jari naik dengan gerak
+     <= 12px dalam <= 600 ms; selebihnya itu gulir. Murni (tanpa DOM)
+     supaya bisa diuji langsung. */
+  var KETUK_GERAK_MAKS_PX = 12;
+  var KETUK_WAKTU_MAKS_MS = 600;
+  function ketukAdalahTap(awal, akhir) {
+    if (!awal || !akhir) return false;
+    var dx = (akhir.x || 0) - (awal.x || 0);
+    var dy = (akhir.y || 0) - (awal.y || 0);
+    var gerak = Math.sqrt(dx * dx + dy * dy);
+    var lama = (akhir.t || 0) - (awal.t || 0);
+    return gerak <= KETUK_GERAK_MAKS_PX && lama >= 0 && lama <= KETUK_WAKTU_MAKS_MS;
+  }
+
   function produkContoh() {
     return [
-      { id: "p1", nama: "Minyak Goreng 2L", kategori: "Sembako", harga: 42000, hpp: 36000, stok: 12, satuan: "Pcs", barcodes: ["899123456001"], minStok: 5 },
-      { id: "p2", nama: "Minyak Goreng Curah", kategori: "Sembako", harga: 15000, hpp: 12000, stok: 50, satuan: "Liter", barcodes: ["899123456002"], minStok: 5 },
-      { id: "p3", nama: "Kopi Sachet", kategori: "Minuman", harga: 1500, hpp: 1000, stok: 48, satuan: "Pcs", barcodes: ["899123456003"], minStok: 10 },
-      { id: "p4", nama: "Mie Instan", kategori: "Makanan", harga: 3500, hpp: 2800, stok: 30, satuan: "Pcs", barcodes: ["899123456004"], minStok: 5 },
-      { id: "p5", nama: "Sirup Melon", kategori: "Minuman", harga: 25, hpp: 18, stok: 5000, satuan: "mili", barcodes: ["899123456005"], minStok: 5 },
-      { id: "p6", nama: "Gorengan Pisang", kategori: "Gorengan", harga: 2000, hpp: 1200, stok: null, satuan: "Pcs", barcodes: [], minStok: 5 },
-      { id: "p7", nama: "Es Teh Manis", kategori: "Minuman", harga: 5000, hpp: 2000, stok: null, satuan: "Pcs", barcodes: [], minStok: 5 }
+      { id: "p1", nama: "Minyak Goreng 2L", kategori: "Sembako", harga: 42000, hpp: 36000, stok: 12, satuan: "Pcs", barcodes: ["899123456001"], minStok: 5, foto: "produk/p1-minyak-goreng-2l.jpg" },
+      { id: "p2", nama: "Minyak Goreng Curah", kategori: "Sembako", harga: 15000, hpp: 12000, stok: 50, satuan: "Liter", barcodes: ["899123456002"], minStok: 5, foto: "produk/p2-minyak-goreng-curah.jpg" },
+      { id: "p3", nama: "Kopi Sachet", kategori: "Minuman", harga: 1500, hpp: 1000, stok: 48, satuan: "Pcs", barcodes: ["899123456003"], minStok: 10, foto: "produk/p3-kopi-sachet.jpg" },
+      { id: "p4", nama: "Mie Instan", kategori: "Makanan", harga: 3500, hpp: 2800, stok: 30, satuan: "Pcs", barcodes: ["899123456004"], minStok: 5, foto: "produk/p4-mie-instan.jpg" },
+      { id: "p5", nama: "Sirup Melon", kategori: "Minuman", harga: 25, hpp: 18, stok: 5000, satuan: "mili", barcodes: ["899123456005"], minStok: 5, foto: "produk/p5-sirup-melon.jpg" },
+      { id: "p6", nama: "Gorengan Pisang", kategori: "Gorengan", harga: 2000, hpp: 1200, stok: null, satuan: "Pcs", barcodes: [], minStok: 5, foto: "produk/p6-gorengan-pisang.jpg" },
+      { id: "p7", nama: "Es Teh Manis", kategori: "Minuman", harga: 5000, hpp: 2000, stok: null, satuan: "Pcs", barcodes: [], minStok: 5, foto: "produk/p7-es-teh-manis.jpg" }
     ];
   }
 
@@ -341,6 +672,48 @@
     return angka(bayar) - angka(total);
   }
 
+  /* ---------- KODE PROMO (v2.0.2, ganti Diskon Rp) ----------
+     Daftar kode disimpan di localStorage (KEY_PROMO): [{kode, diskon}].
+     Kode dinormalisasi (huruf besar, tanpa spasi) supaya "kopi10" dan
+     "KOPI10" sama. Diskon Rp dipotong dari subtotal lewat hitungTotal
+     yang sama (diskon = potongan promo). Fungsi-fungsi ini murni
+     (tanpa DOM) supaya bisa diuji di Node. */
+  function normalisasiKodePromo(kode) {
+    return String(kode || "").trim().toUpperCase().replace(/\s+/g, "");
+  }
+  function cariPromo(daftar, kode) {
+    var k = normalisasiKodePromo(kode);
+    if (!k) return null;
+    var list = Array.isArray(daftar) ? daftar : [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && normalisasiKodePromo(list[i].kode) === k) return list[i];
+    }
+    return null;
+  }
+  function validasiPromo(daftar, kode, diskon) {
+    var k = normalisasiKodePromo(kode);
+    if (!k) return { ok: false, pesan: "Isi kode promonya dulu." };
+    if (k.length > 20) return { ok: false, pesan: "Kode promo maksimal 20 huruf/angka." };
+    if (/[^A-Z0-9]/.test(k)) return { ok: false, pesan: "Kode promo hanya boleh huruf dan angka." };
+    var d = Math.floor(angka(diskon));
+    if (!(d > 0)) return { ok: false, pesan: "Isi diskonnya (Rp, lebih dari 0)." };
+    if (d > 10000000) return { ok: false, pesan: "Diskon maksimal Rp10.000.000." };
+    if (cariPromo(daftar, k)) return { ok: false, pesan: "Kode " + k + " sudah ada." };
+    return { ok: true, kode: k, diskon: d };
+  }
+  function tambahPromo(daftar, kode, diskon) {
+    var v = validasiPromo(daftar, kode, diskon);
+    if (!v.ok) return { ok: false, pesan: v.pesan, daftar: Array.isArray(daftar) ? daftar.slice() : [] };
+    var baru = (Array.isArray(daftar) ? daftar.slice() : []);
+    baru.push({ kode: v.kode, diskon: v.diskon });
+    return { ok: true, daftar: baru, pesan: "Kode promo " + v.kode + " ditambah." };
+  }
+  function hapusPromo(daftar, kode) {
+    var k = normalisasiKodePromo(kode);
+    var list = Array.isArray(daftar) ? daftar : [];
+    return list.filter(function (p) { return p && normalisasiKodePromo(p.kode) !== k; });
+  }
+
   function hitungLaba(items) {
     var l = 0;
     for (var i = 0; i < items.length; i++)
@@ -375,21 +748,30 @@
   }
 
   /* Teks struk untuk dikirim via WhatsApp. */
-  function teksStruk(trx) {
+  /* v1.9.3 (koreksi ARIFIN 27 Nov 16:03): baris pertama struk memakai
+     NAMA WARUNG bila sudah diisi di Pengaturan, fallback "KasirKu"
+     bila kosong. Satu teksStruk dipakai WA + printer + PDF, jadi nama
+     warung otomatis tampil di ketiganya. Logo TIDAK ikut dicetak
+     (bitmap printer + logo PDF ditunda ARIFIN). */
+  function teksStruk(trx, namaWarung) {
     var garis = "------------------------------";
-    var baris = ["*KasirKu*", trx.waktu, garis];
+    var nama = String(namaWarung || "").trim() || "KasirKu";
+    var baris = ["*" + nama + "*", trx.waktu, garis];
     trx.items.forEach(function (it) {
       baris.push(it.nama + " x " + formatQty(it.qty) + " " + (it.satuan || "Pcs")
         + " = " + rupiah(it.harga * it.qty));
     });
     baris.push(garis);
     baris.push("Subtotal: " + rupiah(trx.subtotal));
-    if (trx.diskon > 0) baris.push("Diskon: " + rupiah(trx.diskon));
+    if (trx.diskon > 0) baris.push(trx.promoKode ? "Kode promo " + trx.promoKode + ": -" + rupiah(trx.diskon) : "Diskon: " + rupiah(trx.diskon));
     baris.push("*Total: " + rupiah(trx.total) + "*");
-    /* v1.7.7 — baris Metode; QRIS: bayar = total, tanpa kembalian. */
-    baris.push("Metode: " + (trx.metode === "qris" ? "QRIS" : "Tunai"));
+    /* v1.7.7 — baris Metode; QRIS: bayar = total, tanpa kembalian.
+       v2.0.5 — Transfer Bank ikut pola QRIS (bayar = total, tanpa kembalian). */
+    baris.push("Metode: " + (trx.metode === "qris" ? "QRIS" : trx.metode === "transfer" ? "Transfer Bank" : "Tunai"));
     if (trx.metode === "qris") {
       baris.push("QRIS: " + rupiah(trx.bayar));
+    } else if (trx.metode === "transfer") {
+      baris.push("Transfer Bank: " + rupiah(trx.bayar));
     } else {
       baris.push("Tunai: " + rupiah(trx.bayar));
       baris.push("Kembalian: " + rupiah(trx.kembalian));
@@ -570,12 +952,14 @@
   }
 
   /* v1.7.7 — omset hari ini dipisah Tunai vs QRIS (untuk Laporan).
+     v2.0.5 — ditambah Transfer Bank (keranjang ketiga).
      Transaksi lama tanpa field metode dihitung Tunai (bawaan). */
   function ringkasanMetode(txns, tanggal) {
-    var t = { tunaiOmset: 0, tunaiJumlah: 0, qrisOmset: 0, qrisJumlah: 0 };
+    var t = { tunaiOmset: 0, tunaiJumlah: 0, qrisOmset: 0, qrisJumlah: 0, transferOmset: 0, transferJumlah: 0 };
     for (var i = 0; i < txns.length; i++) {
       if (txns[i].tanggal !== tanggal) continue;
       if (txns[i].metode === "qris") { t.qrisOmset += angka(txns[i].total); t.qrisJumlah++; }
+      else if (txns[i].metode === "transfer") { t.transferOmset += angka(txns[i].total); t.transferJumlah++; }
       else { t.tunaiOmset += angka(txns[i].total); t.tunaiJumlah++; }
     }
     return t;
@@ -653,14 +1037,28 @@
   }
 
   /* v1.8.3 — transaksi hari + metode: "qris" hanya yang metodenya qris;
-     "tunai" = tunai + transaksi lama tanpa field metode (bawaan tunai). */
+     "transfer" hanya yang metodenya transfer; "tunai" = tunai +
+     transaksi lama tanpa field metode (bawaan tunai). */
   function transaksiMetode(txns, tanggal, metode) {
-    var mauQris = metode === "qris";
     return (txns || []).filter(function (t) {
       if (!t || t.tanggal !== tanggal) return false;
-      return mauQris ? t.metode === "qris" : t.metode !== "qris";
+      if (metode === "qris") return t.metode === "qris";
+      if (metode === "transfer") return t.metode === "transfer";
+      return t.metode !== "qris" && t.metode !== "transfer";
     });
   }
+
+  /* v2.0.5 — rekening bank warung: {bank, nomor, nama}; yang tidak
+     lengkap / bukan objek -> null (dipakai Pengaturan + cadangan). */
+  function validasiRekening(r) {
+    if (!r || typeof r !== "object") return null;
+    var bank = String(r.bank || "").trim();
+    var nomor = String(r.nomor || "").trim();
+    var nama = String(r.nama || "").trim();
+    if (!bank || !nomor || !nama) return null;
+    return { bank: bank, nomor: nomor, nama: nama };
+  }
+  function rekeningAda(r) { return !!validasiRekening(r); }
 
   /* v1.8.3 — jam transaksi "HH:MM" dari id TRX-<ms>; bila id tidak ada,
      coba baca dari teks waktu ("26/11/2026, 17.45.00" -> "17:45");
@@ -787,7 +1185,7 @@
     return (kini - Number(ditampilkanMs)) >= CADANGAN_INGAT_HARI * 86400000;
   }
 
-  function buatTransaksi(items, diskon, bayar, sekarang, metode) {
+  function buatTransaksi(items, diskon, bayar, sekarang, metode, promoKode) {
     var subtotal = hitungSubtotal(items);
     var total = hitungTotal(subtotal, diskon);
     var d = sekarang || new Date();
@@ -796,8 +1194,12 @@
       waktu: d.toLocaleString("id-ID"),
       tanggal: tanggalHariIni(d),
       /* v1.7.7 — metode pembayaran ("tunai" bawaan; "qris" bila dipilih
-         di kasir). Transaksi lama tanpa field ini dihitung Tunai. */
-      metode: metode === "qris" ? "qris" : "tunai",
+         di kasir). v2.0.5 — "transfer" (Transfer Bank) bila dipilih.
+         Transaksi lama tanpa field ini dihitung Tunai. */
+      metode: metode === "qris" ? "qris" : metode === "transfer" ? "transfer" : "tunai",
+      /* v2.0.2 — kode promo yang dipakai (null bila tanpa promo; diskon
+         lama tanpa kode tetap tercatat sebagai "Diskon" di struk). */
+      promoKode: promoKode ? normalisasiKodePromo(promoKode) : null,
       items: items.map(function (it) {
         return { id: it.id, nama: it.nama, harga: angka(it.harga), hpp: angka(it.hpp), qty: angka(it.qty), satuan: it.satuan || "Pcs" };
       }),
@@ -832,17 +1234,39 @@
     return d < 0 ? 0 : d;
   }
 
-  /* Status lisensi: {status: "belum-mulai"|"trial"|"aktif"|"terkunci", sisaHari}.
-     Aktif = sudah masukkan kode (selamanya). Belum-mulai (v1.5) = layar
-     sambutan belum dijawab — trial BELUM jalan. Trial = sisa hari hitung
-     mundur sejak tombol trial diketuk. Terkunci = trial habis dan belum aktif. */
+  /* Status lisensi: {status: "belum-mulai"|"trial"|"aktif"|"langganan"|"terkunci", sisaHari, alasan?}.
+     Aktif = sudah masukkan kode sekali bayar (selamanya). Langganan =
+     kode bulanan masih dalam 30 hari sejak dimasukkan (aktifMs).
+     Belum-mulai (v1.5) = layar sambutan belum dijawab — trial BELUM
+     jalan. Trial = sisa hari hitung mundur sejak tombol trial diketuk.
+     Terkunci = trial habis / langganan habis dan belum aktif; alasan
+     "langganan-habis" hanya untuk langganan yang kedaluwarsa (dipakai
+     layar kunci supaya pesannya "Perpanjang", bukan "Masa Percobaan
+     Habis"). Lisensi lama tanpa jenis/aktifMs = sekali bayar. */
   function statusLisensi(lisensi, sekarangMs) {
     var l = lisensi || {};
-    if (l.aktif) return { status: "aktif", sisaHari: null };
+    if (l.aktif) {
+      if (l.jenis === "bulanan" && l.aktifMs) {
+        var berlalu = hariBerlalu(l.aktifMs, sekarangMs);
+        if (berlalu < MASA_LANGGANAN_HARI) return { status: "langganan", sisaHari: MASA_LANGGANAN_HARI - berlalu };
+        return { status: "terkunci", sisaHari: 0, alasan: "langganan-habis" };
+      }
+      return { status: "aktif", sisaHari: null };
+    }
+    /* v1.9.0 — server menemukan langganan habis lebih dulu dari jam
+       lokal (periksaIkatanKode): alasan tersimpan supaya layar kunci
+       tetap menampilkan pesan perpanjang. */
+    if (l.alasanTerkunci === "langganan-habis") return { status: "terkunci", sisaHari: 0, alasan: "langganan-habis" };
     if (!l.installMs) return { status: "belum-mulai", sisaHari: null };
-    var berlalu = hariBerlalu(l.installMs, sekarangMs);
-    if (berlalu < TRIAL_HARI) return { status: "trial", sisaHari: TRIAL_HARI - berlalu };
+    var berlaluTrial = hariBerlalu(l.installMs, sekarangMs);
+    if (berlaluTrial < TRIAL_HARI) return { status: "trial", sisaHari: TRIAL_HARI - berlaluTrial };
     return { status: "terkunci", sisaHari: 0 };
+  }
+
+  /* Jenis kode dari record RTDB: "bulanan" bila record ditulis webhook
+     v1.9.0 untuk order langganan; apapun selain itu = sekali bayar. */
+  function jenisKodeRek(rek) {
+    return (rek && rek.jenis === "bulanan") ? "bulanan" : "sekali";
   }
 
   function normalisasiKode(kode) {
@@ -955,6 +1379,14 @@
      mengizinkan tulis bila kode belum kedaluwarsa dan status "belum"
      atau "dipakai" (berkas backend/firebase-rules.json WAJIB
      diterbitkan ulang di console). */
+  /* v1.9.0 — hasil ok membawa jenis + masa pakai dari record:
+     {ok, jenis: "sekali"|"bulanan", aktifMs?, berlakuPakaiMs?, sudah?}.
+     Kode bulanan: aktivasi PERTAMA menulis aktifMs + berlakuPakaiMs
+     (30 hari sejak dimasukkan) ke record — SEKALIGUS dengan ikat
+     deviceId (satu PATCH); rules mengizinkan tulis-sekali kedua
+     field itu (backend/firebase-rules.json). Aktivasi ulang di
+     perangkat yang sama TIDAK menulis ulang (masa pakai jalan terus
+     dari aktivasi pertama). */
   function cekKodeFirebase(dbUrl, kode, deviceId, fetchFn, sekarangMs) {
     kode = normalisasiKode(kode);
     if (!validasiFormatKode(kode)) return Promise.resolve({ ok: false, alasan: "format-salah" });
@@ -968,23 +1400,31 @@
       if (!r || r.ok === false) return { ok: false, alasan: "server-menolak" };
       return r.json().then(function (rek) {
         if (!rek) return { ok: false, alasan: "tidak-ditemukan" };
+        var jenis = jenisKodeRek(rek);
         if (rek.status === "dipakai" && rek.deviceId && rek.deviceId !== deviceId)
           return { ok: false, alasan: "dipakai" };
         if (rek.status === "dipakai" && rek.deviceId === deviceId)
-          return { ok: true, sudah: true };
+          return { ok: true, sudah: true, jenis: jenis, aktifMs: rek.aktifMs || null, berlakuPakaiMs: rek.berlakuPakaiMs || null };
         if (rek.berlakuSampaiMs && Number(rek.berlakuSampaiMs) < sekarang)
           return { ok: false, alasan: "kedaluwarsa" };
         var patch = { deviceId: deviceId };
         /* Status hanya ditulis bila masih "belum" — menulis status
            "dipakai" di atas status "dipakai" ditolak rules. */
         if (rek.status !== "dipakai") patch.status = "dipakai";
+        var aktifMs = null, berlakuPakaiMs = null;
+        if (jenis === "bulanan") {
+          aktifMs = sekarang;
+          berlakuPakaiMs = sekarang + MASA_LANGGANAN_HARI * 86400000;
+          patch.aktifMs = aktifMs;
+          patch.berlakuPakaiMs = berlakuPakaiMs;
+        }
         return f(alamat, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(patch)
         }).then(function (r2) {
           if (!r2 || r2.ok === false) return { ok: false, alasan: "server-menolak" };
-          return { ok: true };
+          return { ok: true, jenis: jenis, aktifMs: aktifMs, berlakuPakaiMs: berlakuPakaiMs };
         });
       }, function () { return { ok: false, alasan: "server-menolak" }; });
     }).catch(function () { return { ok: false, alasan: alasanJaringan() }; });
@@ -997,7 +1437,11 @@
      diterima dan ikut diikat ke record (migrasi). PATCH memakai
      mekanisme yang SAMA dengan aktivasi (fetch polos TANPA secret):
      {deviceId, perangkatLama, email?} (+ status bila masih "belum").
-     Mengembalikan Promise {ok, alasan?, sudah?, ikatUlang?}. */
+     Mengembalikan Promise {ok, alasan?, sudah?, ikatUlang?, jenis?,
+     aktifMs?, berlakuPakaiMs?}. v1.9.0 — pindah kode bulanan MEMBAWA
+     masa pakai lama (aktifMs/berlakuPakaiMs dari record), bukan mulai
+     30 hari baru; bila record bulanan belum punya aktifMs (aktivasi
+     pertama sebelum v1.9.0), ditulis sekarang sebagai fallback. */
   function pindahPerangkat(dbUrl, kode, deviceId, email, fetchFn, sekarangMs) {
     kode = normalisasiKode(kode);
     if (!validasiFormatKode(kode)) return Promise.resolve({ ok: false, alasan: "format-salah" });
@@ -1013,8 +1457,9 @@
       if (!r || r.ok === false) return { ok: false, alasan: "server-menolak" };
       return r.json().then(function (rek) {
         if (!rek) return { ok: false, alasan: "tidak-ditemukan" };
+        var jenis = jenisKodeRek(rek);
         if (rek.status === "dipakai" && rek.deviceId === deviceId)
-          return { ok: true, sudah: true };
+          return { ok: true, sudah: true, jenis: jenis, aktifMs: rek.aktifMs || null, berlakuPakaiMs: rek.berlakuPakaiMs || null };
         var emailRek = normalisasiEmail(rek.email);
         if (emailRek && emailDiketik !== emailRek)
           return { ok: false, alasan: "email-tidak-cocok" };
@@ -1023,13 +1468,20 @@
         var patch = { deviceId: deviceId, perangkatLama: rek.deviceId || null };
         if (rek.status !== "dipakai") patch.status = "dipakai";
         if (!emailRek && emailDiketik) patch.email = emailDiketik;
+        var aktifMs = rek.aktifMs || null, berlakuPakaiMs = rek.berlakuPakaiMs || null;
+        if (jenis === "bulanan" && !aktifMs) {
+          aktifMs = sekarang;
+          berlakuPakaiMs = sekarang + MASA_LANGGANAN_HARI * 86400000;
+          patch.aktifMs = aktifMs;
+          patch.berlakuPakaiMs = berlakuPakaiMs;
+        }
         return f(alamat, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(patch)
         }).then(function (r2) {
           if (!r2 || r2.ok === false) return { ok: false, alasan: "server-menolak" };
-          return { ok: true, ikatUlang: true };
+          return { ok: true, ikatUlang: true, jenis: jenis, aktifMs: aktifMs, berlakuPakaiMs: berlakuPakaiMs };
         });
       }, function () { return { ok: false, alasan: "server-menolak" }; });
     }).catch(function () { return { ok: false, alasan: alasanJaringan() }; });
@@ -1062,7 +1514,10 @@
      berlisensi): terkunci = record punya deviceId yang BUKAN perangkat
      ini (lisensi pindah / ikat ulang darurat dari perangkat lain).
      Gagal baca / tidak ada record / deviceId kosong = tidak terkunci
-     (jangan kunci pengguna karena gangguan jaringan). */
+     (jangan kunci pengguna karena gangguan jaringan). v1.9.0 —
+     terkunci juga bila masa pakai langganan di server sudah lewat
+     (berlakuPakaiMs < sekarang): alasan "langganan-habis" supaya layar
+     kunci menampilkan pesan perpanjang. */
   function periksaIkatanKode(dbUrl, kode, deviceId, fetchFn) {
     kode = normalisasiKode(kode);
     if (!validasiFormatKode(kode)) return Promise.resolve({ terkunci: false });
@@ -1076,7 +1531,10 @@
       return r.json();
     }).then(function (rek) {
       if (!rek || !rek.deviceId) return { terkunci: false };
-      return { terkunci: rek.deviceId !== deviceId };
+      if (rek.berlakuPakaiMs && Number(rek.berlakuPakaiMs) < Date.now())
+        return { terkunci: true, alasan: "langganan-habis" };
+      if (rek.deviceId !== deviceId) return { terkunci: true, alasan: "pindah" };
+      return { terkunci: false };
     }).catch(function () { return { terkunci: false }; });
   }
 
@@ -1142,7 +1600,7 @@
      TANPA ?auth=, TANPA secret (secret TIDAK PERNAH masuk aplikasi).
      Mengembalikan Promise berisi isi node {versi, vc, tautan} atau
      null bila node tidak ada / fetch gagal / tidak ada internet. */
-  var VERSI_KODE = 27;   /* HARUS sama dengan versionCode AndroidManifest */
+  var VERSI_KODE = 41;   /* HARUS sama dengan versionCode AndroidManifest */
   var LINK_UPDATE = "https://lynk.id/immangarif/4dvo1rqp7r3v"; /* listing gratis */
   var KEY_UPDATE_TERAKHIR = "kasirku_update_terakhir_v1"; /* tanggal YYYY-MM-DD terakhir dialog tampil */
   function bacaInfoVersi(dbUrl, fetchFn) {
@@ -1255,6 +1713,8 @@
      pengaturan huruf. SENGAJA TIDAK berisi lisensi/kode/deviceId —
      lisensi tetap terikat perangkat dan tidak boleh pindah lewat backup.
      v1.7.7 — gambar QRIS ikut cadangan (pengaturan.qrisGambar).
+     v1.9.3 — nama + logo warung dan kontrol mic ikut cadangan.
+     v2.0.2 — ukuran kolom produk + daftar kode promo ikut cadangan.
      Pulihkan menimpa data di HP, jadi minta konfirmasi dulu di DOM. */
   function buatBackup(products, txns, kasbon, pengaturan) {
     return {
@@ -1264,7 +1724,15 @@
       produk: products || [],
       transaksi: txns || [],
       kasbon: kasbon || [],
-      pengaturan: { huruf: (pengaturan && pengaturan.huruf) || "normal", qrisGambar: (pengaturan && pengaturan.qrisGambar) || null }
+      pengaturan: { huruf: (pengaturan && pengaturan.huruf) || "normal", qrisGambar: (pengaturan && pengaturan.qrisGambar) || null,
+        rekening: validasiRekening(pengaturan && pengaturan.rekening),
+        namaWarung: (pengaturan && pengaturan.namaWarung) || "", logoWarung: (pengaturan && pengaturan.logoWarung) || null,
+        micTampil: (pengaturan && typeof pengaturan.micTampil === "boolean") ? pengaturan.micTampil : true,
+        micOpacity: (pengaturan && pengaturan.micOpacity) || "0.9",
+        ukuranKolom: normalisasiUkuranKolom(pengaturan && pengaturan.ukuranKolom),
+        promo: (pengaturan && Array.isArray(pengaturan.promo) ? pengaturan.promo : []).filter(function (p) {
+          return p && normalisasiKodePromo(p.kode) && angka(p.diskon) > 0;
+        }).map(function (p) { return { kode: normalisasiKodePromo(p.kode), diskon: Math.floor(angka(p.diskon)) }; }) }
     };
   }
   /* Periksa isi file backup sebelum dipulihkan. Mengembalikan
@@ -1289,7 +1757,27 @@
     /* v1.7.7 — gambar QRIS ikut pulih; yang bukan data URL gambar dibuang. */
     var qrisGambar = (obj.pengaturan && obj.pengaturan.qrisGambar) || null;
     if (qrisGambar && (typeof qrisGambar !== "string" || qrisGambar.indexOf("data:image/") !== 0)) qrisGambar = null;
-    return { ok: true, produk: produk, transaksi: transaksi, kasbon: kasbon, pengaturan: { huruf: huruf, qrisGambar: qrisGambar } };
+    /* v2.0.5 — rekening bank ikut pulih; yang tidak lengkap dibuang. */
+    var rekening = validasiRekening(obj.pengaturan && obj.pengaturan.rekening);
+    /* v1.9.3 — nama + logo warung dan kontrol mic ikut pulih. */
+    var namaWarung = (obj.pengaturan && typeof obj.pengaturan.namaWarung === "string") ? obj.pengaturan.namaWarung : "";
+    var logoWarung = (obj.pengaturan && obj.pengaturan.logoWarung) || null;
+    if (logoWarung && (typeof logoWarung !== "string" || logoWarung.indexOf("data:image/") !== 0)) logoWarung = null;
+    var micTampil = (obj.pengaturan && typeof obj.pengaturan.micTampil === "boolean") ? obj.pengaturan.micTampil : true;
+    var micOpacity = (obj.pengaturan && obj.pengaturan.micOpacity) || "0.9";
+    if (["1", "0.9", "0.5", "0.1"].indexOf(micOpacity) === -1) micOpacity = "0.9";
+    /* v2.0.2 — ukuran kolom + daftar kode promo ikut pulih (entri
+       rusak/dobel dibuang, kode dinormalisasi). */
+    var ukuranKolom = normalisasiUkuranKolom(obj.pengaturan && obj.pengaturan.ukuranKolom);
+    var promo = [];
+    if (obj.pengaturan && Array.isArray(obj.pengaturan.promo)) {
+      obj.pengaturan.promo.forEach(function (p) {
+        var k = p && normalisasiKodePromo(p.kode);
+        var d = p ? Math.floor(angka(p.diskon)) : 0;
+        if (k && d > 0 && !cariPromo(promo, k)) promo.push({ kode: k, diskon: d });
+      });
+    }
+    return { ok: true, produk: produk, transaksi: transaksi, kasbon: kasbon, pengaturan: { huruf: huruf, qrisGambar: qrisGambar, rekening: rekening, namaWarung: namaWarung, logoWarung: logoWarung, micTampil: micTampil, micOpacity: micOpacity, ukuranKolom: ukuranKolom, promo: promo } };
   }
   /* Rekap harian sebagai CSV (pemisah titik koma — Excel Indonesia).
      Baris pertama judul kolom, lalu satu baris per tanggal. */
@@ -1317,6 +1805,10 @@
     SKALA_HURUF: SKALA_HURUF, skalaHuruf: skalaHuruf, getarAman: getarAman,
     rupiah: rupiah, angka: angka, formatQty: formatQty,
     bacaUang: bacaUang, formatRibu: formatRibu,
+    /* v1.8.5 — pengurai angka ucapan */
+    angkaDariUcapan: angkaDariUcapan,
+    /* v1.8.7 — pengurai digit barcode dari ucapan */
+    digitDariUcapan: digitDariUcapan,
     tanggalHariIni: tanggalHariIni,
     isBulk: isBulk, butuhJumlah: butuhJumlah,
     satuanLabel: satuanLabel, stokTerbatas: stokTerbatas,
@@ -1325,6 +1817,8 @@
     barcodes: barcodes, tambahBarcode: tambahBarcode,
     susunKategori: susunKategori,
     teksStruk: teksStruk, linkWa: linkWa,
+    /* v1.9.3 — kunci setting nama/logo warung + kontrol mic */
+    KEY_WARUNG: KEY_WARUNG, KEY_MIC: KEY_MIC,
     /* v1.4 — ESC/POS 58mm + kunci printer tersimpan */
     ESCPOS_LEBAR: ESCPOS_LEBAR, KEY_PRINTER: KEY_PRINTER,
     escposBersih: escposBersih, escposPotongBaris: escposPotongBaris,
@@ -1340,12 +1834,19 @@
     hitungSubtotal: hitungSubtotal,
     hitungTotal: hitungTotal, hitungKembalian: hitungKembalian,
     hitungLaba: hitungLaba, adaHpp: adaHpp,
+    /* v2.0.2 — kode promo + ukuran kolom produk */
+    normalisasiKodePromo: normalisasiKodePromo, cariPromo: cariPromo,
+    validasiPromo: validasiPromo, tambahPromo: tambahPromo, hapusPromo: hapusPromo,
+    normalisasiUkuranKolom: normalisasiUkuranKolom, UKURAN_KOLOM_VALID: UKURAN_KOLOM_VALID,
     cariProduk: cariProduk, cariByBarcode: cariByBarcode,
     tambahItem: tambahItem,
     stokKurang: stokKurang, terapkanPenjualan: terapkanPenjualan,
     ringkasan: ringkasan, buatTransaksi: buatTransaksi,
     /* v1.7.7 — pemisah omset Tunai vs QRIS + kunci gambar QRIS */
     ringkasanMetode: ringkasanMetode, KEY_QRIS: KEY_QRIS,
+    /* v2.0.5 — rekening bank (Transfer Bank) */
+    KEY_REKENING: KEY_REKENING,
+    validasiRekening: validasiRekening, rekeningAda: rekeningAda,
     /* v1.7.8 — crop persegi */
     CROP_VP: CROP_VP,
     cropSkalaPas: cropSkalaPas, cropJepitOffset: cropJepitOffset,
@@ -1386,6 +1887,7 @@
     keputusanKembali: keputusanKembali,
     KEY_LISENSI: KEY_LISENSI,
     TRIAL_HARI: TRIAL_HARI, MASA_KODE_HARI: MASA_KODE_HARI,
+    MASA_LANGGANAN_HARI: MASA_LANGGANAN_HARI,
     buatIdPerangkat: buatIdPerangkat, hariBerlalu: hariBerlalu,
     statusLisensi: statusLisensi, validasiFormatKode: validasiFormatKode,
     normalisasiKode: normalisasiKode, sisaHariKode: sisaHariKode,
@@ -1401,7 +1903,12 @@
     /* v1.7.4 — pemberitahuan update */
     VERSI_KODE: VERSI_KODE, LINK_UPDATE: LINK_UPDATE,
     KEY_UPDATE_TERAKHIR: KEY_UPDATE_TERAKHIR,
-    perluTampilkanUpdate: perluTampilkanUpdate, bacaInfoVersi: bacaInfoVersi
+    perluTampilkanUpdate: perluTampilkanUpdate, bacaInfoVersi: bacaInfoVersi,
+    /* v2.0.0 — ketuk saja (logika murni, bisa diuji) */
+    ketukAdalahTap: ketukAdalahTap,
+    /* v2.0.0 — animasi + bunyi sukses (bisa diuji) */
+    tampilAnimSukses: tampilAnimSukses, sembunyiAnimSukses: sembunyiAnimSukses,
+    bunyiSukses: bunyiSukses, aturBunyiSukses: aturBunyiSukses
   };
 
   /* ================= LAPISAN DOM (hanya jalan di browser) ================= */
@@ -1424,6 +1931,40 @@
      di layar sambutan + layar kunci, dan beli kode lewat lynk.id. */
   var EMAIL_PENGEMBANG = "arifinskansal@gmail.com";
   var LINK_BELI_KODE = "https://lynk.id/immangarif/gz5eplyzomoo"; /* v1.7.2 — langsung ke listing kode */
+  /* v1.9.0 — LANGGANAN BULANAN: tautan listing langganan lynk.id
+     diambil dari node /versi (field "langganan") supaya listing bisa
+     dibuat SESUDAH aplikasi dibangun tanpa build ulang; parent
+     mengisi /versi.langganan = URL listing sesudah membuatnya.
+     Fallback = toko lynk.id (pembeli mencari "Langganan KasirKu
+     1 Bulan" di daftar produk). Disimpan di localStorage supaya
+     tetap bisa dipakai offline. */
+  var LINK_TOKO = "https://lynk.id/immangarif";
+  var KEY_TAUTAN_LANGGANAN = "kasirku_tautan_langganan_v1";
+  function tautanLangganan() {
+    try {
+      var t = localStorage.getItem(KEY_TAUTAN_LANGGANAN);
+      if (t && t.indexOf("https://lynk.id/") === 0) return t;
+    } catch (e) {}
+    return LINK_TOKO;
+  }
+  function muatTautanLangganan() {
+    try {
+      return L.bacaInfoVersi(DB_URL, (typeof fetch !== "undefined" ? fetch : null))
+        .then(function (info) {
+          if (info && typeof info.langganan === "string" && info.langganan.indexOf("https://lynk.id/") === 0) {
+            var lama = null;
+            try { lama = localStorage.getItem(KEY_TAUTAN_LANGGANAN); } catch (e) {}
+            if (lama !== info.langganan) {
+              try { localStorage.setItem(KEY_TAUTAN_LANGGANAN, info.langganan); } catch (e) {}
+              /* Tautan baru: segarkan layar supaya href perpanjang /
+                 kunci-beli memakai listing langsung (terapkanLisensi
+                 pertama jalan sebelum fetch ini selesai). */
+              terapkanLisensi();
+            }
+          }
+        }).catch(function () {});
+    } catch (e) { return Promise.resolve(); }
+  }
   var formFoto = null;      // data URL foto produk yang sedang diisi di form
   var formFotoNama = null;  // nama berkas foto yang dipilih di form (v1.8.4)
 
@@ -1499,6 +2040,10 @@
       if (st.status === "trial") {
         banner.style.display = "";
         banner.textContent = "Masa percobaan: sisa " + st.sisaHari + " hari — sesudah itu aplikasi terkunci sampai kode dimasukkan. Ketuk untuk masukkan kode.";
+      } else if (st.status === "langganan" && st.sisaHari <= 7) {
+        /* v1.9.0 — pengingat perpanjang: muncul 7 hari terakhir. */
+        banner.style.display = "";
+        banner.textContent = "Langganan: sisa " + st.sisaHari + " hari — ketuk untuk perpanjang.";
       } else banner.style.display = "none";
     }
     /* v1.5 — layar sambutan hanya bila trial belum pernah dimulai dan
@@ -1508,21 +2053,56 @@
     if (sambutan) sambutan.style.display = st.status === "belum-mulai" ? "flex" : "none";
     var kunci = el("layar-kunci");
     if (kunci) kunci.style.display = st.status === "terkunci" ? "flex" : "none";
+    /* v1.9.0 — layar kunci ikut alasan terkunci: langganan habis
+       menampilkan pesan perpanjang + tautan listing langganan
+       (bukan "Masa Percobaan Habis" + tautan kode sekali bayar). */
+    if (st.status === "terkunci") {
+      var kj = el("kunci-judul"), ks = el("kunci-subjudul"), kb = el("kunci-beli");
+      if (st.alasan === "langganan-habis") {
+        if (kj) kj.textContent = "🔒 Langganan Habis";
+        if (ks) ks.textContent = "Langganan bulanan sudah habis. Perpanjang di lynk.id, lalu masukkan kode baru.";
+        if (kb) { kb.href = tautanLangganan(); kb.textContent = "🛒 Perpanjang di lynk.id"; }
+      } else {
+        if (kj) kj.textContent = "🔒 Masa Percobaan Habis";
+        if (ks) ks.textContent = "Masa percobaan 7 hari sudah habis. Masukkan kode lisensi untuk membuka KasirKu selamanya. Kode dikirim ke email sesudah pembayaran.";
+        if (kb) { kb.href = LINK_BELI_KODE; kb.textContent = "🛒 Beli Kode di lynk.id"; }
+      }
+    }
     var info = el("lisensi-status");
     if (info) {
       info.textContent = st.status === "aktif" ? "Aktif selamanya (kode " + (lisensi.kode || "") + ")"
+        : st.status === "langganan" ? "Langganan aktif — sisa " + st.sisaHari + " hari (kode " + (lisensi.kode || "") + ")"
         : st.status === "trial" ? "Masa percobaan — sisa " + st.sisaHari + " hari"
         : st.status === "belum-mulai" ? "Belum dimulai — pilih Coba Gratis 7 Hari atau Masukkan Kode Unik"
+        : st.alasan === "langganan-habis" ? "TERKUNCI — langganan habis"
         : "TERKUNCI — masa percobaan habis";
     }
     var dev = el("lisensi-device");
     if (dev) dev.textContent = "ID perangkat: " + lisensi.deviceId;
-    /* v1.7.3 — kolom masukkan kode di kartu Lisensi hanya bila belum aktif. */
+    /* v1.9.0 — keterangan kartu Lisensi ikut jenis lisensi (langganan
+       BUKAN selamanya) + tautan perpanjang bila berlangganan / habis. */
+    var ket = el("lisensi-keterangan");
+    if (ket) {
+      if (st.status === "langganan") ket.textContent = "Langganan aktif 30 hari sejak kode dimasukkan. Perpanjang tiap bulan di lynk.id.";
+      else if (st.status === "aktif") ket.textContent = "Aplikasi kebuka selamanya dan tetap offline.";
+      else if (st.status === "terkunci" && st.alasan === "langganan-habis") ket.textContent = "Langganan habis. Perpanjang di lynk.id, lalu masukkan kode baru di bawah ini.";
+      else ket.textContent = "Masa percobaan 7 hari sejak install pertama. Sesudah aktif dengan kode, aplikasi kebuka selamanya dan tetap offline.";
+    }
+    var perpanjang = el("lisensi-perpanjang-bungkus");
+    if (perpanjang) {
+      var tampilPerpanjang = st.status === "langganan" || (st.status === "terkunci" && st.alasan === "langganan-habis");
+      perpanjang.style.display = tampilPerpanjang ? "" : "none";
+      if (tampilPerpanjang) { var pl = el("lisensi-perpanjang"); if (pl) pl.href = tautanLangganan(); }
+    }
+    /* v1.7.3 — kolom masukkan kode di kartu Lisensi hanya bila belum
+       aktif SEKALI BAYAR; langganan tetap butuh kolomnya (perpanjang =
+       masukkan kode bulanan baru). */
     var kodeWrap = el("lisensi-kode-bungkus");
     if (kodeWrap) kodeWrap.style.display = st.status === "aktif" ? "none" : "";
-    /* v1.8.1 — tombol Keluar hanya bila berlisensi kode. */
+    /* v1.8.1 — tombol Keluar hanya bila berlisensi kode (sekali bayar
+       atau langganan). */
     var keluar = el("btn-keluar-perangkat");
-    if (keluar) keluar.style.display = st.status === "aktif" ? "" : "none";
+    if (keluar) keluar.style.display = (st.status === "aktif" || st.status === "langganan") ? "" : "none";
     perbaruiTautanPenjual();
     /* v1.7 — pengingat cadangan 30 hari (hanya bila layar utama terbuka). */
     periksaPengingatCadangan();
@@ -1552,9 +2132,16 @@
           lisensi.aktif = true;
           lisensi.kode = L.normalisasiKode(kode);
           lisensi.email = null;
+          /* v1.9.0 — simpan jenis + awal masa pakai: bulanan tanpa
+             aktifMs dari server = mulai sekarang (fallback); sekali
+             bayar tidak memakai aktifMs. */
+          lisensi.jenis = hasil.jenis || "sekali";
+          if (lisensi.jenis === "bulanan") lisensi.aktifMs = hasil.aktifMs || lisensi.aktifMs || Date.now();
+          else lisensi.aktifMs = null;
+          lisensi.alasanTerkunci = null;
           simpanLisensi();
           terapkanLisensi();
-          toast("Kode diterima — aplikasi aktif selamanya");
+          toast(lisensi.jenis === "bulanan" ? "Kode diterima — langganan aktif 30 hari" : "Kode diterima — aplikasi aktif selamanya");
         } else {
           var teks = {
             "belum-diatur": "Pengaturan database belum diisi — hubungi penjual.",
@@ -1603,9 +2190,16 @@
           lisensi.aktif = true;
           lisensi.kode = L.normalisasiKode(kode);
           lisensi.email = null;
+          /* v1.9.0 — pindah kode bulanan MEMBAWA masa pakai lama dari
+             server (bukan mulai baru); fallback = sekarang bila
+             server tidak memberi aktifMs. */
+          lisensi.jenis = hasil.jenis || "sekali";
+          if (lisensi.jenis === "bulanan") lisensi.aktifMs = hasil.aktifMs || lisensi.aktifMs || Date.now();
+          else lisensi.aktifMs = null;
+          lisensi.alasanTerkunci = null;
           simpanLisensi();
           terapkanLisensi();
-          toast("Kode diterima — lisensi pindah ke perangkat ini");
+          toast(lisensi.jenis === "bulanan" ? "Kode diterima — langganan pindah ke perangkat ini" : "Kode diterima — lisensi pindah ke perangkat ini");
         } else {
           var teks = {
             "belum-diatur": "Pengaturan database belum diisi — hubungi penjual.",
@@ -1697,7 +2291,7 @@
        tetap sama dan data warung tetap ada. Trial BISA dimulai lagi —
        sama seperti pasang ulang hari ini. */
     var deviceId = lisensi ? lisensi.deviceId : null;
-    lisensi = { installMs: null, aktif: false, kode: null, email: null, deviceId: deviceId || L.buatIdPerangkat(), sambutan: false };
+    lisensi = { installMs: null, aktif: false, kode: null, email: null, jenis: null, aktifMs: null, alasanTerkunci: null, deviceId: deviceId || L.buatIdPerangkat(), sambutan: false };
     simpanLisensi();
     terapkanLisensi();
   }
@@ -1715,7 +2309,7 @@
   function periksaLisensiUlang() {
     if (lisensiUlangSudah || lisensiUlangDijadwalkan) return;
     var st = statusLisensiSekarang();
-    if (st.status !== "aktif") return;
+    if (st.status !== "aktif" && st.status !== "langganan") return;
     if (!lisensi.kode) return;
     if (typeof navigator !== "undefined" && navigator.onLine === false) return;
     lisensiUlangDijadwalkan = true;
@@ -1726,9 +2320,12 @@
         .then(function (hasil) {
           if (!hasil || !hasil.terkunci) return;
           lisensi.aktif = false;
+          /* v1.9.0 — server menemukan langganan habis: simpan alasan
+             supaya layar kunci menampilkan pesan perpanjang. */
+          if (hasil.alasan === "langganan-habis") lisensi.alasanTerkunci = "langganan-habis";
           simpanLisensi();
           terapkanLisensi();
-          toast("Lisensi sudah pindah ke perangkat lain.");
+          toast(hasil.alasan === "langganan-habis" ? "Langganan sudah habis — perpanjang di lynk.id." : "Lisensi sudah pindah ke perangkat lain.");
         });
     }, 1500);
   }
@@ -1835,6 +2432,380 @@
     toast("QRIS dihapus");
   }
 
+  /* ---------- rekening bank warung (v2.0.5 — Transfer Bank) ----------
+     Mirip gambar QRIS: diisi di Pengaturan > Rekening Bank, tersimpan
+     di localStorage (KEY_REKENING) dan ikut cadangan JSON. Tiga isian
+     wajib (nama bank, nomor rekening, nama pemilik); yang tidak
+     lengkap tidak disimpan (validasiRekening -> null). */
+  var KEY_REKENING_DOM = L.KEY_REKENING;
+  var rekening = null;
+  function muatRekening() {
+    try { rekening = L.validasiRekening(JSON.parse(localStorage.getItem(KEY_REKENING_DOM) || "null")); } catch (e) { rekening = null; }
+  }
+  function simpanRekening() { try { localStorage.setItem(KEY_REKENING_DOM, JSON.stringify(rekening)); } catch (e) { toast("Penyimpanan penuh — hapus foto produk yang besar, lalu coba lagi"); } }
+  function tampilkanRekening() {
+    var b = el("rekening-bank"), n = el("rekening-nomor"), p = el("rekening-nama");
+    if (b) b.value = rekening ? rekening.bank : "";
+    if (n) n.value = rekening ? rekening.nomor : "";
+    if (p) p.value = rekening ? rekening.nama : "";
+    var info = el("rekening-info");
+    if (info) info.textContent = rekening ? ("Tersimpan: " + rekening.bank + " • " + rekening.nomor + " • " + rekening.nama) : "Belum ada rekening tersimpan.";
+  }
+  function simpanRekeningDariForm() {
+    var r = L.validasiRekening({
+      bank: el("rekening-bank") ? el("rekening-bank").value : "",
+      nomor: el("rekening-nomor") ? el("rekening-nomor").value : "",
+      nama: el("rekening-nama") ? el("rekening-nama").value : ""
+    });
+    if (!r) { toast("Isi dulu nama bank, nomor rekening, dan nama pemilik."); return; }
+    rekening = r;
+    simpanRekening();
+    tampilkanRekening();
+    toast("Rekening bank tersimpan.");
+  }
+  function hapusRekening() {
+    rekening = null;
+    simpanRekening();
+    tampilkanRekening();
+    toast("Rekening bank dihapus.");
+  }
+
+  /* ---------- nama + logo warung (v1.9.3) ----------
+     Diisi di Pengaturan > Warung, tersimpan di localStorage (KEY_WARUNG),
+     tampil di header aplikasi + layar sambutan + baris pertama struk
+     (teksStruk, via namaWarungTampil()). Logo dipilih dari galeri/kamera
+     lalu dipotong persegi (crop yang sama dengan foto produk/QRIS),
+     disimpan JPEG latar putih maks 512px. Logo TIDAK dicetak (bitmap
+     printer + logo PDF ditunda ARIFIN) dan ikon launcher tidak berubah. */
+  var warungNama = "";
+  var warungLogo = null;
+  function muatWarung() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY_WARUNG) || "null");
+      if (o && typeof o === "object") {
+        warungNama = typeof o.nama === "string" ? o.nama : "";
+        warungLogo = (typeof o.logo === "string" && o.logo.indexOf("data:image/") === 0) ? o.logo : null;
+      }
+    } catch (e) { warungNama = ""; warungLogo = null; }
+  }
+  function simpanWarung() {
+    try { localStorage.setItem(KEY_WARUNG, JSON.stringify({ nama: warungNama, logo: warungLogo })); }
+    catch (e) { toast("Penyimpanan penuh — hapus foto produk yang besar, lalu coba lagi"); }
+  }
+  function namaWarungTampil() {
+    var n = String(warungNama || "").trim();
+    return n || "KasirKu";
+  }
+  function terapkanWarung() {
+    var img = el("logo-depan");
+    if (img) img.src = warungLogo || "icon-192.png";
+    var j = el("judul-warung");
+    if (j) j.textContent = namaWarungTampil();
+    var s = el("sambutan-judul");
+    if (s) s.textContent = "Selamat datang di " + namaWarungTampil() + " 👋";
+    var inp = el("warung-nama");
+    if (inp && document.activeElement !== inp) inp.value = warungNama;
+    var pr = el("warung-logo-pratinjau");
+    if (pr) pr.src = warungLogo || "icon-192.png";
+  }
+  function bacaLogo(file) {
+    if (!file) return;
+    if (file.type.indexOf("image/") !== 0) { toast("Pilih berkas gambar"); return; }
+    var reader = new FileReader();
+    reader.onload = function () { bukaCrop(reader.result, "logo"); };
+    reader.onerror = function () { toast("Gambar tidak bisa dibaca"); };
+    reader.readAsDataURL(file);
+  }
+  /* Logo disimpan JPEG latar putih (logo transparan tidak jadi kotak
+     hitam), sisi maks 512px; bila hasil masih >120 KB, ulangi di 320px
+     (localStorage cuma ~5 MB) — pola yang sama dengan perkecilFoto. */
+  function perkecilLogo(dataUrl, maksPx) {
+    var img = new Image();
+    img.onload = function () {
+      var skala = Math.min(1, maksPx / Math.max(img.width, img.height));
+      var w = Math.max(1, Math.round(img.width * skala));
+      var h = Math.max(1, Math.round(img.height * skala));
+      var c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      var g = c.getContext("2d");
+      g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h);
+      g.drawImage(img, 0, 0, w, h);
+      var hasil = c.toDataURL("image/jpeg", 0.85);
+      if (L.hitungUkuranDataUrl(hasil) > 120000 && maksPx > 320) { perkecilLogo(dataUrl, 320); return; }
+      warungLogo = hasil;
+      simpanWarung();
+      terapkanWarung();
+      toast("Logo diganti (" + Math.round(L.hitungUkuranDataUrl(hasil) / 1024) + " KB)");
+    };
+    img.onerror = function () { toast("Gambar tidak bisa dibaca"); };
+    img.src = dataUrl;
+  }
+  function hapusLogo() {
+    if (!warungLogo) { toast("Logo masih bawaan"); return; }
+    warungLogo = null;
+    simpanWarung();
+    terapkanWarung();
+    var inp = el("logo-file");
+    if (inp) inp.value = "";
+    toast("Logo dihapus");
+  }
+
+  /* ---------- kontrol tombol suara (v1.9.3) ----------
+     Diatur di Pengaturan > Tombol Suara, tersimpan di localStorage
+     (KEY_MIC): tampil/sembunyi + 4 tingkat transparansi (Jelas 1,
+     Terlihat 0.9, Samar 0.5, Sangat samar 0.1; bawaan Terlihat 0.9).
+     Transparansi lewat kelas mic-op-* (CSS) supaya saat mendengarkan
+     (.mendengarkan, opacity 1) tetap menang. Bila mic disembunyikan,
+     tidak ada ketukan mic — dan ketukan mic satu-satunya pemicu bridge
+     suara — jadi suara tidak bisa jalan tanpa sengaja. */
+  var MIC_OPACITY_KELAS = { "1": "mic-op-1", "0.9": "mic-op-09", "0.5": "mic-op-05", "0.1": "mic-op-01" };
+  var micTampil = true;
+  var micOpacity = "0.9";
+  /* v2.0.0 — posisi mic (piksel dari kiri/atas viewport). null = posisi
+     bawaan CSS (kanan 16px, bawah 140px). */
+  var micPos = { x: null, y: null };
+  function muatMic() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY_MIC) || "null");
+      if (o && typeof o === "object") {
+        if (typeof o.tampil === "boolean") micTampil = o.tampil;
+        if (typeof o.opacity === "string" && MIC_OPACITY_KELAS[o.opacity]) micOpacity = o.opacity;
+        if (typeof o.x === "number" && typeof o.y === "number") micPos = { x: o.x, y: o.y };
+      }
+    } catch (e) { micTampil = true; micOpacity = "0.9"; micPos = { x: null, y: null }; }
+  }
+  function simpanMic() {
+    try { localStorage.setItem(KEY_MIC, JSON.stringify({ tampil: micTampil, opacity: micOpacity, x: micPos.x, y: micPos.y })); }
+    catch (e) {}
+  }
+  function terapkanMic() {
+    var t = el("mic-mengambang");
+    if (t) {
+      t.style.display = micTampil ? "" : "none";
+      if (t.classList) {
+        var k;
+        for (k in MIC_OPACITY_KELAS) t.classList.remove(MIC_OPACITY_KELAS[k]);
+        t.classList.add(MIC_OPACITY_KELAS[micOpacity]);
+      }
+    }
+    var cb = el("mic-tampil");
+    if (cb) cb.checked = micTampil;
+    var sel = el("mic-opacity");
+    if (sel) sel.value = micOpacity;
+    micTerapkanPos();
+    micHindariTotal();
+  }
+
+  /* ---------- mic bisa diseret (v2.0.0) ----------
+     Tekan-seret untuk pindah ke mana saja DI DALAM aplikasi (bukan
+     overlay sistem); ketuk biasa tetap memicu suara. Posisi tersimpan
+     di KEY_MIC dan dipulihkan saat buka aplikasi. Mic tidak boleh
+     menutupi baris Total: sesudah seret / pulih / gulir berhenti,
+     bila menutupi, mic digeser ke atas baris Total. */
+  var micSeret = null;   // {awalX, awalY, micX, micY, geser} saat seret berjalan
+  var micAbaikanKlik = false;   // sesudah seret, klik yang mengikut diabaikan
+  function micUkuranLayar() {
+    var w = 390, h = 844;
+    try { if (typeof window !== "undefined" && window.innerWidth) w = window.innerWidth; } catch (e) {}
+    try { if (typeof window !== "undefined" && window.innerHeight) h = window.innerHeight; } catch (e) {}
+    return { w: w, h: h };
+  }
+  function micJepitPos(x, y) {
+    var layar = micUkuranLayar();
+    var maksX = Math.max(8, layar.w - 56 - 8);
+    var maksY = Math.max(8, layar.h - 56 - 8);
+    return { x: Math.max(8, Math.min(maksX, x)), y: Math.max(8, Math.min(maksY, y)) };
+  }
+  function micTerapkanPos() {
+    var t = el("mic-mengambang");
+    if (!t) return;
+    if (micPos.x === null || micPos.y === null) {
+      t.style.left = ""; t.style.top = "";
+      t.style.right = ""; t.style.bottom = "";
+      return;
+    }
+    var p = micJepitPos(micPos.x, micPos.y);
+    t.style.left = p.x + "px"; t.style.top = p.y + "px";
+    t.style.right = "auto"; t.style.bottom = "auto";
+  }
+  /* v2.0.3 — BAR BAYAR NEMPEL: tepi bawah bar = tepat di atas nav bawah.
+     Tinggi nav diukur live (bukan angka mati 61px) supaya bar tidak pernah
+     menutupi nav di perangkat apa pun; dipanggil saat mulai + saat resize
+     (keyboard naik/turun mengubah viewport). Dijaga try/catch + cek
+     offsetHeight supaya aman di harness uji DOM (tanpa layout). */
+  function aturBarBayar() {
+    var bar = el("bar-bayar");
+    if (!bar || !bar.style) return;
+    try {
+      var nav = document.querySelector ? document.querySelector("nav") : null;
+      var tinggi = nav && nav.offsetHeight ? nav.offsetHeight : 0;
+      if (tinggi > 0) bar.style.bottom = tinggi + "px";
+    } catch (e) {}
+  }
+  /* v2.0.1 (koreksi ARIFIN 30 Nov 2026, gambar referensi): mic TIDAK
+     boleh menutupi baris Total, tombol Tunai/QRIS, atau tombol
+     Simpan — di gambar referensi mic menutupi sebagian tombol QRIS
+     (itu CACAT, bukan contoh). Bar Total hijau v2.0.0 sudah dihapus,
+     jadi sasaran total-besar dihapus; yang dijaga sekarang: baris
+     Total di dalam keranjang + kedua tombol metode + Simpan.
+     v2.0.2 (tangkapan layar HP ARIFIN): mic juga TIDAK boleh menutupi
+     kontrol jumlah item keranjang (tombol - / + dan kolom jumlah) —
+     di tangkapan layar mic menutupi tombol + jumlah. Diulang maks
+     5 kali: sesudah digeser ke atas satu sasaran, mic bisa mendarat
+     di sasaran lain (mis. di atas QRIS ada baris Total) — perulangan
+     membereskannya dalam satu panggilan.
+     v2.0.3 — Simpan pindah ke bar bayar nempel (tetap id btn-simpan,
+     jadi tetap dijaga di sini) + Total di bar (#bar-total) ikut dijaga. */
+  function micHindariTotal() {
+    var t = el("mic-mengambang");
+    if (!t || !t.getBoundingClientRect) return;
+    var r = t.getBoundingClientRect();
+    if (!r || (r.width === 0 && r.height === 0)) return;
+    var sasaran = [];
+    var bTotal = el("total");
+    if (bTotal) {
+      var baris = null;
+      try { baris = bTotal.closest ? bTotal.closest(".ringkas") : null; } catch (e) {}
+      sasaran.push(baris || bTotal);
+    }
+    ["btn-metode-tunai", "btn-metode-qris", "btn-metode-transfer", "btn-simpan"].forEach(function (id) {
+      var b = el(id);
+      if (b) sasaran.push(b);
+    });
+    /* v2.0.3 — Total di bar bayar nempel: mic tidak boleh menutupinya. */
+    var barTotal = el("bar-total");
+    if (barTotal) sasaran.push(barTotal);
+    /* v2.0.2 — kontrol jumlah tiap baris keranjang (tombol - / + /
+       hapus + kolom jumlah): mic tidak boleh menutupinya. */
+    var wadahKeranjang = el("keranjang");
+    if (wadahKeranjang && wadahKeranjang.querySelectorAll) {
+      var kontrol = wadahKeranjang.querySelectorAll(".ci-aksi button, .ci-aksi input");
+      for (var k = 0; k < kontrol.length; k++) sasaran.push(kontrol[k]);
+    }
+    /* v2.0.2 — tombol panel struk bila panel terbuka (bug ARIFIN 30 Nov:
+       ia terjebak di struk; mic tidak boleh menutupi WA/Cetak/Tutup/✕). */
+    var panelStruk = el("panel-struk");
+    if (panelStruk && panelStruk.style.display === "block" && panelStruk.querySelectorAll) {
+      var tombolStruk = panelStruk.querySelectorAll(".btn, .btn-tutup-x");
+      for (var q = 0; q < tombolStruk.length; q++) sasaran.push(tombolStruk[q]);
+    }
+    for (var percobaan = 0; percobaan < 5; percobaan++) {
+      var kena = false;
+      for (var i = 0; i < sasaran.length; i++) {
+        var b = sasaran[i];
+        if (!b || !b.getBoundingClientRect) continue;
+        var rb = b.getBoundingClientRect();
+        if (!rb || (rb.width === 0 && rb.height === 0)) continue;
+        var tumpang = r.left < rb.right && r.right > rb.left && r.top < rb.bottom && r.bottom > rb.top;
+        if (!tumpang) continue;
+        var yBaru = rb.top - 56 - 8;
+        if (yBaru < 8) yBaru = rb.bottom + 8;
+        micPos = { x: (micPos.x === null ? Math.max(8, r.left) : micPos.x), y: Math.max(8, yBaru) };
+        micTerapkanPos();
+        try { r = t.getBoundingClientRect(); } catch (e) {}
+        kena = true;
+        break;
+      }
+      if (!kena) return;
+    }
+  }
+  function micMulaiSeret(e) {
+    var t = el("mic-mengambang");
+    if (!t) return;
+    var r = null;
+    try { r = t.getBoundingClientRect ? t.getBoundingClientRect() : null; } catch (err) {}
+    var x0 = (e && e.clientX) || 0, y0 = (e && e.clientY) || 0;
+    micSeret = {
+      awalX: x0, awalY: y0,
+      micX: (r ? r.left : (micPos.x === null ? 0 : micPos.x)),
+      micY: (r ? r.top : (micPos.y === null ? 0 : micPos.y)),
+      geser: false
+    };
+    try { if (t.setPointerCapture && e && e.pointerId !== undefined) t.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+  function micGerakSeret(e) {
+    if (!micSeret) return;
+    var x = (e && e.clientX) || 0, y = (e && e.clientY) || 0;
+    var dx = x - micSeret.awalX, dy = y - micSeret.awalY;
+    if (!micSeret.geser && Math.sqrt(dx * dx + dy * dy) <= 8) return;
+    micSeret.geser = true;
+    var p = micJepitPos(micSeret.micX + dx, micSeret.micY + dy);
+    micPos = { x: p.x, y: p.y };
+    micTerapkanPos();
+  }
+  function micAkhirSeret() {
+    if (!micSeret) return;
+    var geser = micSeret.geser;
+    micSeret = null;
+    if (!geser) return;   /* ketuk biasa — klik yang mengurus suara */
+    micAbaikanKlik = true;
+    setTimeout(function () { micAbaikanKlik = false; }, 300);
+    simpanMic();
+    micHindariTotal();
+    simpanMic();   /* simpan lagi bila micHindariTotal menggeser */
+  }
+  var micGulirTimer = null;
+  function micHindariTotalTertunda() {
+    /* Gulir berhenti = cek ulang (mic fixed, baris Total bergerak
+       saat halaman digulir; debounce 200 ms supaya tidak bergerak
+       di tengah gulir). */
+    if (micGulirTimer) clearTimeout(micGulirTimer);
+    micGulirTimer = setTimeout(function () {
+      micGulirTimer = null;
+      var sebelum = JSON.stringify(micPos);
+      micHindariTotal();
+      if (JSON.stringify(micPos) !== sebelum) simpanMic();
+    }, 200);
+  }
+
+  /* ---------- animasi + bunyi sukses (v2.0.0, tambahan ARIFIN
+     30 Nov 18:27-18:29) ---------- */
+  /* BUNYI SUKSES — FINAL, dikunci ARIFIN "ini aja bro" (30 Nov 18:37):
+     efek "Ka-Ching" kasir viral (denting mekanis + lonceng terang),
+     MP3 pilihan ARIFIN (Cash_Register...KaChing_SFX___38_xyda.mp3).
+     Versi E/F induk TIDAK dipakai. Awal hening ±0,65 dtk DIPOTONG
+     (silenceremove -40 dB, 18:37) supaya bunyi langsung keluar
+     begitu dibayar; isi bunyi tidak diubah. Hasil: assets/
+     bunyi-bayar.mp3 (26.659 byte, MP3 128 kbps 44,1 kHz stereo,
+     durasi 1,58 dtk, volume normal max -5,1 dB, tanpa jeda hening
+     di awal; gambar sampul album art dibuang). Lisensi: sumber
+     bilang open source (ARIFIN 18:36), MP3 BOLEH dipakai.
+     Bila berkas hilang, bunyiSukses() diam (tanpa galat/toast). */
+  var BUNYI_SUKSES_SRC = "bunyi-bayar.mp3";
+  function aturBunyiSukses(src) { BUNYI_SUKSES_SRC = src || ""; }
+  function bunyiSukses() {
+    if (!BUNYI_SUKSES_SRC) return;   /* belum ada berkas disetujui */
+    try {
+      var a = el("audio-sukses");
+      if (!a || !a.play) return;
+      if (a.getAttribute && a.setAttribute && !a.getAttribute("src")) a.setAttribute("src", BUNYI_SUKSES_SRC);
+      try { a.currentTime = 0; } catch (e2) {}
+      var janji = a.play();
+      if (janji && janji.catch) janji.catch(function () {});
+    } catch (err) {}
+  }
+  var animSuksesTimer = null;
+  function tampilAnimSukses(kembalian) {
+    var lapis = el("anim-sukses");
+    if (!lapis) return;
+    var ket = el("anim-sukses-kembalian");
+    if (ket) ket.textContent = (kembalian && kembalian > 0) ? ("Kembalian: " + L.rupiah(kembalian)) : "";
+    /* Tampil ulang = animasi SVG mulai dari awal (display none ->
+       flex me-restart animasi CSS; bila sudah tampil, matikan dulu
+       + paksa reflow supaya tidak diam di frame akhir). */
+    lapis.style.display = "none";
+    try { void lapis.offsetWidth; } catch (e) {}
+    lapis.style.display = "flex";
+    if (animSuksesTimer) clearTimeout(animSuksesTimer);
+    animSuksesTimer = setTimeout(sembunyiAnimSukses, 1000);
+    bunyiSukses();   /* bersamaan dengan animasi */
+  }
+  function sembunyiAnimSukses() {
+    if (animSuksesTimer) { clearTimeout(animSuksesTimer); animSuksesTimer = null; }
+    var lapis = el("anim-sukses");
+    if (lapis) lapis.style.display = "none";
+  }
+
   /* ---------- potong gambar persegi / crop (v1.7.8) ----------
      Satu pemotong untuk foto produk + gambar QRIS: sesudah pilih
      gambar, tampil bingkai persegi — geser untuk atur posisi,
@@ -1842,7 +2813,7 @@
      "Batal" kembali tanpa menyimpan (gambar lama tetap).
      Tanpa pustaka luar (aplikasi offline). */
   var cropImg = null;      // Image sumber yang sedang dipotong
-  var cropMode = null;     // "foto" | "qris"
+  var cropMode = null;     // "foto" | "qris" | "logo"
   var cropSkala = 1, cropOffX = 0, cropOffY = 0;
   var cropSeret = null;    // {x, y, offX, offY} saat drag berjalan
   function cropTitik(e) {
@@ -1918,10 +2889,11 @@
     var c = document.createElement("canvas");
     c.width = uk; c.height = uk;
     c.getContext("2d").drawImage(cropImg, rect.x, rect.y, rect.sisi, rect.sisi, 0, 0, uk, uk);
-    var hasil = cropMode === "qris" ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.72);
+    var hasil = (cropMode === "qris" || cropMode === "logo") ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.72);
     var mode = cropMode;
     tutupCrop();
     if (mode === "qris") perkecilQris(hasil, 1024);
+    else if (mode === "logo") perkecilLogo(hasil, 512);
     else perkecilFoto(hasil, 512);
   }
 
@@ -1934,7 +2906,7 @@
     var g = el("qris-full-gambar");
     if (g) g.src = qrisGambar;
     var items = cartItems();
-    var total = L.hitungTotal(L.hitungSubtotal(items), L.bacaUang(el("diskon").value));
+    var total = L.hitungTotal(L.hitungSubtotal(items), diskonAktif());
     var t = el("qris-full-total");
     if (t) t.textContent = L.rupiah(total);
     var s = el("btn-qris-full-simpan");
@@ -2063,20 +3035,155 @@
       radios[i].checked = radios[i].value === (nama || "normal");
   }
 
+  /* ---------- ukuran kolom produk (v2.0.2) ----------
+     Diatur di Pengaturan > Ukuran Kolom Produk (Kecil/Sedang/Besar),
+     tersimpan di localStorage (KEY_UKURAN_KOLOM), bawaan Sedang
+     (v2.0.4 — dulu Kecil). Diterapkan SEGERA lewat kelas ukuran-* di
+     #tab-kasir (tanpa buka ulang aplikasi) — CSS yang mengatur grid +
+     judul. Radio di Pengaturan ikut dicentang. */
+  var ukuranKolom = "sedang";
+  function terapkanUkuranKolom(nama) {
+    ukuranKolom = L.normalisasiUkuranKolom(nama);
+    try { localStorage.setItem(KEY_UKURAN_KOLOM, ukuranKolom); } catch (e) {}
+    var tab = el("tab-kasir");
+    if (tab && tab.classList) {
+      L.UKURAN_KOLOM_VALID.forEach(function (u) { tab.classList.remove("ukuran-" + u); });
+      tab.classList.add("ukuran-" + ukuranKolom);
+    }
+    var radios = document.querySelectorAll('input[name="ukuran-kolom"]');
+    for (var i = 0; i < radios.length; i++)
+      radios[i].checked = radios[i].value === ukuranKolom;
+  }
+
   /* ---------- navigasi tab ---------- */
   function pindahTab(nama) {
-    var tabs = ["kasir", "pilih", "produk", "riwayat", "laporan", "pengaturan", "kasbon"];
+    /* v1.8.6 — pindah tab: lupakan kolom suara terakhir, supaya mic
+       mengambang memakai kolom utama tab baru (bukan kolom tab lama). */
+    suaraKolomTerakhir = null;
+    /* v2.0.2 — pindah tab menutup panel struk (jalan keluar cadangan
+       dari struk; bila panel terbuka, tutup lewat tutupStruk() supaya
+       kasir kembali bersih). */
+    var ps = el("panel-struk");
+    if (ps && ps.style.display === "block") tutupStruk();
+    /* v2.0.4 — pindah tab menutup halaman transaksi (keranjang tetap
+       utuh, hanya tampilannya yang kembali ke layar produk). */
+    if (transaksiTerbuka) tutupTransaksi();
+    /* v2.0.2 — pindah tab kembali ke daftar Pengaturan (bukan detail
+       yang terakhir dibuka). */
+    if (pengaturanDetail) tutupPengaturanDetail();
+    var tabs = ["kasir", "produk", "riwayat", "laporan", "pengaturan", "kasbon"];
     tabs.forEach(function (t) {
       var s = el("tab-" + t);
       if (s) s.classList.toggle("aktif", t === nama);
       var n = el("nav-" + t);
       if (n) n.classList.toggle("aktif", t === nama);
     });
-    if (nama === "pilih") renderPilih();
+    if (nama === "kasir") renderGridKasir();
     if (nama === "produk") renderProduk();
     if (nama === "riwayat") { riwayatBatas = RIWAYAT_TAMPIL_AWAL; renderRiwayat(); }
     if (nama === "laporan") { tutupDetailMetode(); renderLaporan(); }
     if (nama === "kasbon") renderKasbon();
+  }
+
+  /* ---------- halaman transaksi layar penuh (v2.0.4) ----------
+     SATU LAYAR SATU URUSAN (perintah ARIFIN 30 Nov 2026): tab Kasir
+     hanya menampilkan layar produk ATAU halaman transaksi — tidak
+     keduanya sekaligus. Bolak-balik BEBAS dan fleksibel, berapa kali
+     pun: keranjang (cart) TIDAK PERNAH disentuh di sini, jadi isinya
+     tidak pernah hilang; bar bayar di layar produk selalu menampilkan
+     Total terkini (renderKeranjang tetap jalan); tiap masuk lagi ke
+     halaman transaksi, isinya sudah yang terbaru karena renderKasir
+     jalan saat kembali ke produk dan renderKeranjang saat membuka
+     transaksi. */
+  var transaksiTerbuka = false;
+  function bukaTransaksi() {
+    if (cartItems().length === 0) return;
+    /* v2.0.4 — panel jumlah (barang curah) yang tertinggal terbuka
+       ditutup dulu: entri jumlah yang ditinggalkan tidak boleh ikut
+       ke halaman bayar, dan panelnya tidak boleh menjepit layar produk
+       saat kembali dari transaksi. */
+    tutupPanelJumlah();
+    var produk = el("layar-produk"), trx = el("layar-transaksi");
+    if (!produk || !trx) return;
+    transaksiTerbuka = true;
+    produk.style.display = "none";
+    trx.style.display = "";
+    var tab = el("tab-kasir");
+    if (tab && tab.classList) tab.classList.add("ada-transaksi");
+    var isi = el("transaksi-isi");
+    if (isi) isi.scrollTop = 0;
+    renderKeranjang();
+    micHindariTotal();
+  }
+  function tutupTransaksi() {
+    if (!transaksiTerbuka) return;
+    transaksiTerbuka = false;
+    var produk = el("layar-produk"), trx = el("layar-transaksi");
+    if (produk) produk.style.display = "";
+    if (trx) trx.style.display = "none";
+    var tab = el("tab-kasir");
+    if (tab && tab.classList) tab.classList.remove("ada-transaksi");
+    renderKasir();
+    micHindariTotal();
+  }
+
+  /* ---------- Pengaturan gaya WhatsApp (v2.0.2) ----------
+     Daftar menu rapi (ikon + judul + subjudul) sebagai tampilan utama;
+     ketuk baris -> halaman detailnya; tombol kembali di detail /
+     tombol kembali Android / pindah tab -> kembali ke daftar.
+     Semua kartu lama tetap ada (hanya pindah ke dalam detail),
+     tidak ada pengaturan yang dihapus. */
+  var pengaturanDetail = null;
+  /* v2.0.5 — posisi gulir daftar Pengaturan sebelum buka detail (bug
+     30 Nov 2026: kembali dari detail selalu lompat ke atas karena
+     tutupPengaturanDetail() memaksa scrollTop = 0). */
+  /* v2.0.5 — POSISI GULIR PENGATURAN: daftar digulir lewat JENDELA
+     (tab-pengaturan sendiri display:block biasa, bukan wadah gulir —
+     scrollTop-nya selalu 0 di browser sungguhan; yang bergulir adalah
+     window). Simpan window.scrollY saat masuk dari daftar; pulihkan
+     saat kembali. Baris tab.scrollTop dipertahankan sebagai cadangan
+     (dipakai harness DOM tiruan yang scrollY-nya bukan angka). */
+  var pengaturanScrollTersimpan = 0;
+  function gulirPengaturanSaatIni() {
+    try { if (typeof window !== "undefined" && typeof window.scrollY === "number") return window.scrollY || 0; } catch (e) {}
+    var t = el("tab-pengaturan");
+    return t ? (t.scrollTop || 0) : 0;
+  }
+  function aturGulirPengaturan(y) {
+    try { if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, y || 0); } catch (e) {}
+    var t = el("tab-pengaturan");
+    if (t) t.scrollTop = y || 0;
+  }
+  var PENGATURAN_DETAIL = ["lisensi", "warung", "printer", "qris", "rekening", "cadangan", "huruf", "suara", "kolom", "promo", "hapus", "tentang"];
+  function bukaPengaturanDetail(nama) {
+    if (PENGATURAN_DETAIL.indexOf(nama) === -1) return;
+    /* Simpan posisi gulir daftar HANYA saat masuk dari daftar (bukan
+       pindah antar detail); detail sendiri tetap dibuka dari atas. */
+    if (!pengaturanDetail) pengaturanScrollTersimpan = gulirPengaturanSaatIni();
+    pengaturanDetail = nama;
+    var daftar = el("pengaturan-daftar");
+    if (daftar) daftar.style.display = "none";
+    var judul = el("pengaturan-judul");
+    if (judul) judul.style.display = "none";
+    PENGATURAN_DETAIL.forEach(function (n) {
+      var d = el("pengaturan-detail-" + n);
+      if (d) d.style.display = n === nama ? "" : "none";
+    });
+    /* v2.0.5 — detail dibuka dari atas. */
+    aturGulirPengaturan(0);
+  }
+  function tutupPengaturanDetail() {
+    pengaturanDetail = null;
+    PENGATURAN_DETAIL.forEach(function (n) {
+      var d = el("pengaturan-detail-" + n);
+      if (d) d.style.display = "none";
+    });
+    var daftar = el("pengaturan-daftar");
+    if (daftar) daftar.style.display = "";
+    var judul = el("pengaturan-judul");
+    if (judul) judul.style.display = "";
+    /* v2.0.5 — kembali ke posisi gulir semula (bukan ke atas). */
+    aturGulirPengaturan(pengaturanScrollTersimpan);
   }
 
   /* ---------- tombol kembali + dialog konfirmasi keluar (v1.4-test2) ----
@@ -2110,7 +3217,7 @@
       || (kl && kl.style.display === "flex");
   }
   function tabAktifSekarang() {
-    var tabs = ["kasir", "pilih", "produk", "riwayat", "laporan", "pengaturan", "kasbon"];
+    var tabs = ["kasir", "produk", "riwayat", "laporan", "pengaturan", "kasbon"];
     for (var i = 0; i < tabs.length; i++) {
       var s = el("tab-" + tabs[i]);
       if (s && s.classList.contains("aktif")) return tabs[i];
@@ -2118,6 +3225,17 @@
     return "kasir";
   }
   function tanganiTombolKembali() {
+    /* v2.0.2 — panel struk terbuka: tombol kembali menutupnya dulu
+       (jalan keluar cadangan; bukan dialog keluar aplikasi). */
+    var ps = el("panel-struk");
+    if (ps && ps.style.display === "block") { tutupStruk(); return; }
+    /* v2.0.4 — halaman transaksi terbuka: tombol kembali menutupnya
+       dulu (kembali ke layar produk, keranjang utuh — bukan dialog
+       keluar aplikasi). */
+    if (transaksiTerbuka) { tutupTransaksi(); return; }
+    /* v2.0.2 — halaman detail Pengaturan terbuka: tombol kembali
+       menutup detailnya dulu (kembali ke daftar Pengaturan). */
+    if (pengaturanDetail) { tutupPengaturanDetail(); return; }
     /* v1.8.3 — tampilan Tunai/QRIS terbuka: tombol kembali menutupnya
        dulu (kembali ke Laporan), bukan ke Kasir. */
     if (metodeLihat) { tutupDetailMetode(); return; }
@@ -2165,36 +3283,109 @@
 
   function renderKasir() {
     renderKeranjang();
+    renderGridKasir();
   }
 
-  /* ---------- pilih produk (grid ketuk nama, per kategori) ---------- */
-  var pilihKategori = "Semua";
-  var pilihCari = "";
+  /* ---------- umpan tekan (v2.0.4) ----------
+     :active saja di WebView sering tidak sempat tampil pada ketuk cepat,
+     jadi umpan tekan dipegang JS lewat kelas .tekan (mengecil ±6% +
+     sedikit gelap, CSS): pointerdown langsung menempel, pointerup /
+     batal menahan minimal 150 ms supaya ketuk secepat apa pun tetap
+     KELIHATAN. Dipasang di pasangKetuk (tile + chip) dan, untuk semua
+     tombol lain, lewat pendengar dokumen (tekanDokumenAwal) — satu
+     jalan untuk semua tombol, tanpa mengubah tiap pendengar klik. */
+  var tekanElm = null;
+  function tekanMulai(elm) {
+    if (!elm || elm.disabled || !elm.classList) return;
+    if (elm._tekanTimer) { clearTimeout(elm._tekanTimer); elm._tekanTimer = null; }
+    elm.classList.add("tekan");
+    tekanElm = elm;
+  }
+  function tekanAkhir() {
+    var elm = tekanElm; tekanElm = null;
+    if (!elm || !elm.classList) return;
+    if (elm._tekanTimer) clearTimeout(elm._tekanTimer);
+    elm._tekanTimer = setTimeout(function () { elm.classList.remove("tekan"); elm._tekanTimer = null; }, 150);
+  }
+  function tekanDokumenAwal(e) {
+    var t = e && e.target && e.target.closest ? e.target.closest("button") : null;
+    if (t) tekanMulai(t);
+  }
 
-  function renderPilih() {
-    var list = L.cariProduk(products, pilihCari);
+  /* v2.0.4 — jam render grid terakhir: melindungi dari klik-gema.
+     tambahKeKeranjang kini merender ulang grid (supaya stepper di tile
+     langsung tampil); node tile di bawah jari ikut diganti — klik yang
+     mendarat < 300 ms sesudah render ulang adalah gema dari ketuk yang
+     sama dan diabaikan pasangKetuk (lihat di bawah). */
+  var gridDirenderPada = 0;
+
+  /* ---------- ketuk saja (v2.0.0) ----------
+     Pasang ke tombol/kartu yang hanya boleh bereaksi pada KETUK
+     sungguhan (jari naik, gerak <= 12px, <= 600 ms). Gulir (jari
+     bergeser jauh) TIDAK memicu apa-apa. Klik sesudah pointerup
+     diabaikan supaya tidak dua kali; klik tanpa pointerdown
+     (keyboard / klik sintetis / harness uji) tetap jalan. */
+  function pasangKetuk(elm, fn) {
+    if (!elm || !elm.addEventListener) return;
+    var awal = null;
+    elm.addEventListener("pointerdown", function (e) {
+      awal = { x: (e && e.clientX) || 0, y: (e && e.clientY) || 0, t: Date.now() };
+      elm._ketukTap = false; elm._ketukGeser = false;
+      tekanMulai(elm);   /* v2.0.4 — umpan tekan langsung saat jari menyentuh */
+    }, { passive: true });
+    elm.addEventListener("pointerup", function (e) {
+      tekanAkhir();   /* v2.0.4 — lepas sesudah 150 ms, ketuk cepat tetap kelihatan */
+      if (!awal) return;
+      var akhir = { x: (e && e.clientX) || 0, y: (e && e.clientY) || 0, t: Date.now() };
+      var tap = L.ketukAdalahTap(awal, akhir);
+      awal = null;
+      if (tap) { elm._ketukTap = true; fn.call(elm, e); }
+      else { elm._ketukGeser = true; }
+      setTimeout(function () { elm._ketukTap = false; elm._ketukGeser = false; }, 800);
+    }, { passive: true });
+    elm.addEventListener("pointercancel", function () { awal = null; tekanAkhir(); }, { passive: true });
+    elm.addEventListener("click", function (e) {
+      if (elm._ketukTap || elm._ketukGeser) { elm._ketukTap = false; elm._ketukGeser = false; return; }
+      /* v2.0.4 — klik < 300 ms sesudah grid dirender ulang = gema dari
+         ketuk yang sama (tile di bawah jari sudah diganti node baru
+         saat tambah produk); abaikan supaya tidak dobel. */
+      if (Date.now() - gridDirenderPada < 300) return;
+      fn.call(elm, e);
+    });
+  }
+
+  /* ---------- grid produk di tab Kasir (v2.0.0) ----------
+     Dulu tab Pilih terpisah; sekarang grid tinggal di tab Kasir
+     (Scan + cari + chip + grid + keranjang dalam satu layar).
+     Ketuk kartu = langsung masuk keranjang, total langsung berubah. */
+  var gridKategori = "Semua";
+  var gridCari = "";
+
+  function renderGridKasir() {
+    var list = L.cariProduk(products, gridCari);
     var kelompok = L.susunKategori(list);
     /* chip kategori */
     var semuaKat = ["Semua"].concat(L.susunKategori(products).map(function (k) { return k.kategori; }));
     var htmlKat = "";
     semuaKat.forEach(function (kat) {
-      htmlKat += '<button type="button" class="chip' + (pilihKategori === kat ? " chip-aktif" : "") + '" data-kat="' + esc(kat) + '">' + esc(kat) + "</button>";
+      htmlKat += '<button type="button" class="chip' + (gridKategori === kat ? " chip-aktif" : "") + '" data-kat="' + esc(kat) + '">' + esc(kat) + "</button>";
     });
-    el("pilih-kategori").innerHTML = htmlKat;
-    var chips = el("pilih-kategori").querySelectorAll(".chip");
+    el("kasir-kategori").innerHTML = htmlKat;
+    var chips = el("kasir-kategori").querySelectorAll(".chip");
     for (var i = 0; i < chips.length; i++) {
-      chips[i].addEventListener("click", function () {
-        pilihKategori = this.getAttribute("data-kat");
-        renderPilih();
+      pasangKetuk(chips[i], function () {
+        gridKategori = this.getAttribute("data-kat");
+        renderGridKasir();
       });
     }
-    /* grid produk */
-    var html = "";
+    /* grid produk — v2.0.1: SATU grid 2 kolom, tanpa judul kategori per
+       kelompok (gambar referensi ARIFIN: satu judul "Produk" saja di
+       atas grid; chip kategori sebagai penyaring). Tanpa judul di
+       dalam grid, 3 baris tile penuh muat di layar. */
+    var html = '<div class="grid-pilih">';
     var tampil = 0;
     kelompok.forEach(function (k) {
-      if (pilihKategori !== "Semua" && k.kategori !== pilihKategori) return;
-      html += '<h3 class="grid-judul">' + esc(k.kategori) + "</h3>";
-      html += '<div class="grid-pilih">';
+      if (gridKategori !== "Semua" && k.kategori !== gridKategori) return;
       k.items.forEach(function (p) {
         tampil++;
         var habis = L.stokTerbatas(p) && angka(p.stok) <= 0;
@@ -2203,46 +3394,85 @@
            tombol TIDAK disabled supaya ketukan menampilkan peringatan
            "Stok habis" lewat ketukProduk(), bukan diam saja. */
         var menipis = !habis && L.stokMenipis(p);
-        html += '<button class="tile' + (habis ? " habis" : "") + (menipis ? " menipis" : "") + '" data-id="' + p.id + '">'
-          + (p.foto ? '<img class="tile-foto" src="' + esc(p.foto) + '" alt="">' : "")
+        /* v2.0.5 — TOMBOL + DI TILE DIHAPUS (perintah ARIFIN 30 Nov
+           2026: tombol + menutupi gambar produk); ketuk tile langsung
+           menambah ke keranjang (perilaku lama dipertahankan). Stepper
+           − jumlah + HANYA muncul sesudah produk ada di keranjang, dan
+           duduk di BARIS BAWAH tile sebaris dengan harga (di bawah
+           gambar) — TIDAK PERNAH menutupi gambar. Garis teal
+           "di-keranjang" v2.0.4 ikut dihapus. */
+        var qtyTile = qtyDiKeranjang(p.id);
+        var stepperTile = qtyTile > 0
+          ? '<span class="tile-stepper"><button type="button" data-aksi="kurang" data-id="' + p.id + '" aria-label="Kurangi">−</button><span class="tile-qty">' + L.formatQty(qtyTile) + '</span><button type="button" data-aksi="tambah" data-id="' + p.id + '" aria-label="Tambah">+</button></span>'
+          : "";
+        html += '<div class="tile' + (habis ? " habis" : "") + (menipis ? " menipis" : "") + '" data-id="' + p.id + '" role="button" tabindex="0">'
+          + (p.foto ? '<img class="tile-foto" loading="lazy" decoding="async" src="' + esc(p.foto) + '" alt="">' : '<span class="tile-foto-kosong" aria-hidden="true">📦</span>')
           + '<span class="tile-nama">' + esc(p.nama) + "</span>"
-          + '<span class="tile-harga">' + L.rupiah(p.harga) + " / " + esc(L.satuanLabel(p)) + "</span>"
-          + '<span class="tile-stok">' + (L.stokTerbatas(p) ? "Stok " + L.formatQty(p.stok) + (habis ? " • Habis" : menipis ? " • Menipis" : "") : "Tanpa barcode") + "</span></button>";
+          + '<span class="tile-harga-baris"><span class="tile-harga">' + L.rupiah(p.harga) + "</span>" + stepperTile + "</span>"
+          + '<span class="tile-stok">' + (L.stokTerbatas(p) ? "Stok " + L.formatQty(p.stok) + (habis ? " • Habis" : menipis ? " • Menipis" : "") : "Tanpa barcode") + "</span>"
+          + '</div>';
       });
-      html += "</div>";
     });
-    el("grid-pilih").innerHTML = html || '<p class="kosong">Tidak ada produk yang cocok.</p>';
-    var tombol = el("grid-pilih").querySelectorAll(".tile");
+    html += "</div>";
+    el("grid-kasir").innerHTML = html || '<p class="kosong">Tidak ada produk yang cocok.</p>';
+    gridDirenderPada = Date.now();
+    var tombol = el("grid-kasir").querySelectorAll(".tile");
     for (var j = 0; j < tombol.length; j++) {
-      tombol[j].addEventListener("click", function () { ketukProduk(this.getAttribute("data-id"), "pilih"); });
+      pasangKetuk(tombol[j], function () { ketukProduk(this.getAttribute("data-id")); });
     }
-    perbaruiTombolKeranjang();
+    /* v2.0.5 — kontrol di tile (stepper − + di baris bawah, hanya bila
+       produk sudah di keranjang): ketuknya TIDAK boleh ikut
+       mengaktifkan tile (yang akan menambah sekali lagi) — hentikan
+       rambatan pointerdown / pointerup / klik supaya pasangKetuk di
+       tile tidak ikut jalan. */
+    var kontrol = el("grid-kasir").querySelectorAll(".tile-stepper button");
+    for (var k = 0; k < kontrol.length; k++) {
+      (function (btn) {
+        btn.addEventListener("pointerdown", function (e) { e.stopPropagation(); }, true);
+        btn.addEventListener("pointerup", function (e) { e.stopPropagation(); }, true);
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var id = btn.getAttribute("data-id"), aksi = btn.getAttribute("data-aksi");
+          if (aksi === "tambah") ketukProduk(id);
+          else kurangiDariTile(id);
+        });
+      })(kontrol[k]);
+    }
   }
 
-  function perbaruiTombolKeranjang() {
-    var items = cartItems();
-    var n = 0, total = 0;
-    items.forEach(function (it) { n += 1; total += it.harga * it.qty; });
-    el("btn-lihat-keranjang").textContent = items.length
-      ? "🛒 Lihat Keranjang (" + n + " item • " + L.rupiah(total) + ")"
-      : "🛒 Lihat Keranjang";
+  /* Jumlah produk di keranjang (untuk stepper/jumlah di tile). */
+  function qtyDiKeranjang(id) {
+    var q = 0;
+    cart.forEach(function (c) { if (c.id === id) q = c.qty; });
+    return q;
+  }
+
+  /* v2.0.4 — tombol − di stepper tile: kurangi satu langkah (atau hapus
+     bila tinggal satu langkah); grid + keranjang + bar ikut segar. */
+  function kurangiDariTile(id) {
+    var c = null;
+    cart.forEach(function (x) { if (x.id === id) c = x; });
+    if (!c) return;
+    var p = produkById(id);
+    var langkah = p ? L.langkahQty(p) : 1;
+    c.qty = Math.round((c.qty - langkah) * 100) / 100;
+    if (c.qty <= 0) cart = cart.filter(function (x) { return x.id !== id; });
+    renderKasir();
   }
 
   /* Ketuk produk di grid: Pcs langsung masuk; Liter/mili buka panel jumlah
-     (panel ada di halaman Kasir, jadi pindah dulu ke Kasir). */
-  function ketukProduk(id, dari) {
+     (panel jumlah ada di tab Kasir yang sama). */
+  function ketukProduk(id) {
     var p = produkById(id);
     if (!p) return;
     /* v1.8.2 — stok habis: beri tahu, jangan masukkan ke keranjang. */
     if (L.stokTerbatas(p) && angka(p.stok) <= 0) { toast("Stok habis"); return; }
     if (L.butuhJumlah(p)) {
-      pindahTab("kasir");
       bukaPanelJumlah(p);
       return;
     }
     tambahKeKeranjang(id, 1);
     toast("Ditambahkan: " + p.nama);
-    if (dari === "pilih") perbaruiTombolKeranjang();
   }
 
   function tambahKeKeranjang(id, qty) {
@@ -2257,6 +3487,27 @@
     }
     cart = L.tambahItem(cart, p, q);
     renderKeranjang();
+    /* v2.0.4 — grid ikut segar supaya stepper/jumlah di tile langsung
+       tampil (tile dirender ulang di sini; renderKasir memanggil
+       keduanya, jadi tidak dobel di jalur itu). */
+    renderGridKasir();
+    /* v2.0.4 — pop "+1" di tile: berjangkar di sudut kanan ATAS tile
+       (v2.0.5 — dulu di atas tombol + yang kini dihapus), muncul
+       sebentar lalu naik + memudar supaya kasir melihat ketukannya
+       terdaftar. */
+    try {
+      var wadah = el("grid-kasir");
+      var tile = wadah && wadah.querySelector ? wadah.querySelector('.tile[data-id="' + id + '"]') : null;
+      if (tile) {
+        var lama = tile.querySelector ? tile.querySelector(".tile-pop") : null;
+        if (lama && lama.remove) lama.remove();
+        var pop = document.createElement("span");
+        pop.className = "tile-pop";
+        pop.textContent = "+" + L.formatQty(q);
+        if (tile.appendChild) tile.appendChild(pop);
+        setTimeout(function () { if (pop.remove) pop.remove(); }, 650);
+      }
+    } catch (e) {}
   }
 
   /* ---------- panel jumlah (barang curah: Liter/mili/Kg/Gram) ---------- */
@@ -2275,7 +3526,7 @@
     el("jml-cepat").innerHTML = html;
     var chips = el("jml-cepat").querySelectorAll(".chip");
     for (var i = 0; i < chips.length; i++) {
-      chips[i].addEventListener("click", function () {
+      pasangKetuk(chips[i], function () {
         el("jml-input").value = this.getAttribute("data-v");
         el("jml-input").focus();
       });
@@ -2311,15 +3562,100 @@
     if (p && L.stokTerbatas(p) && angka(p.stok) < q) { toast("Stok " + p.nama + " tidak cukup"); renderKeranjang(); return; }
     c.qty = Math.round(q * 100) / 100;
     renderKeranjang();
+    renderGridKasir();   /* v2.0.4 — jumlah ketik ikut mengubah stepper di tile */
   }
 
   /* v1.6 — format ribuan langsung saat mengetik uang: 20000 -> "20.000".
-     Kursor diletakkan di akhir supaya tidak lompat. */
+     Kursor diletakkan di akhir supaya tidak lompat.
+     v1.8.8 — desimal dipertahankan: "20,5" tetap "20,5" (koma Indonesia);
+     bagian bulat diformat ribuan, bagian pecahan dibiarkan apa adanya. */
   function formatInputUang(inputEl) {
-    var mentah = String(inputEl.value || "").replace(/\./g, "").replace(/[^0-9]/g, "");
-    if (!mentah) { inputEl.value = ""; return; }
-    inputEl.value = L.formatRibu(parseInt(mentah, 10));
+    var mentah = String(inputEl.value || "");
+    var bagian = mentah.split(",");
+    var bulat = bagian[0].replace(/\./g, "").replace(/[^0-9]/g, "");
+    var pecah = bagian.length > 1 ? bagian.slice(1).join("").replace(/[^0-9]/g, "") : null;
+    if (!bulat && pecah === null) { inputEl.value = ""; return; }
+    var hasil = bulat ? L.formatRibu(parseInt(bulat, 10)) : "0";
+    if (pecah !== null) hasil += "," + pecah;
+    inputEl.value = hasil;
     try { inputEl.setSelectionRange(inputEl.value.length, inputEl.value.length); } catch (e) {}
+  }
+
+  /* ---------- KODE PROMO (v2.0.2, ganti Diskon Rp) ----------
+     Daftar kode disimpan di localStorage (KEY_PROMO): [{kode, diskon}],
+     diatur di Pengaturan > Kode Promo (tambah/hapus; bawaan kosong,
+     ARIFIN mengisi sendiri). Di kasir, kode diketik di kolom Kode
+     Promo di keranjang: cocok = potongan langsung diterapkan (baris
+     "Kode promo X: -RpY" muncul, Total berkurang); tidak cocok =
+     toast "Kode promo tidak dikenal", tanpa diskon. promoAktif =
+     kode yang sedang dipakai transaksi ini (null bila tanpa promo);
+     direset tiap keranjang dibersihkan / sesudah bayar. diskonAktif()
+     dipakai semua tempat yang dulu membaca kolom Diskon. */
+  var daftarPromo = [];
+  var promoAktif = null;
+  function muatPromo() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY_PROMO) || "null");
+      daftarPromo = Array.isArray(o) ? o.filter(function (p) {
+        return p && L.normalisasiKodePromo(p.kode) && L.angka(p.diskon) > 0;
+      }).map(function (p) {
+        return { kode: L.normalisasiKodePromo(p.kode), diskon: Math.floor(L.angka(p.diskon)) };
+      }) : [];
+    } catch (e) { daftarPromo = []; }
+  }
+  function simpanPromo() {
+    try { localStorage.setItem(KEY_PROMO, JSON.stringify(daftarPromo)); } catch (e) {}
+  }
+  function diskonAktif() {
+    /* Promo yang sudah dihapus pemilik di Pengaturan tidak boleh
+       tetap menempel di keranjang. */
+    if (promoAktif && !L.cariPromo(daftarPromo, promoAktif.kode)) promoAktif = null;
+    return promoAktif ? promoAktif.diskon : 0;
+  }
+  function terapkanKodePromo(pesanBilaTakDikenal) {
+    var inp = el("kode-promo");
+    var mentah = inp ? inp.value : "";
+    var kode = L.normalisasiKodePromo(mentah);
+    if (!kode) { promoAktif = null; }
+    else {
+      var cocok = L.cariPromo(daftarPromo, kode);
+      if (cocok) { promoAktif = { kode: cocok.kode, diskon: cocok.diskon }; }
+      else {
+        promoAktif = null;
+        if (pesanBilaTakDikenal) toast("Kode promo tidak dikenal");
+      }
+    }
+    var baris = el("baris-promo");
+    if (baris) {
+      baris.style.display = promoAktif ? "" : "none";
+      if (promoAktif) {
+        var lbl = el("promo-label");
+        if (lbl) lbl.textContent = "Kode promo " + promoAktif.kode;
+        var nil = el("promo-nilai");
+        if (nil) nil.textContent = "-" + L.rupiah(promoAktif.diskon);
+      }
+    }
+    return promoAktif;
+  }
+  function renderPromo() {
+    var wadah = el("promo-daftar");
+    if (!wadah) return;
+    var html = "";
+    daftarPromo.forEach(function (p) {
+      html += '<div class="promo-item"><span><b>' + esc(p.kode) + '</b> <span class="promo-diskon">−' + L.rupiah(p.diskon) + "</span></span>"
+        + '<button type="button" data-kode="' + esc(p.kode) + '">Hapus</button></div>';
+    });
+    wadah.innerHTML = html || '<p class="kosong">Belum ada kode promo. Tambah kode di bawah.</p>';
+    var tombol = wadah.querySelectorAll("button");
+    for (var i = 0; i < tombol.length; i++) {
+      tombol[i].addEventListener("click", function () {
+        var kode = this.getAttribute("data-kode");
+        daftarPromo = L.hapusPromo(daftarPromo, kode);
+        simpanPromo();
+        renderPromo();
+        toast("Kode promo " + kode + " dihapus");
+      });
+    }
   }
 
   /* ---------- pilihan pembayaran Tunai / QRIS (v1.7.7) ----------
@@ -2330,12 +3666,14 @@
      tanpa syarat bayar >= total (bayar = total). */
   var metodeBayar = "tunai";
   function perbaruiTombolMetode() {
-    var t = el("btn-metode-tunai"), q = el("btn-metode-qris");
+    var t = el("btn-metode-tunai"), q = el("btn-metode-qris"), r = el("btn-metode-transfer");
     if (t && t.classList) t.classList.toggle("chip-aktif", metodeBayar === "tunai");
     if (q && q.classList) q.classList.toggle("chip-aktif", metodeBayar === "qris");
+    if (r && r.classList) r.classList.toggle("chip-aktif", metodeBayar === "transfer");
   }
   function perbaruiAreaQris() {
     var qris = metodeBayar === "qris";
+    var transfer = metodeBayar === "transfer";
     var area = el("area-qris");
     if (area) {
       area.style.display = qris ? "" : "none";
@@ -2344,14 +3682,46 @@
         if (img) img.src = qrisGambar || "";
       }
     }
+    /* v2.0.5 — area Transfer Bank: detail rekening tersimpan tampil
+       jelas di halaman bayar (bank, nomor, nama pemilik + total). */
+    var at = el("area-transfer");
+    if (at) {
+      at.style.display = transfer ? "" : "none";
+      if (transfer && rekening) {
+        var b = el("transfer-bank"), n = el("transfer-nomor"), p = el("transfer-nama");
+        if (b) b.textContent = rekening.bank;
+        if (n) n.textContent = rekening.nomor;
+        if (p) p.textContent = rekening.nama;
+      }
+    }
+    /* v2.0.5 — Transfer Bank ikut pola QRIS: Uang diterima + Kembalian
+       disembunyikan (bayar = total), tombol Simpan aktif tanpa syarat
+       bayar >= total. */
+    var nonTunai = qris || transfer;
     var lb = el("label-bayar"), ib = el("bayar"), km = el("baris-kembalian");
-    if (lb) lb.style.display = qris ? "none" : "";
-    if (ib) ib.style.display = qris ? "none" : "";
-    if (km) km.style.display = qris ? "none" : "";
+    if (lb) lb.style.display = nonTunai ? "none" : "";
+    if (ib) ib.style.display = nonTunai ? "none" : "";
+    if (km) km.style.display = nonTunai ? "none" : "";
   }
+  /* ---------- PILIH METODE BAYAR (v2.0.2, revisi alur bayar) ----------
+     v2.0.1 memakai "sesi pembayaran" (panel bayar terpisah, grid
+     disembunyikan) — DIBATALKAN ARIFIN 30 Nov 2026: di HP, kolom
+     Uang diterima tidak kelihatan karena panelnya di bawah keranjang.
+     Sekarang SEMUA kolom bayar ada di DALAM keranjang (Uang diterima
+     selalu kelihatan begitu keranjang muncul, grid tetap kelihatan).
+     Mengetuk Tunai/QRIS HANYA memilih metode (chip aktif + area
+     QRIS + hitung ulang Simpan); ketuk QRIS tetap membuka layar
+     penuh QRIS (v1.7.8). Tiap transaksi baru kembali ke Tunai. */
   function pilihMetode(metode) {
     if (metode === "qris" && !qrisGambar) {
       toast("Belum ada gambar QRIS — tambahkan di Pengaturan.");
+      metode = "tunai";
+    }
+    /* v2.0.5 — Transfer Bank tanpa rekening tersimpan: beri tahu jelas
+       + kembali ke Tunai (mirip QRIS tanpa gambar); jangan tampilkan
+       detail kosong, jangan crash. */
+    if (metode === "transfer" && !rekening) {
+      toast("Belum ada rekening bank — isi dulu di Pengaturan > Rekening Bank.");
       metode = "tunai";
     }
     metodeBayar = metode;
@@ -2365,6 +3735,17 @@
     metodeBayar = "tunai";
     perbaruiTombolMetode();
     perbaruiAreaQris();
+  }
+
+  /* ---------- tampil/sembunyi keranjang (v2.0.1, diubah v2.0.4) ----------
+     v2.0.4 — kartu keranjang inline DIHAPUS, jadi tidak ada lagi yang
+     ditampilkan/disembunyikan berdasarkan isi keranjang — halaman
+     transaksi dibuka/ditutup lewat bukaTransaksi()/tutupTransaksi()
+     (tombol bar "Bayar", "‹ Produk", tombol kembali Android, pindah
+     tab). Fungsi ini tinggal menjaga mic supaya tidak menutupi
+     Total/tombol bila keranjang ada isi. */
+  function perbaruiTampilKeranjang() {
+    if (cartItems().length > 0) micHindariTotal();
   }
 
   function renderKeranjang() {
@@ -2381,7 +3762,7 @@
         + '<button data-aksi="tambah" data-id="' + it.id + '">+</button>'
         + '<button class="hapus" data-aksi="hapus" data-id="' + it.id + '">×</button></div></div>';
     });
-    el("keranjang").innerHTML = html || '<p class="kosong">Keranjang masih kosong. Scan barcode atau buka halaman Pilih Produk.</p>';
+    el("keranjang").innerHTML = html || '<p class="kosong">Keranjang masih kosong. Scan barcode atau ketuk produk di atas.</p>';
     var tombol = el("keranjang").querySelectorAll("button");
     for (var i = 0; i < tombol.length; i++) {
       tombol[i].addEventListener("click", function () {
@@ -2401,6 +3782,7 @@
           cart = cart.filter(function (x) { return x.id !== id; });
         }
         renderKeranjang();
+        renderGridKasir();   /* v2.0.4 — stepper keranjang ikut mengubah stepper di tile */
       });
     }
     /* v1.6 — jumlah ketik: tiap baris keranjang punya input jumlah. */
@@ -2409,59 +3791,169 @@
       qtyInputs[qi].addEventListener("change", function () { ubahQtyKeranjang(this); });
     }
     var subtotal = L.hitungSubtotal(items);
-    var diskon = L.bacaUang(el("diskon").value);
+    /* v2.0.2 — potongan dari KODE PROMO yang cocok (bukan kolom Diskon
+       Rp lagi); bila pemilik menghapus kode itu di Pengaturan,
+       diskonAktif() membersihkan promoAktif. Baris promo tampil
+       hanya bila ada promo yang cocok. */
+    var diskon = diskonAktif();
     var total = L.hitungTotal(subtotal, diskon);
     var bayar = L.bacaUang(el("bayar").value);
     el("subtotal").textContent = L.rupiah(subtotal);
+    var barisPromo = el("baris-promo");
+    if (barisPromo) barisPromo.style.display = promoAktif ? "" : "none";
+    if (promoAktif) {
+      var lbl = el("promo-label");
+      if (lbl) lbl.textContent = "Kode promo " + promoAktif.kode;
+      var nil = el("promo-nilai");
+      if (nil) nil.textContent = "-" + L.rupiah(promoAktif.diskon);
+    }
     el("total").textContent = L.rupiah(total);
-    el("total-besar").textContent = "Total: " + L.rupiah(total);
+    /* v2.0.3 — Total di bar bayar nempel ikut berubah (satu sumber: total
+       yang sama dengan baris Total di keranjang). */
+    var barTotal = el("bar-total");
+    if (barTotal) barTotal.textContent = L.rupiah(total);
     var kembali = L.hitungKembalian(bayar, total);
     el("kembalian").textContent = bayar > 0 ? L.rupiah(kembali) : "Rp0";
     el("kembalian").classList.toggle("negatif", bayar > 0 && kembali < 0);
     /* v1.7.7 — QRIS: Simpan aktif tanpa syarat bayar >= total. */
     el("btn-simpan").disabled = items.length === 0 || total <= 0 || (metodeBayar === "tunai" && bayar < total);
+    /* v2.0.4 — tombol bar "Bayar" hanya aktif bila keranjang ada isi
+       (membuka halaman transaksi); Simpan di halaman transaksi tetap
+       memakai validasi di atas. */
+    var buka = el("btn-buka-transaksi");
+    if (buka) buka.disabled = items.length === 0;
     var qt = el("qris-total");
     if (qt) qt.textContent = L.rupiah(total);
-    perbaruiTombolKeranjang();
+    /* v2.0.5 — Total di area Transfer Bank ikut berubah. */
+    var tt = el("transfer-total");
+    if (tt) tt.textContent = L.rupiah(total);
+    perbaruiTampilKeranjang();
   }
 
   /* ---------- struk via WA ---------- */
   var trxTerakhir = null;
-  function tampilkanStruk(trx) {
+  /* ---------- peringatan stok menipis (v2.0.4) ----------
+     Sesudah transaksi tersimpan, periksa tiap produk yang baru dijual:
+     bila stoknya kini <= batas menipis (minStok, bawaan 5 — ambang yang
+     sama dengan penanda "Menipis" di tile) atau habis (0), ia masuk
+     daftar peringatan. Teks singkat: nama + sisa stok, maks 3 nama
+     lalu "dan N lagi". Tampil sebagai SATU BARIS TIPIS di dalam panel
+     struk (bukan dialog besar, bukan overlay) — tidak menutupi tile,
+     tidak menghalangi ✕/Tutup. */
+  function stokMenipisSesudahJual(items) {
+    var daftar = [];
+    items.forEach(function (it) {
+      var p = produkById(it.id);
+      if (!p || !L.stokTerbatas(p)) return;
+      if (angka(p.stok) <= angka(p.minStok, MIN_STOK_DEFAULT)) {
+        daftar.push({ nama: p.nama, stok: angka(p.stok), satuan: L.satuanLabel(p) });
+      }
+    });
+    return daftar;
+  }
+  function teksPeringatanStok(daftar) {
+    if (!daftar || !daftar.length) return "";
+    var tampil = daftar.slice(0, 3).map(function (d) {
+      return d.nama + " (" + (d.stok <= 0 ? "habis" : "sisa " + L.formatQty(d.stok) + " " + d.satuan) + ")";
+    });
+    var teks = "⚠ Stok menipis: " + tampil.join(", ");
+    if (daftar.length > 3) teks += " dan " + (daftar.length - 3) + " lagi";
+    return teks + " — segera restok!";
+  }
+  /* v2.0.2 — tutup panel struk (bug ARIFIN 30 Nov: ia terjebak, tombol
+     Tutup di bawah lipatan). SATU jalan keluar dipakai semua jalur:
+     tombol Tutup, tombol ✕, tab Kasir, tombol kembali. Sesudah ditutup
+     kasir kembali ke tampilan awal yang bersih: keranjang kosong +
+     sembunyi, kolom bayar direset. */
+  function tutupStruk() {
+    var p = el("panel-struk");
+    if (p) p.style.display = "none";
+    var w = el("struk-stok-menipis");
+    if (w) w.style.display = "none";   /* v2.0.4 — peringatan ikut hilang */
+    var t = el("tab-kasir");
+    if (t) t.classList.remove("ada-struk");
+    trxTerakhir = null;
+    /* Keranjang sudah dikosongkan saat simpan; jaga-jaga bila ada sisa:
+       kosongkan + reset kolom bayar supaya kasir siap jualan lagi. */
+    if (cart.length === 0) {
+      var b = el("bayar"); if (b) b.value = "";
+      var kp = el("kode-promo"); if (kp) kp.value = "";
+      promoAktif = null;
+      resetMetode();
+    }
+    renderKasir();
+  }
+  function tampilkanStruk(trx, menipis) {
     trxTerakhir = trx;
-    el("struk-teks").textContent = L.teksStruk(trx);
+    /* v2.0.4 — panel jumlah (barang curah) yang tertinggal terbuka
+       ditutup dulu: di v2.0.4 panel struk satu kolom flex dengan
+       panel-jumlah, jadi panel jumlah yang terbuka menjepit panel struk
+       sampai tombol Tutup tidak terjangkau gulir (ditemukan uji Chrome
+       v2.0.4: panel struk cuma 103px saat panel-jumlah 308px terbuka). */
+    tutupPanelJumlah();
+    el("struk-teks").textContent = L.teksStruk(trx, namaWarungTampil());
+    /* v2.0.4 — baris tipis peringatan stok (bila ada): tepat di bawah
+       kepala panel, tidak menghalangi ✕/Tutup, tidak menutupi tile. */
+    var w = el("struk-stok-menipis");
+    if (w) {
+      var teks = teksPeringatanStok(menipis || []);
+      w.textContent = teks;
+      w.style.display = teks ? "" : "none";
+    }
     el("panel-struk").style.display = "block";
-    window.scrollTo(0, document.body.scrollHeight);
+    /* v2.0.2 — panel digulir dari atas (kepala + ✕ kelihatan dulu);
+       grid menciut ke strip supaya panel dapat ruang; mic menjauh
+       dari tombol struk. */
+    var p = el("panel-struk");
+    if (p) p.scrollTop = 0;
+    var t = el("tab-kasir");
+    if (t) t.classList.add("ada-struk");
+    micHindariTotal();
   }
   function kirimStrukWa() {
     if (!trxTerakhir) return;
     var nomor = el("wa-nomor").value.trim();
-    window.location.href = L.linkWa(nomor, L.teksStruk(trxTerakhir));
+    window.location.href = L.linkWa(nomor, L.teksStruk(trxTerakhir, namaWarungTampil()));
   }
 
   function simpanTransaksi() {
     var items = cartItems();
     if (items.length === 0) return;
-    var diskon = L.bacaUang(el("diskon").value);
-    /* v1.7.7 — QRIS: bayar = total (tidak ada uang diterima + kembalian). */
+    var diskon = diskonAktif();
+    var promoKode = promoAktif ? promoAktif.kode : null;
+    /* v1.7.7 — QRIS: bayar = total (tidak ada uang diterima + kembalian).
+       v2.0.5 — Transfer Bank ikut pola QRIS. */
     var totalSementara = L.hitungTotal(L.hitungSubtotal(items), diskon);
-    var bayar = metodeBayar === "qris" ? totalSementara : L.bacaUang(el("bayar").value);
+    var bayar = (metodeBayar === "qris" || metodeBayar === "transfer") ? totalSementara : L.bacaUang(el("bayar").value);
     var kurang = L.stokKurang(products, items);
     if (kurang.length) { toast("Stok kurang: " + kurang[0].nama); return; }
-    var trx = L.buatTransaksi(items, diskon, bayar, undefined, metodeBayar);
+    var trx = L.buatTransaksi(items, diskon, bayar, undefined, metodeBayar, promoKode);
     if (trx.bayar < trx.total) { toast("Uang diterima kurang dari total"); return; }
     products = L.terapkanPenjualan(products, items);
+    /* v2.0.4 — peringatan stok TIPIS: produk yang baru dijual dan
+       stoknya kini <= batas menipis (atau habis). Dihitung SEBELUM
+       cart dikosongkan, dari stok sesudah penjualan. */
+    var menipis = stokMenipisSesudahJual(items);
     simpanProduk();
     txns.unshift(trx);
     simpanTrx();
     cart = [];
-    el("diskon").value = ""; el("bayar").value = "";
+    var kp = el("kode-promo");
+    if (kp) kp.value = "";
+    promoAktif = null;
+    el("bayar").value = "";
     /* v1.7.7 — transaksi baru kembali ke Tunai. */
     resetMetode();
     renderKasir();
     if (trx.metode === "qris") toast("Transaksi QRIS tersimpan.");
+    else if (trx.metode === "transfer") toast("Transaksi Transfer Bank tersimpan.");
     else toast("Transaksi tersimpan. Kembalian " + L.rupiah(trx.kembalian));
-    tampilkanStruk(trx);
+    /* v2.0.4 — struk tampil di LAYAR PRODUK: bila simpan dilakukan
+       dari halaman transaksi, tutup dulu halaman itu (keranjang sudah
+       kosong, tidak ada yang hilang), baru tampilkan struk. */
+    if (transaksiTerbuka) tutupTransaksi();
+    tampilkanStruk(trx, menipis);
+    tampilAnimSukses(trx.kembalian);   /* v2.0.0 — centang + "Pembayaran Berhasil" ±1 dtk */
   }
 
   /* ---------- produk (form sederhana: 3 isian + banyak barcode) ---------- */
@@ -2753,7 +4245,21 @@
     bukaScan: bukaScan,
     ketukProduk: ketukProduk,
     bunyiBeep: bunyiBeep,
-    siapkanBunyi: siapkanBunyi
+    siapkanBunyi: siapkanBunyi,
+    /* v2.0.4 — kait uji: umpan tekan + peringatan stok + transaksi. */
+    tekanMulai: tekanMulai,
+    tekanAkhir: tekanAkhir,
+    stokMenipisSesudahJual: stokMenipisSesudahJual,
+    teksPeringatanStok: teksPeringatanStok,
+    bukaTransaksi: bukaTransaksi,
+    tutupTransaksi: tutupTransaksi,
+    transaksiTerbuka: function () { return transaksiTerbuka; },
+    kurangiDariTile: kurangiDariTile,
+    qtyDiKeranjang: qtyDiKeranjang,
+    /* v2.0.5 — kait uji: buka tanggal Riwayat (DOM tiruan tidak bisa
+       mengklik tombol tanggal karena querySelectorAll-nya kosong). */
+    bukaTanggalRiwayat: function (tgl) { riwayatTanggalTerbuka = tgl; renderRiwayat(); },
+    tanggalRiwayatTerbuka: function () { return riwayatTanggalTerbuka; }
   };
 
   /* ---------- sambung barcode baru ke produk ---------- */
@@ -2805,6 +4311,9 @@
   }
 
   /* ---------- riwayat (v1.5: dikelompokkan per tanggal) ---------- */
+  /* v2.0.5 — tanggal Riwayat yang sedang terbuka (null = tidak ada);
+     satu tanggal terbuka dalam satu waktu, mirip rekapTerbuka di Laporan. */
+  var riwayatTanggalTerbuka = null;
   function renderRiwayat() {
     /* v1.7 — buang entri "Baru Dihapus" yang sudah lebih dari 24 jam. */
     var terhapusBersih = L.buangTerhapusKedaluarsa(terhapus, Date.now());
@@ -2816,24 +4325,33 @@
       /* v1.7 — tampil 50 terbaru saja (batas tampilan, data tetap utuh). */
       var tampil = L.batasTampilRiwayat(txns, riwayatBatas);
       var html = "";
-      /* Kelompok per tanggal, terbaru dulu; tiap kelompok ada header
-         tanggal + total hari itu. Indeks global (data-i) tetap dipakai
-         tombol Cetak/WA/Hapus supaya perilakunya tidak berubah. */
+      /* v2.0.5 — Riwayat model Pengaturan (perintah ARIFIN 30 Nov 2026):
+         daftar hanya baris TANGGAL + ringkasan (jumlah + omset); rincian
+         transaksi hari itu HANYA muncul sesudah tanggal diketuk (satu
+         tanggal terbuka dalam satu waktu, mirip Rekap Harian di Laporan)
+         supaya tidak ada lagi daftar panjang semua catatan sekaligus.
+         Indeks global (data-i) tetap dipakai tombol Cetak/WA/Hapus
+         supaya perilakunya tidak berubah. */
       L.kelompokRiwayat(tampil).forEach(function (g) {
-        html += '<h3 class="grid-judul">📅 ' + esc(g.tanggal) + " — "
-          + g.jumlah + " transaksi • " + L.rupiah(g.omset) + "</h3>";
+        var buka = riwayatTanggalTerbuka === g.tanggal;
+        html += '<button type="button" class="baris-rekap baris-rekap-tombol riwayat-tanggal' + (buka ? " terbuka" : "")
+          + '" data-tanggal="' + esc(g.tanggal) + '"><span>📅 ' + esc(L.formatTanggalRapi(g.tanggal)) + " • " + g.jumlah + ' transaksi</span><b>'
+          + L.rupiah(g.omset) + "</b><span>" + (buka ? "⌄" : "›") + "</span></button>";
+        if (!buka) return;
         g.trx.forEach(function (t) {
           var i = txns.indexOf(t);
           html += '<div class="trx"><button class="trx-head" data-i="' + i + '"><span><b>' + t.id + "</b><br>"
-            + esc(t.waktu) + " • " + (t.metode === "qris" ? "📱 QRIS" : "💵 Tunai") + "</span><b>" + L.rupiah(t.total) + "</b></button>"
+            + esc(t.waktu) + " • " + (t.metode === "qris" ? "📱 QRIS" : t.metode === "transfer" ? "🏦 Transfer" : "💵 Tunai") + "</span><b>" + L.rupiah(t.total) + "</b></button>"
             + '<div class="trx-detail" id="trx-d-' + i + '" style="display:none">';
           t.items.forEach(function (it) {
             html += "<div>" + esc(it.nama) + " × " + L.formatQty(it.qty) + " " + esc(it.satuan || "Pcs") + " — " + L.rupiah(it.harga * it.qty) + "</div>";
           });
           html += "<div>Subtotal: " + L.rupiah(t.subtotal) + "</div>"
-            + "<div>Diskon: " + L.rupiah(t.diskon) + "</div>"
+            + "<div>" + (t.promoKode ? "Kode promo " + esc(t.promoKode) + ": -" + L.rupiah(t.diskon) : "Diskon: " + L.rupiah(t.diskon)) + "</div>"
             + (t.metode === "qris"
               ? "<div>QRIS: " + L.rupiah(t.bayar) + "</div>"
+              : t.metode === "transfer"
+              ? "<div>Transfer Bank: " + L.rupiah(t.bayar) + "</div>"
               : "<div>Bayar: " + L.rupiah(t.bayar) + " • Kembalian: " + L.rupiah(t.kembalian) + "</div>")
             + (t.labaAda ? "<div>Laba kotor: " + L.rupiah(t.laba) + "</div>" : "")
             + '<div class="trx-aksi"><button type="button" class="btn-trx" data-aksi="cetak" data-i="' + i + '">🖨️ Cetak</button>'
@@ -2843,6 +4361,15 @@
         });
       });
       wadah.innerHTML = html;
+      /* v2.0.5 — ketuk baris tanggal: buka/tutup rincian hari itu. */
+      var tglBtn = el("daftar-riwayat").querySelectorAll(".riwayat-tanggal");
+      for (var k = 0; k < tglBtn.length; k++) {
+        tglBtn[k].addEventListener("click", function () {
+          var tgl = this.getAttribute("data-tanggal");
+          riwayatTanggalTerbuka = (riwayatTanggalTerbuka === tgl) ? null : tgl;
+          renderRiwayat();
+        });
+      }
       var heads = el("daftar-riwayat").querySelectorAll(".trx-head");
       for (var i = 0; i < heads.length; i++) {
         heads[i].addEventListener("click", function () {
@@ -2926,7 +4453,7 @@
      versi cetak menambah nomor TRX di baris pertama. WA memakai ulang
      teksStruk + linkWa persis seperti tombol struk sesudah bayar. */
   function teksStrukRiwayat(t) {
-    return t.id + "\n" + L.teksStruk(t);
+    return t.id + "\n" + L.teksStruk(t, namaWarungTampil());
   }
   function cetakStrukRiwayat(i) {
     var t = txns[i];
@@ -2937,7 +4464,7 @@
   function kirimStrukRiwayatWa(i) {
     var t = txns[i];
     if (!t) return;
-    window.location.href = L.linkWa("", L.teksStruk(t));
+    window.location.href = L.linkWa("", L.teksStruk(t, namaWarungTampil()));
   }
   root.cetakStrukRiwayat = cetakStrukRiwayat;
   root.kirimStrukRiwayatWa = kirimStrukRiwayatWa;
@@ -3040,7 +4567,7 @@
   function buatCadangan() {
     var huruf = "normal";
     try { huruf = localStorage.getItem(KEY_HURUF) || "normal"; } catch (e) {}
-    var data = L.buatBackup(products, txns, kasbon, { huruf: huruf, qrisGambar: qrisGambar });
+    var data = L.buatBackup(products, txns, kasbon, { huruf: huruf, qrisGambar: qrisGambar, rekening: rekening, namaWarung: warungNama, logoWarung: warungLogo, micTampil: micTampil, micOpacity: micOpacity, ukuranKolom: ukuranKolom, promo: daftarPromo });
     var nama = "KasirKu-backup-" + L.tanggalHariIni() + ".json";
     /* v1.7 — catat waktu cadangan terakhir bila berhasil disimpan. */
     if (simpanBerkas(nama, JSON.stringify(data, null, 2), "application/json")) {
@@ -3069,7 +4596,8 @@
   function periksaPengingatCadangan() {
     if (pengingatCadanganSudah) return;
     var st = statusLisensiSekarang();
-    if (st.status !== "trial" && st.status !== "aktif") return;
+    /* v1.9.0 — langganan ikut dapat pengingat (sebelumnya hanya trial/aktif). */
+    if (st.status !== "trial" && st.status !== "aktif" && st.status !== "langganan") return;
     var sekarang = Date.now();
     var terakhir = null, ditampilkan = null;
     try { var v = localStorage.getItem(KEY_CADANGAN_TERAKHIR); if (v) terakhir = Number(v); } catch (e) {}
@@ -3098,7 +4626,7 @@
   function periksaPembaruan() {
     if (pembaruanSudah || pembaruanDijadwalkan) return;
     var st = statusLisensiSekarang();
-    if (st.status !== "trial" && st.status !== "aktif") return;
+    if (st.status !== "trial" && st.status !== "aktif" && st.status !== "langganan") return;
     if (typeof navigator !== "undefined" && navigator.onLine === false) return;
     pembaruanDijadwalkan = true;
     setTimeout(function () {
@@ -3160,6 +4688,20 @@
       qrisGambar = hasil.pengaturan.qrisGambar || null;
       simpanQris();
       tampilkanPratinjauQris();
+      /* v1.9.3 — nama + logo warung dan kontrol mic ikut pulih. */
+      warungNama = hasil.pengaturan.namaWarung || "";
+      warungLogo = hasil.pengaturan.logoWarung || null;
+      simpanWarung();
+      terapkanWarung();
+      micTampil = hasil.pengaturan.micTampil;
+      micOpacity = hasil.pengaturan.micOpacity;
+      simpanMic();
+      terapkanMic();
+      /* v2.0.2 — ukuran kolom + daftar kode promo ikut pulih. */
+      daftarPromo = hasil.pengaturan.promo || [];
+      simpanPromo();
+      renderPromo();
+      terapkanUkuranKolom(hasil.pengaturan.ukuranKolom);
       isiForm(null); renderKasir(); renderProduk(); renderRiwayat(); renderLaporan(); renderKasbon();
       toast("Cadangan dipulihkan (" + info + ")");
     };
@@ -3391,8 +4933,9 @@
     if (!printerAda() || !printerTersimpan || !printerTersimpan.mac || !statusPrinterNative().terhubung) {
       toast("Hubungkan printer dulu");
       pindahTab("pengaturan");
-      var t = el("printer-status");
-      if (t && t.scrollIntoView) t.scrollIntoView();
+      /* v2.0.2 — Pengaturan gaya WhatsApp: buka halaman detail Printer
+         (bukan gulir ke kartu yang kini tersembunyi di dalam detail). */
+      bukaPengaturanDetail("printer");
       return;
     }
     var hasil = "";
@@ -3410,7 +4953,7 @@
   }
   function cetakStrukTerakhir() {
     if (!trxTerakhir) return;
-    cetakTeks(L.teksStruk(trxTerakhir));
+    cetakTeks(L.teksStruk(trxTerakhir, namaWarungTampil()));
   }
   /* Event dari native (MainActivity kirim via evaluateJavascript).
      Dipanggil sebagai fungsi global onPrinterEvent(jsonString). */
@@ -3464,6 +5007,479 @@
   }
   root.onPrinterEvent = onPrinterEvent;
   root.cetakTeks = cetakTeks;
+
+  /* ================= PERINTAH SUARA (v1.8.5, fallback dialog v1.8.6) =================
+     Native (MainActivity, SpeechBridge) memanggil onSuaraHasil /
+     onSuaraGalat sebagai fungsi global. Bila bridge tidak ada
+     (versi web), ketuk mic memberi tahu singkat. Tombol mic yang
+     sedang mendengarkan berwarna merah (class "mendengarkan").
+     v1.8.6: bila pengenal di dalam aplikasi gagal, native lanjut ke
+     dialog suara Google; galat dirinci (sibuk / mikrofon / server /
+     dialog-tidak-tersedia) supaya penyebabnya terbaca. SATU mic
+     mengambang ganti 4 tombol tetap: target dari kolom terakhir
+     yang difokuskan, bila belum ada dari tab aktif.
+     v1.8.7: target mic diperluas ke SEMUA kolom isi data (cari,
+     bayar, nama, harga, HPP, stok, barcode, minstok, kategori,
+     satuan, nama/jumlah/keterangan kasbon); kolom angka pakai
+     angkaDariUcapan, barcode pakai digitDariUcapan, satuan dipilih
+     dari opsi yang cocok dengan ucapan.
+     v1.8.8: (1) KETUK-SATU-KALI — target mic dicatat pada pointerdown
+     (ketukan pertama) + kolom langsung difokuskan; focusin tetap
+     cadangan; ketuk mic memfokuskan kolom targetnya. (2) DESIMAL —
+     angkaDariUcapan bisa "nol koma lima" (0.5), "setengah" (0.5),
+     "tiga perempat" (0.75); kolom uang tampil koma Indonesia,
+     kolom stok bertitik; satuan di ujung ucapan jumlah mengisi
+     f-satuan ("nol koma lima kilo" -> stok 0.5 + Kg). */
+  var suaraTargetAktif = null;
+  function suaraTersedia() {
+    return typeof SpeechBridge !== "undefined" && SpeechBridge && typeof SpeechBridge.mulaiDengar === "function";
+  }
+  /* v1.8.6 — SATU mic mengambang: target = kolom suara terakhir yang
+     difokuskan; bila belum ada, kolom utama tab aktif (kasir -> bayar,
+     pilih -> cari, produk -> nama, kasbon -> nama pelanggan, lain ->
+     cari). v1.8.7 — SEMUA kolom isi data jadi target (bukan hanya 5):
+     cari, bayar, nama, harga, HPP, stok, barcode, minstok, kategori,
+     satuan, nama/jumlah/keterangan kasbon. */
+  var SUARA_KOLOM_KE_TARGET = {
+    "cari-kasir": "cari", "bayar": "bayar", "kode-promo": "promo",
+    "f-nama": "nama", "f-harga": "harga", "f-hpp": "hpp", "f-stok": "stok",
+    "f-barcode": "barcode", "f-minstok": "minstok", "f-kategori": "kategori",
+    "f-satuan": "satuan",
+    "kb-nama": "kasbon", "kb-jumlah": "kasbon-jumlah", "kb-ket": "kasbon-ket"
+  };
+  var SUARA_PETUNJUK = {
+    cari: "Sebut nama produk", bayar: "Sebut jumlah uang", promo: "Sebut kode promo",
+    nama: "Sebut nama produk", harga: "Sebut harga produk",
+    hpp: "Sebut modal produk", stok: "Sebut jumlah stok",
+    barcode: "Sebut kode barcode", minstok: "Sebut batas stok minimal",
+    kategori: "Sebut kategori produk", satuan: "Sebut satuan produk",
+    kasbon: "Sebut nama pelanggan", "kasbon-jumlah": "Sebut jumlah kasbon",
+    "kasbon-ket": "Sebut keterangan kasbon"
+  };
+  /* v2.0.0 — tab Pilih dihapus; kolom cari kini di tab Kasir
+     ("cari-kasir"); ketuk kolom cari -> target "cari". */
+  var suaraKolomTerakhir = null;
+  function suaraTargetOtomatis() {
+    if (suaraKolomTerakhir && SUARA_KOLOM_KE_TARGET[suaraKolomTerakhir]) {
+      var t = SUARA_KOLOM_KE_TARGET[suaraKolomTerakhir];
+      /* v2.0.2 — target "bayar" hanya berlaku bila keranjang ada isi
+         (kolom bayar tersembunyi bila keranjang kosong); bila
+         keranjang kosong, jatuh ke "cari" supaya mic tidak
+         memfokuskan kolom tersembunyi. */
+      if (t !== "bayar" || cartItems().length > 0) return t;
+    }
+    var tab = "kasir";
+    try { tab = tabAktifSekarang(); } catch (e) {}
+    if (tab === "kasir") return cartItems().length > 0 ? "bayar" : "cari";
+    if (tab === "produk") return "nama";
+    if (tab === "kasbon") return "kasbon";
+    return "cari";
+  }
+  function mulaiSuara() {
+    /* v1.9.3 — mic disembunyikan di Pengaturan = suara tidak jalan
+       (ketukan mic satu-satunya pemicu bridge suara). */
+    if (!micTampil) return;
+    if (!suaraTersedia()) { toast("Suara hanya bisa di aplikasi Android"); return; }
+    var target = suaraTargetOtomatis();
+    suaraTargetAktif = target;
+    /* v1.8.8 — langsung menuju kolom target: gulir + fokuskan kolom
+       supaya pengguna melihat kolom mana yang akan diisi suara. */
+    var kolomTarget = null;
+    for (var idKolom in SUARA_KOLOM_KE_TARGET) {
+      if (SUARA_KOLOM_KE_TARGET[idKolom] === target) { kolomTarget = el(idKolom); break; }
+    }
+    if (kolomTarget) {
+      /* v1.9.0 — ketuk-gulir: gulir ke TENGAH layar (bukan "nearest",
+         yang bisa meninggalkan kolom di tepi di balik tombol nempel). */
+      gulirKolomKeTampilan(kolomTarget);
+      try { if (kolomTarget.focus) kolomTarget.focus(); } catch (e) {}
+    }
+    var tombol = el("mic-mengambang");
+    if (tombol && tombol.classList) tombol.classList.add("mendengarkan");
+    try { SpeechBridge.mulaiDengar(target, SUARA_PETUNJUK[target] || "Sebut nama produk"); }
+    catch (e) { suaraSelesai(); toast("Suara tidak bisa dimulai"); }
+  }
+  /* v1.8.8 — format angka hasil suara untuk kolom uang: ribuan
+     bertitik + pecahan berkoma ala Indonesia ("20.5" -> "20,5",
+     "1000.25" -> "1.000,25"); nol di ujung pecahan dipangkas. */
+  function formatUangDesimal(n) {
+    var s = String(n);
+    var bagian = s.split(".");
+    var bulat = L.formatRibu(parseInt(bagian[0], 10) || 0);
+    if (bagian.length < 2) return bulat;
+    var pecah = bagian[1].replace(/0+$/, "");
+    return pecah ? bulat + "," + pecah : bulat;
+  }
+  /* v1.8.8 — satuan di ujung ucapan jumlah ("nol koma lima kilo" ->
+     stok 0.5 + satuan Kg): padanan kata satuan ke nilai opsi f-satuan. */
+  var SATUAN_ALIAS = {
+    kilo: "Kg", kilogram: "Kg", kg: "Kg",
+    liter: "Liter", mili: "mili", mililiter: "mili",
+    gram: "Gram", pcs: "Pcs", dus: "Dus", bungkus: "Bungkus",
+    sachet: "Sachet", renteng: "Renteng", botol: "Botol",
+    butir: "Butir", tabung: "Tabung"
+  };
+  /* Ambil satuan dari kata TERAKHIR ucapan (murni, tanpa efek samping);
+     kembalikan {satuan, teks} (teks tanpa kata satuan itu) atau null
+     bila kata terakhir bukan satuan. */
+  function satuanAkhirUcapan(teks) {
+    var kata = String(teks || "").trim().toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(function (k) { return !!k; });
+    if (!kata.length) return null;
+    var terakhir = kata[kata.length - 1];
+    var satuan = SATUAN_ALIAS[terakhir] || null;
+    if (!satuan) {
+      var pilih = el("f-satuan");
+      if (pilih && pilih.options) {
+        for (var i = 0; i < pilih.options.length; i++) {
+          var label = String(pilih.options[i].text || pilih.options[i].value || "").trim().toLowerCase();
+          if (label && (label === terakhir || terakhir.indexOf(label) !== -1 || label.indexOf(terakhir) !== -1)) { satuan = pilih.options[i].value; break; }
+        }
+      }
+    }
+    if (!satuan) return null;
+    return { satuan: satuan, teks: kata.slice(0, kata.length - 1).join(" ") };
+  }
+  /* v1.9.0 — KETUK-GULIR (bukti foto uji HP v1.8.8, 27 Nov 08:43):
+     penyebab dari kode + foto: (1) ketuk kolom HANYA memanggil
+     .focus() tanpa scrollIntoView — WebView tidak selalu menggulir
+     sendiri, jadi kolom bisa tetap di balik keyboard / di bawah
+     tombol nempel; (2) tombol "Simpan Produk" (dan "Lihat
+     Keranjang") position:sticky bottom:76px — saat keyboard terbuka
+     (adjustResize mengecilkan viewport), tombol itu menempel di
+     bawah viewport yang menyusut dan MENUTUPI kolom di bawah kolom
+     yang difokuskan; (3) mic mengambang fixed bottom:140px menutupi
+     ujung tombol nempel bila tombol itu sedang di posisi alirannya
+     (bukan menempel). Perbaikan: kolom yang difokuskan digulir ke
+     TENGAH layar (segera + ulang 350 ms sesudah keyboard naik),
+     dan selama keyboard buka, badan bertanda "keyboard-buka":
+     tombol nempel jadi statis (ikut mengalir, tidak menutupi).
+     v1.9.1 (perintah ARIFIN 27 Nov 09:09): mic TIDAK lagi
+     disembunyikan saat keyboard buka — aturan display:none di
+     index.html DIHAPUS; mic selalu tampil, transparan 90%
+     (opacity: 0.1 — TAFSIRAN AGEN, KELIRU: maksud ARIFIN 90%
+     TERLIHAT, dibetulkan jadi 0.9 di v1.9.2), dan menarget kolom
+     tertentu lewat suara kini bisa langsung saat keyboard buka
+     (ketuk mic, tanpa tutup keyboard dulu).
+     v1.9.2 (bukti video uji HP v1.9.1, 27 Nov 13:11): gulir v1.9.0
+     TERNYATA MELOMPAT — satu ketuk = scrollIntoView center dari
+     pointerdown + focusin + gulir bawaan WebView + ulang 350 ms,
+     semua dihitung ulang saat viewport menyusut (adjustResize),
+     jadi kolom yang diketuk mendarat di tempat yang salah (video:
+     Modal terpotong di tepi bawah, Nama di tepi atas). Perbaikan:
+     SATU gulir tertunda di-debounce (timer 300 ms, dibatalkan bila
+     fokus pindah; hanya menggulir activeElement dengan
+     block:"nearest" — bergerak seminimal mungkin, no-op bila kolom
+     sudah terlihat); pemicu focusin + resize + mulaiSuara memakai
+     timer yang sama; pointerdown TIDAK lagi menggulir (hanya fokus
+     + catat target suara). */
+  var keyboardTutupTimer = null;
+  function kolomBisaDiketik(n) {
+    if (!n || !n.tagName) return false;
+    var tag = String(n.tagName).toUpperCase();
+    if (tag === "TEXTAREA" || tag === "SELECT") return true;
+    if (tag !== "INPUT") return false;
+    var tipe = String(n.type || "text").toLowerCase();
+    return ["text", "number", "tel", "email", "search", "password", "url"].indexOf(tipe) !== -1;
+  }
+  var gulirTundaTimer = null;
+  function gulirKolomKeTampilan(kolom) {
+    if (!kolom || !kolom.scrollIntoView) return;
+    /* v1.9.2 — SATU gulir tertunda, di-debounce: tiap pemanggilan
+       membatalkan timer sebelumnya, jadi satu ketuk / satu buka
+       keyboard = paling banyak SATU gulir, 300 ms sesudah pemicu
+       terakhir (keyboard + viewport sudah stabil). "nearest":
+       bergerak seminimal mungkin dan no-op bila kolom sudah
+       terlihat — tidak melawan gulir bawaan WebView. Hanya
+       menggulir bila kolom itu MASIH yang aktif (fokus sudah
+       pindah / keyboard sudah turun = batal). */
+    if (gulirTundaTimer) { clearTimeout(gulirTundaTimer); gulirTundaTimer = null; }
+    gulirTundaTimer = setTimeout(function () {
+      gulirTundaTimer = null;
+      try { if (document.activeElement === kolom && kolom.scrollIntoView) kolom.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+    }, 300);
+  }
+  /* v2.0.2 — GULIR BAYAR SAAT KEYBOARD BUKA (koreksi ARIFIN, tangkapan
+     layar HP: baris Total terpotong saat keyboard terbuka). "nearest"
+     saja tidak cukup: kolom Uang diterima / Kode Promo ada di DALAM
+     halaman transaksi yang bergulir sendiri, dan baris Total +
+     Kembalian ada TEPAT di bawah kolom — bila hanya kolomnya yang
+     digulir ke tampilan, Total bisa tetap terpotong di bawah. Fungsi
+     ini (di-debounce 300 ms seperti di atas, dipanggil saat fokus +
+     saat resize/keyboard naik) menggulir isi transaksi dulu supaya
+     baris Total utuh kelihatan, lalu kolom yang difokuskan digulir
+     ke tampilan. v2.0.4 — yang bergulir kini #transaksi-isi (bukan
+     kartu keranjang lagi); batas bawah yang kelihatan adalah tepi
+     atas footer Simpan. Semua dibungkus try/catch + cek
+     getBoundingClientRect supaya aman di harness uji DOM (tanpa
+     layout). */
+  var gulirBayarTimer = null;
+  function gulirBayarKeTampilan() {
+    if (gulirBayarTimer) { clearTimeout(gulirBayarTimer); gulirBayarTimer = null; }
+    gulirBayarTimer = setTimeout(function () {
+      gulirBayarTimer = null;
+      var aktif = null;
+      try { aktif = document.activeElement; } catch (e) { return; }
+      if (!aktif || (aktif.id !== "bayar" && aktif.id !== "kode-promo")) return;
+      var isi = el("transaksi-isi");
+      var kembalian = el("baris-kembalian");
+      if (!isi || !kembalian) return;
+      try {
+        if (!isi.getBoundingClientRect || !aktif.getBoundingClientRect || !kembalian.getBoundingClientRect) return;
+        var rIsi = isi.getBoundingClientRect();
+        var rAktif = aktif.getBoundingClientRect();
+        var rKemb = kembalian.getBoundingClientRect();
+        var awal = isi.scrollTop || 0;
+        /* v2.0.4 — footer Simpan menutupi ±64px bawah halaman: batas
+           bawah yang KELIHATAN adalah tepi atas footer (bila tampil),
+           bukan tepi bawah isi — kalau tidak, Kembalian bisa berhenti
+           DI BALIK footer walau di dalam isi ia sudah kelihatan. */
+        var bawahTerlihat = rIsi.bottom;
+        var bawah = null;
+        try { bawah = document.querySelector ? document.querySelector(".transaksi-bawah") : null; } catch (e) {}
+        if (bawah && bawah.getBoundingClientRect) {
+          try {
+            var rBawah = bawah.getBoundingClientRect();
+            if (rBawah && rBawah.height > 0) bawahTerlihat = Math.min(bawahTerlihat, rBawah.top);
+          } catch (e) {}
+        }
+        /* Rentang scrollTop yang menampilkan SEMUA yang dibutuhkan
+           sekaligus: kolom yang difokuskan (paling atas) + baris
+           Kembalian (paling bawah, di bawah Total) di dalam viewport
+           isi. */
+        var rendah = (rKemb.bottom - bawahTerlihat) + awal + 8;
+        var tinggi = (rAktif.top - rIsi.top) + awal - 4;
+        var target = awal;
+        if (rendah > target) target = rendah;
+        if (tinggi < target) target = tinggi;
+        /* Bila rentang kosong (layar sangat pendek / isi sangat
+           panjang), utamakan kolom + Total: kolom di atas. */
+        if (rendah > tinggi) target = tinggi;
+        if (target < 0) target = 0;
+        /* SATU gulir ke SATU target (behavior auto = ikut
+           scroll-behavior smooth isi, jadi tetap halus). */
+        if (isi.scrollTo) isi.scrollTo({ top: target, behavior: "auto" });
+        else isi.scrollTop = target;
+      } catch (e) {}
+    }, 300);
+  }
+  function tandaiKeyboardBuka(n) {
+    if (!kolomBisaDiketik(n)) return;
+    if (keyboardTutupTimer) { clearTimeout(keyboardTutupTimer); keyboardTutupTimer = null; }
+    if (document.body && document.body.classList) document.body.classList.add("keyboard-buka");
+    /* v2.0.2 — kolom bayar/promo digulir oleh gulirBayarKeTampilan
+       (kolom + Total + Kembalian sekaligus, instan); scrollIntoView
+       dari gulirKolomKeTampilan di sini balapan dengannya dan membuat
+       Total berhenti di bawah lipatan — jangan gulir dari sini. */
+    if (n && (n.id === "bayar" || n.id === "kode-promo")) return;
+    gulirKolomKeTampilan(n);
+  }
+  function tandaiKeyboardTutup() {
+    if (keyboardTutupTimer) clearTimeout(keyboardTutupTimer);
+    keyboardTutupTimer = setTimeout(function () {
+      keyboardTutupTimer = null;
+      /* Fokus pindah ke kolom lain = keyboard tetap buka. */
+      if (kolomBisaDiketik(document.activeElement)) return;
+      if (document.body && document.body.classList) document.body.classList.remove("keyboard-buka");
+    }, 150);
+  }
+  /* v1.8.8 — KETUK-SATU-KALI: catat kolom target suara pada ketukan
+     pertama (pointerdown), bukan menunggu focusin yang di WebView bisa
+     tertunda/dimakan sehingga ketukan pertama tidak terdaftar. Ketuk
+     pada label ikut dihitung (label "for" menunjuk kolomnya). Kolom
+     langsung difokuskan supaya pengguna langsung menuju ke kolom itu.
+     v1.9.0 — id dicari dengan jalan NAIK dari target (anak di dalam
+     label, mis. <span> di dalam <label>, ikut ketemu). */
+  function idKolomDariKetuk(t) {
+    var n = t;
+    while (n) {
+      if (n.id && SUARA_KOLOM_KE_TARGET[n.id]) return n.id;
+      if (n.tagName === "LABEL" && n.getAttribute) {
+        var untuk = n.getAttribute("for");
+        if (untuk && SUARA_KOLOM_KE_TARGET[untuk]) return untuk;
+      }
+      n = n.parentNode;
+    }
+    return null;
+  }
+  function suaraCatatKolom(id) {
+    if (id && SUARA_KOLOM_KE_TARGET[id]) suaraKolomTerakhir = id;
+  }
+  function suaraCatatDariKetuk(e) {
+    var t = e && e.target;
+    if (!t) return;
+    var id = idKolomDariKetuk(t);
+    if (!id) return;
+    suaraCatatKolom(id);
+    /* v2.0.0 — TIDAK lagi memfokuskan di sini: fokus diurus ketuk
+       (pointerup, lihat ketukKolomAkhir) supaya gulir tidak membuka
+       kolom. Klik sebagai jaring pengaman hanya mencatat target.
+       v1.9.2 — TIDAK lagi menggulir di sini: gulir diurus SATU kali
+       oleh focusin (debounce 300 ms, nearest). */
+  }
+  /* v2.0.0 — KETUK SAJA UNTUK KOLOM (keluhan ARIFIN 30 Nov 2026):
+     pointerdown v1.8.8 langsung memfokuskan kolom saat jari menyentuh
+     layar — termasuk saat sentuhan itu awal gulir — sehingga gulir ke
+     bawah membuka kolom/keyboard sendiri. Sekarang pointerdown HANYA
+     mencatat awal gestur; fokus + catat target baru terjadi di
+     pointerup BILA itu ketuk (gerak <= 12px, <= 600 ms). Bila gestur
+     berubah jadi gulir, kolom yang sempat terfokus selama gestur itu
+     di-blur supaya keyboard turun. */
+  var ketukKolomTunda = null;   // {x, y, t, id, awalAktif}
+  function ketukKolomAwal(e) {
+    var t = e && e.target;
+    var id = t ? idKolomDariKetuk(t) : null;
+    var awalAktif = null;
+    try { awalAktif = document.activeElement; } catch (err) {}
+    ketukKolomTunda = { x: (e && e.clientX) || 0, y: (e && e.clientY) || 0, t: Date.now(), id: id, awalAktif: awalAktif };
+  }
+  function ketukKolomGerak(e) {
+    if (!ketukKolomTunda) return;
+    /* Hanya saat jari masih menekan (sentuh/mouse-drag); gerak hover
+       mouse (buttons 0) diabaikan. */
+    if (e && typeof e.buttons === "number" && e.buttons === 0) return;
+    var akhir = { x: (e && e.clientX) || 0, y: (e && e.clientY) || 0, t: Date.now() };
+    if (L.ketukAdalahTap({ x: ketukKolomTunda.x, y: ketukKolomTunda.y, t: ketukKolomTunda.t }, akhir)) return;
+    /* Ini gulir, bukan ketuk: bila ada kolom yang terfokus SELAMA
+       gestur ini (bukan yang sudah fokus sejak awal), turunkan
+       keyboard supaya kolom tidak kebuka sendiri saat gulir. */
+    var aktif = null;
+    try { aktif = document.activeElement; } catch (err) {}
+    if (aktif && aktif !== ketukKolomTunda.awalAktif && aktif.blur) {
+      try { aktif.blur(); } catch (err2) {}
+    }
+    ketukKolomTunda = null;
+  }
+  function ketukKolomAkhir(e) {
+    if (!ketukKolomTunda) return;
+    var akhir = { x: (e && e.clientX) || 0, y: (e && e.clientY) || 0, t: Date.now() };
+    var tunda = ketukKolomTunda;
+    ketukKolomTunda = null;
+    if (!L.ketukAdalahTap({ x: tunda.x, y: tunda.y, t: tunda.t }, akhir)) return;   /* gulir — diam */
+    if (!tunda.id) return;
+    suaraCatatKolom(tunda.id);
+    var kolom = el(tunda.id);
+    if (kolom && kolom.focus && document.activeElement !== kolom) {
+      try { kolom.focus(); } catch (err) {}
+    }
+    /* v1.9.2 — TIDAK lagi menggulir di sini: gulir diurus SATU kali
+       oleh focusin (debounce 300 ms, nearest). */
+  }
+  function suaraSelesai() {
+    var tombol = el("mic-mengambang");
+    if (tombol && tombol.classList) tombol.classList.remove("mendengarkan");
+    suaraTargetAktif = null;
+  }
+  /* v1.8.7 — pilih satuan dari ucapan: cocokkan teks dengan label
+     opsi (tidak peka huruf besar/kecil, boleh terkandung: "satu dus"
+     cocok ke "Dus"); bila tidak ada yang cocok, kembalikan false
+     supaya halaman menampilkan toast, jangan paksakan. */
+  function pilihSatuanDariUcapan(teks) {
+    var pilih = el("f-satuan");
+    if (!pilih || !pilih.options) return false;
+    var cari = String(teks || "").trim().toLowerCase();
+    if (!cari) return false;
+    for (var i = 0; i < pilih.options.length; i++) {
+      var label = String(pilih.options[i].text || pilih.options[i].value || "").trim().toLowerCase();
+      if (label && (label === cari || cari.indexOf(label) !== -1 || label.indexOf(cari) !== -1)) {
+        pilih.value = pilih.options[i].value;
+        return true;
+      }
+    }
+    return false;
+  }
+  /* v1.8.8 — sesudah suara mengisi, turunkan keyboard: pengguna mengetuk
+     kolom dulu (keyboard naik menutupi layar); sesudah terisi, keyboard
+     harus turun supaya hasil + tombol berikut (mis. Simpan) kelihatan.
+     Berlaku untuk semua kolom target suara. */
+  function suaraTurunkanKeyboard() {
+    try {
+      var aktif = document.activeElement;
+      if (aktif && aktif.blur) aktif.blur();
+    } catch (e) {}
+  }
+  function onSuaraHasil(json) {
+    var d = null;
+    try { d = JSON.parse(json); } catch (e) { suaraSelesai(); return; }
+    suaraSelesai();
+    if (!d || !d.teks) return;
+    var teks = String(d.teks).trim();
+    if (!teks) return;
+    var terisi = false;
+    if (d.target === "cari") {
+      var c = el("cari-kasir");
+      c.value = teks; gridCari = teks; renderGridKasir();
+      terisi = true;
+    } else if (d.target === "nama") {
+      el("f-nama").value = teks;
+      terisi = true;
+    } else if (d.target === "kasbon") {
+      el("kb-nama").value = teks;
+      terisi = true;
+    } else if (d.target === "kategori") {
+      el("f-kategori").value = teks;
+      terisi = true;
+    } else if (d.target === "kasbon-ket") {
+      el("kb-ket").value = teks;
+      terisi = true;
+    } else if (d.target === "promo") {
+      /* v2.0.2 — kode promo dari suara: normalisasi (huruf besar,
+         tanpa spasi) lalu terapkan seperti ketik manual. */
+      var kp = el("kode-promo");
+      kp.value = L.normalisasiKodePromo(teks);
+      terapkanKodePromo(false);
+      renderKeranjang();
+      terisi = true;
+    } else if (d.target === "barcode") {
+      el("f-barcode").value = L.digitDariUcapan(teks);
+      terisi = true;
+    } else if (d.target === "satuan") {
+      if (!pilihSatuanDariUcapan(teks)) toast("Satuan tidak dikenal — coba lagi");
+      else terisi = true;
+    } else if (d.target === "bayar" || d.target === "harga" || d.target === "hpp") {
+      var angka = L.angkaDariUcapan(teks);
+      if (angka === null) { toast("Tidak terdengar angka — coba lagi"); return; }
+      var kolom = el(d.target === "bayar" ? "bayar" : (d.target === "harga" ? "f-harga" : "f-hpp"));
+      /* v1.8.8 — desimal tampil koma Indonesia ("20,5"), bukan "20.5". */
+      kolom.value = formatUangDesimal(angka);
+      if (d.target === "bayar") renderKeranjang();
+      terisi = true;
+    } else if (d.target === "stok" || d.target === "minstok" || d.target === "kasbon-jumlah") {
+      var teksAngka = teks;
+      /* v1.8.8 — satuan di ujung ucapan jumlah ("nol koma lima kilo"):
+         kupas kata satuannya dulu, isi f-satuan sesudah angka berhasil. */
+      var satuanUjung = null;
+      if (d.target === "stok") satuanUjung = satuanAkhirUcapan(teks);
+      if (satuanUjung) teksAngka = satuanUjung.teks;
+      var angkaStok = L.angkaDariUcapan(teksAngka);
+      if (angkaStok === null) { toast("Tidak terdengar angka — coba lagi"); return; }
+      if (satuanUjung) { var pilihSatuan = el("f-satuan"); if (pilihSatuan) pilihSatuan.value = satuanUjung.satuan; }
+      /* v1.8.8 — kolom stok (input type=number) tampil bertitik ("20.5"). */
+      el(d.target === "stok" ? "f-stok" : (d.target === "minstok" ? "f-minstok" : "kb-jumlah")).value = String(angkaStok);
+      terisi = true;
+    }
+    if (terisi) suaraTurunkanKeyboard();
+  }
+  function onSuaraGalat(json) {
+    var d = null;
+    try { d = JSON.parse(json); } catch (e) {}
+    suaraSelesai();
+    var alasan = (d && d.alasan) || "gagal";
+    if (alasan === "tanpa-internet") toast("Suara butuh internet, periksa jaringan dulu");
+    else if (alasan === "tidak-terdengar") toast("Suara tidak terdengar — coba lagi");
+    else if (alasan === "tanpa-izin") toast("Izin mikrofon ditolak — suara tidak bisa dipakai");
+    else if (alasan === "tidak-tersedia") toast("Pengenalan suara tidak tersedia di HP ini");
+    else if (alasan === "sibuk") toast("Pengenalan suara sibuk — coba lagi");
+    else if (alasan === "mikrofon") toast("Mikrofon bermasalah — coba lagi");
+    else if (alasan === "server") toast("Server suara bermasalah — coba lagi");
+    else if (alasan === "dialog-tidak-tersedia") toast("Dialog suara Google tidak tersedia di HP ini");
+    else if (alasan === "terlalu-sering") toast("Terlalu sering — coba lagi sebentar");
+    else if (alasan === "bahasa-tidak-tersedia") toast("Suara Indonesia belum tersedia di HP ini");
+    else if (alasan === "batal") { /* pengguna membatalkan — diam */ }
+    else if (alasan.indexOf("gagal:") === 0) toast("Suara gagal — coba lagi (kode " + alasan.slice(6) + ")");
+    else toast("Suara gagal — coba lagi");
+  }
+  root.onSuaraHasil = onSuaraHasil;
+  root.onSuaraGalat = onSuaraGalat;
   root.cetakStrukTerakhir = cetakStrukTerakhir;
   root.cariPrinter = cariPrinter;
   root.hubungkanPrinter = hubungkanPrinter;
@@ -3493,6 +5509,7 @@
     s += '<div class="ringkas"><span>Transaksi</span><b>' + r.jumlah + " transaksi</b></div>";
     s += '<button type="button" class="baris-metode" data-metode="tunai" data-tanggal="' + esc(r.tanggal) + '"><span>💵 Tunai • ' + met.tunaiJumlah + ' transaksi</span><b>' + L.rupiah(met.tunaiOmset) + "</b></button>";
     s += '<button type="button" class="baris-metode" data-metode="qris" data-tanggal="' + esc(r.tanggal) + '"><span>📱 QRIS • ' + met.qrisJumlah + ' transaksi</span><b>' + L.rupiah(met.qrisOmset) + "</b></button>";
+    s += '<button type="button" class="baris-metode" data-metode="transfer" data-tanggal="' + esc(r.tanggal) + '"><span>🏦 Transfer Bank • ' + met.transferJumlah + ' transaksi</span><b>' + L.rupiah(met.transferOmset) + "</b></button>";
     s += '<div class="grid-judul" style="margin:10px 2px 4px">Produk terjual hari itu</div>';
     s += produkHari.length
       ? produkHari.map(function (p) {
@@ -3525,7 +5542,7 @@
   /* v1.8.3 — tampilan Tunai/QRIS satu hari: ganti isi tab Laporan
      dengan daftar transaksi metode itu (bukan tab baru). */
   function tampilkanDetailMetode(tanggal, metode) {
-    metodeLihat = { tanggal: tanggal, metode: metode === "qris" ? "qris" : "tunai" };
+    metodeLihat = { tanggal: tanggal, metode: metode === "qris" ? "qris" : metode === "transfer" ? "transfer" : "tunai" };
     renderDetailMetode();
     var utama = el("lap-utama"), detail = el("lap-metode-detail");
     if (utama) utama.style.display = "none";
@@ -3542,7 +5559,7 @@
     var daftar = L.transaksiMetode(txns, metodeLihat.tanggal, metodeLihat.metode);
     var total = 0;
     daftar.forEach(function (t) { total += L.angka(t.total); });
-    var label = metodeLihat.metode === "qris" ? "📱 QRIS" : "💵 Tunai";
+    var label = metodeLihat.metode === "qris" ? "📱 QRIS" : metodeLihat.metode === "transfer" ? "🏦 Transfer Bank" : "💵 Tunai";
     var judul = el("metode-judul");
     if (judul) judul.textContent = label + " — " + L.formatTanggalRapi(metodeLihat.tanggal);
     var ringkas = el("metode-ringkas");
@@ -3570,7 +5587,7 @@
       products = []; txns = []; kasbon = []; terhapus = []; cart = [];
       rekapTerbuka = null; tutupDetailMetode();
       riwayatBatas = RIWAYAT_TAMPIL_AWAL;
-      renderKasir(); renderPilih(); renderProduk(); renderRiwayat(); renderLaporan(); renderKasbon();
+      renderKasir(); renderProduk(); renderRiwayat(); renderLaporan(); renderKasbon();
       toast("Data dihapus");
     });
   }
@@ -3588,7 +5605,7 @@
     /* v1.7.7 — omset hari ini dipisah Tunai vs QRIS. */
     var met = L.ringkasanMetode(txns, L.tanggalHariIni());
     var elMet = el("lap-metode");
-    if (elMet) elMet.textContent = "💵 Tunai " + L.rupiah(met.tunaiOmset) + " • 📱 QRIS " + L.rupiah(met.qrisOmset);
+    if (elMet) elMet.textContent = "💵 Tunai " + L.rupiah(met.tunaiOmset) + " • 📱 QRIS " + L.rupiah(met.qrisOmset) + " • 🏦 Transfer " + L.rupiah(met.transferOmset);
     el("lap-omset-semua").textContent = L.rupiah(semua.omset);
     el("lap-laba-semua").textContent = semua.labaAda ? L.rupiah(semua.laba) : "—";
     el("lap-jumlah-semua").textContent = semua.jumlah + " transaksi";
@@ -3642,26 +5659,111 @@
     /* v1.7.7 — gambar QRIS warung */
     muatQris();
     tampilkanPratinjauQris();
-    ["kasir", "pilih", "produk", "riwayat", "laporan", "kasbon"].forEach(function (t) {
+    /* v2.0.5 — rekening bank warung (Transfer Bank) */
+    muatRekening();
+    tampilkanRekening();
+    /* v1.9.3 — nama + logo warung + kontrol mic */
+    muatWarung();
+    muatMic();
+    terapkanWarung();
+    terapkanMic();
+    ["kasir", "produk", "riwayat", "laporan", "kasbon"].forEach(function (t) {
       el("nav-" + t).addEventListener("click", function () { pindahTab(t); });
     });
     el("btn-pengaturan").addEventListener("click", function () { pindahTab("pengaturan"); });
-    el("btn-pilih-produk").addEventListener("click", function () { pindahTab("pilih"); });
-    el("btn-lihat-keranjang").addEventListener("click", function () { pindahTab("kasir"); });
-    el("cari-pilih").addEventListener("input", function () {
-      pilihCari = this.value;
-      renderPilih();
+    /* v2.0.0 — cari produk kini di tab Kasir (grid satu layar). */
+    el("cari-kasir").addEventListener("input", function () {
+      gridCari = this.value;
+      renderGridKasir();
     });
+    /* v1.8.6 — SATU mic mengambang (ganti 4 tombol mic tetap v1.8.5).
+       v2.0.0 — ketuk memicu suara; seret memindahkan mic (klik
+       sesudah seret diabaikan supaya suara tidak ikut jalan). */
+    el("mic-mengambang").addEventListener("click", function () { if (!micAbaikanKlik) mulaiSuara(); });
+    el("mic-mengambang").addEventListener("pointerdown", micMulaiSeret);
+    el("mic-mengambang").addEventListener("pointermove", micGerakSeret);
+    el("mic-mengambang").addEventListener("pointerup", micAkhirSeret);
+    el("mic-mengambang").addEventListener("pointercancel", function () { micSeret = null; });
+    /* v2.0.0 — sesudah gulir berhenti, pastikan mic tidak menutupi
+       baris Total (mic fixed, baris Total bergerak saat digulir). */
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("scroll", micHindariTotalTertunda, { capture: true, passive: true });
+    }
+    /* v2.0.3 — bar bayar nempel: ukur nav + pasang tepi bawah bar (sekali
+       saat mulai; resize/keyboard memanggilnya lagi, lihat di bawah). */
+    aturBarBayar();
+    /* v2.0.0 — ketuk kartu animasi sukses = tutup lebih cepat
+       (latar overlay tidak menangkap ketuk; kasir bisa langsung
+       jualan lagi tanpa menunggu 1 detik). */
+    el("anim-sukses-kartu").addEventListener("click", sembunyiAnimSukses);
+    /* v1.8.8 — KETUK-SATU-KALI: catat kolom suara terakhir yang diketuk
+       + klik sebagai jaring pengaman; focusin tetap cadangan.
+       Hanya kolom di SUARA_KOLOM_KE_TARGET yang dicatat — mengetuk
+       kolom lain (mis. Diskon, yang dikecualikan dari suara) tidak
+       mengubah target mic.
+       v2.0.0 — KETUK SAJA: fokus + catat target baru terjadi di
+       pointerup BILA itu ketuk (lihat ketukKolomAkhir); pointerdown
+       hanya mencatat awal gestur, supaya gulir tidak membuka kolom. */
+    /* v2.0.4 — umpan tekan untuk SEMUA tombol (didaftarkan SEBELUM
+       ketukKolomAwal supaya di harness uji DOM — yang menyimpan satu
+       pendengar per tipe — ketukKolomAwal tetap yang terakhir dan uji
+       suara lama tidak berubah; di browser sungguhan keduanya jalan). */
+    document.addEventListener("pointerdown", tekanDokumenAwal, true);
+    document.addEventListener("pointerup", tekanAkhir, true);
+    document.addEventListener("pointercancel", tekanAkhir, true);
+    document.addEventListener("pointerdown", ketukKolomAwal, true);
+    document.addEventListener("pointermove", ketukKolomGerak, true);
+    document.addEventListener("pointerup", ketukKolomAkhir, true);
+    document.addEventListener("pointercancel", function () { ketukKolomTunda = null; }, true);
+    document.addEventListener("click", suaraCatatDariKetuk);
+    document.addEventListener("focusin", function (e) {
+      var id = e && e.target && e.target.id;
+      suaraCatatKolom(id);
+      /* v1.9.0 — ketuk-gulir: badan ditandai keyboard-buka (tombol
+         nempel jadi statis — CSS). v1.9.1: mic selalu tampil
+         transparan, tidak lagi disembunyikan. v1.9.2: gulir kolom
+         yang difokuskan TIDAK lagi langsung + tengah — digulir
+         SEKALI, tertunda 300 ms, nearest (lihat
+         gulirKolomKeTampilan). Berlaku untuk SEMUA kolom ketik,
+         bukan hanya target suara (mis. Kode Promo, wa-nomor). */
+      if (e && e.target) tandaiKeyboardBuka(e.target);
+    });
+    document.addEventListener("focusout", function () {
+      tandaiKeyboardTutup();
+    });
+    /* v1.9.2 — keyboard naik/turun mengubah tinggi viewport
+       (adjustResize): gulir ulang kolom aktif sesudah viewport
+       stabil, lewat debounce yang sama (bukan gulir baru). Dijaga
+       typeof supaya aman bila window tanpa addEventListener
+       (harness uji DOM lama). */
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("resize", function () {
+        /* v2.0.3 — viewport berubah (keyboard naik/turun): bar bayar ikut
+           naik ke atas keyboard + ukur ulang nav. */
+        aturBarBayar();
+        var aktif = document.activeElement;
+        if (!aktif) return;
+        /* v2.0.2 — kolom bayar/promo: gulir Total ikut kelihatan,
+           bukan hanya kolomnya (gulirBayarKeTampilan). */
+        if (aktif.id === "bayar" || aktif.id === "kode-promo") gulirBayarKeTampilan();
+        else if (kolomBisaDiketik(aktif)) gulirKolomKeTampilan(aktif);
+      });
+    }
     el("btn-scan").addEventListener("click", function () { bukaScan("kasir"); });
     el("btn-tutup-scan").addEventListener("click", tutupScan);
     /* v1.7.7 — tombol lampu flash di modal scan */
     el("btn-flash").addEventListener("click", toggleFlash);
-    /* v1.7.7 — pilihan pembayaran Tunai / QRIS di kasir */
+    /* v1.7.7 — pilihan pembayaran Tunai / QRIS di kasir.
+       v2.0.5 — ditambah Transfer Bank (tiga pilihan, sama besar). */
     el("btn-metode-tunai").addEventListener("click", function () { pilihMetode("tunai"); });
     el("btn-metode-qris").addEventListener("click", function () { pilihMetode("qris"); });
+    el("btn-metode-transfer").addEventListener("click", function () { pilihMetode("transfer"); });
     /* v1.7.7 — gambar QRIS warung (Pengaturan > Pembayaran QRIS) */
     el("qris-file").addEventListener("change", function () { bacaQris(this.files && this.files[0]); this.value = ""; });
     el("btn-hapus-qris").addEventListener("click", hapusQris);
+    /* v2.0.5 — rekening bank warung (Pengaturan > Rekening Bank) */
+    el("btn-simpan-rekening").addEventListener("click", simpanRekeningDariForm);
+    el("btn-hapus-rekening").addEventListener("click", hapusRekening);
     /* v1.7.8 — potong gambar persegi (crop) */
     el("crop-viewport").addEventListener("pointerdown", cropMulaiSeret);
     el("crop-viewport").addEventListener("pointermove", cropGerakSeret);
@@ -3687,28 +5789,46 @@
     el("btn-kirim-wa").addEventListener("click", kirimStrukWa);
     /* v1.4 — cetak struk sesudah bayar (Bluetooth bila ada, bila tidak dialog print sistem) */
     el("btn-cetak-struk").addEventListener("click", cetakStrukTerakhir);
-    el("btn-tutup-struk").addEventListener("click", function () {
-      el("panel-struk").style.display = "none";
-      trxTerakhir = null;
-    });
-    el("diskon").addEventListener("input", function () { formatInputUang(this); renderKeranjang(); });
+    /* v2.0.2 — keluar struk: tombol Tutup di bawah + tombol ✕ di kepala
+       panel (selalu kelihatan) — keduanya lewat tutupStruk() yang sama. */
+    el("btn-tutup-struk").addEventListener("click", tutupStruk);
+    el("btn-tutup-struk-x").addEventListener("click", tutupStruk);
     el("bayar").addEventListener("input", function () { formatInputUang(this); renderKeranjang(); });
+    /* v2.0.2 — kolom Kode Promo di keranjang: cocok = potongan langsung
+       diterapkan (Total berkurang saat mengetik); tidak cocok = toast
+       "Kode promo tidak dikenal" saat kolom ditinggalkan (change),
+       supaya tidak berisik tiap ketikan. Nilai ditampilkan
+       ternormalisasi (huruf besar, tanpa spasi). */
+    el("kode-promo").addEventListener("input", function () {
+      terapkanKodePromo(false);
+      renderKeranjang();
+    });
+    el("kode-promo").addEventListener("change", function () {
+      this.value = L.normalisasiKodePromo(this.value);
+      terapkanKodePromo(true);
+      renderKeranjang();
+    });
     /* v1.6 — format ribuan di form produk (harga + modal) */
     el("f-harga").addEventListener("input", function () { formatInputUang(this); });
     el("f-hpp").addEventListener("input", function () { formatInputUang(this); });
-    /* v1.6 — keyboard tidak menutupi Kembalian + Simpan: sesudah fokus ke
-       kolom uang, gulir tombol Simpan ke tampilan (di atas keyboard). */
-    ["bayar", "diskon"].forEach(function (id) {
-      el(id).addEventListener("focus", function () {
-        setTimeout(function () {
-          var t = el("btn-simpan");
-          if (t && t.scrollIntoView) t.scrollIntoView({ block: "nearest" });
-        }, 300);
-      });
+    /* v2.0.2 — keyboard tidak menutupi kolom + Total + Kembalian:
+       sesudah fokus ke kolom bayar/promo, gulir kartu keranjang
+       supaya baris Total utuh kelihatan (gulirBayarKeTampilan,
+       debounce 300 ms; resize/keyboard naik memanggilnya juga). */
+    ["bayar", "kode-promo"].forEach(function (id) {
+      el(id).addEventListener("focus", function () { gulirBayarKeTampilan(); });
     });
     el("btn-simpan").addEventListener("click", simpanTransaksi);
+    /* v2.0.4 — tombol bar "Bayar" membuka halaman transaksi; tombol
+       "‹ Produk" di halaman transaksi kembali ke layar produk. */
+    el("btn-buka-transaksi").addEventListener("click", bukaTransaksi);
+    el("btn-kembali-produk").addEventListener("click", tutupTransaksi);
     el("btn-bersihkan").addEventListener("click", function () {
-      cart = []; el("diskon").value = ""; el("bayar").value = ""; renderKeranjang();
+      cart = [];
+      var kp = el("kode-promo");
+      if (kp) kp.value = "";
+      promoAktif = null;
+      el("bayar").value = ""; renderKeranjang(); renderGridKasir();   /* v2.0.4 — bersihkan ikut menghilangkan stepper di tile */
       /* v1.7.7 — keranjang dibersihkan = transaksi baru = kembali ke Tunai. */
       resetMetode();
     });
@@ -3761,13 +5881,22 @@
     el("btn-keluar-ya").addEventListener("click", jalankanKeluar);
     el("btn-keluar-batal").addEventListener("click", tutupModalKeluar);
     /* v1.7.3 — spanduk masa percobaan bisa diketuk: buka Pengaturan,
-       gulir ke kartu Lisensi, fokus ke kolom masukkan kode. */
+       halaman detail Lisensi, fokus ke kolom masukkan kode.
+       (v2.0.2 — Pengaturan gaya WhatsApp: kartu Lisensi kini di dalam
+       detail, jadi dibuka lewat bukaPengaturanDetail.) */
     el("trial-banner").addEventListener("click", function () {
       pindahTab("pengaturan");
-      var kartu = el("lisensi-kartu");
-      if (kartu && kartu.scrollIntoView) kartu.scrollIntoView();
+      bukaPengaturanDetail("lisensi");
       var kode = el("lisensi-kode");
       if (kode && kode.focus) kode.focus();
+    });
+    /* v2.0.2 — Pengaturan gaya WhatsApp: baris menu -> halaman detailnya;
+       tombol "‹ Pengaturan" di tiap detail -> kembali ke daftar. */
+    PENGATURAN_DETAIL.forEach(function (n) {
+      var baris = el("pengaturan-baris-" + n);
+      if (baris) baris.addEventListener("click", function () { bukaPengaturanDetail(n); });
+      var kembali = el("pengaturan-kembali-" + n);
+      if (kembali) kembali.addEventListener("click", tutupPengaturanDetail);
     });
     /* v1.4 — printer Bluetooth (Pengaturan > Printer) */
     el("btn-cari-printer").addEventListener("click", cariPrinter);
@@ -3776,6 +5905,8 @@
     /* v1.5 — layar sambutan (trial mulai hanya sesudah tombol diketuk) */
     el("btn-sambutan-trial").addEventListener("click", mulaiTrial);
     el("btn-sambutan-kode").addEventListener("click", function () { tampilkanLayarKunci(true); });
+    /* v1.9.0 — langganan bulanan: pilihan ketiga di layar sambutan. */
+    el("btn-sambutan-langganan").addEventListener("click", function () { bukaTautanLuar(tautanLangganan()); });
     el("btn-kunci-kembali").addEventListener("click", function () { sembunyikanLayarKunci(); terapkanLisensi(); });
     /* v1.5 — cadangan data + ekspor rekap CSV (Pengaturan > Cadangan Data) */
     el("btn-backup-buat").addEventListener("click", buatCadangan);
@@ -3825,6 +5956,58 @@
     for (var i = 0; i < radios.length; i++) {
       radios[i].addEventListener("change", function () { terapkanHuruf(this.value); });
     }
+    /* v2.0.2 — ukuran kolom produk: terapkan pilihan tersimpan
+       (bawaan Sedang sejak v2.0.4), lalu dengarkan perubahan (langsung berlaku). */
+    var ukuranTersimpan = "sedang";
+    try { ukuranTersimpan = localStorage.getItem(KEY_UKURAN_KOLOM) || "sedang"; } catch (e) {}
+    terapkanUkuranKolom(ukuranTersimpan);
+    var radioKolom = document.querySelectorAll('input[name="ukuran-kolom"]');
+    for (var i = 0; i < radioKolom.length; i++) {
+      radioKolom[i].addEventListener("change", function () { terapkanUkuranKolom(this.value); });
+    }
+    /* v2.0.2 — Pengaturan gaya WhatsApp: mulai dari daftar menu
+       (bukan detail); menormalkan tampilan walau HTML berubah. */
+    tutupPengaturanDetail();
+    /* v2.0.2 — kode promo: muat daftar tersimpan + tampilkan di
+       Pengaturan; tambah kode baru dari form. */
+    muatPromo();
+    renderPromo();
+    el("promo-diskon-baru").addEventListener("input", function () { formatInputUang(this); });
+    el("btn-promo-tambah").addEventListener("click", function () {
+      var kodeInp = el("promo-kode-baru");
+      var diskonInp = el("promo-diskon-baru");
+      var hasil = L.tambahPromo(daftarPromo, kodeInp ? kodeInp.value : "", diskonInp ? L.bacaUang(diskonInp.value) : 0);
+      if (!hasil.ok) { toast(hasil.pesan); return; }
+      daftarPromo = hasil.daftar;
+      simpanPromo();
+      renderPromo();
+      if (kodeInp) kodeInp.value = "";
+      if (diskonInp) diskonInp.value = "";
+      toast(hasil.pesan);
+    });
+    /* v1.9.3 — nama warung: ketik langsung tersimpan + tampil di header */
+    el("warung-nama").addEventListener("input", function () {
+      warungNama = this.value;
+      simpanWarung();
+      terapkanWarung();
+    });
+    el("btn-ganti-logo").addEventListener("click", function () { el("logo-file").click(); });
+    el("logo-file").addEventListener("change", function () {
+      bacaLogo(this.files && this.files[0]);
+      this.value = "";
+    });
+    el("btn-hapus-logo").addEventListener("click", hapusLogo);
+    /* v1.9.3 — kontrol mic: tampil/sembunyi + transparansi */
+    el("mic-tampil").addEventListener("change", function () {
+      micTampil = !!this.checked;
+      simpanMic();
+      terapkanMic();
+    });
+    el("mic-opacity").addEventListener("change", function () {
+      if (MIC_OPACITY_KELAS[this.value]) micOpacity = this.value;
+      simpanMic();
+      terapkanMic();
+    });
     /* haptic: getar halus tiap ketukan tombol (bukan tiap render) */
     document.addEventListener("click", function (e) {
       if (e.target && e.target.closest && e.target.closest("button")) getar();
@@ -3832,6 +6015,8 @@
     isiForm(null);
     renderKasir();
     pindahTab("kasir");
+    /* v1.9.0 — ambil tautan listing langganan dari /versi (sekali per buka aplikasi). */
+    muatTautanLangganan();
   });
 
 })(typeof window !== "undefined" ? window : this);
