@@ -1,4 +1,14 @@
-/* KasirKu v2.0.8 — logika kasir toko lokal (web standar murni).
+/* KasirKu v2.0.9 — logika kasir toko lokal (web standar murni).
+   v2.0.9 (30 Nov 2026, perintah ARIFIN: struk layar penuh + menu
+   desktop mewah, disetujui "Oke mantap semoga hasilnya kayak gini ya"):
+   STRUK LAYAR PENUH — panel struk menjadi overlay layar penuh (tidak
+   ada grid di belakangnya); struk HANYA tertutup lewat Cetak (sesudah
+   print berhasil) atau tombol Tutup — tombol kembali dan pindah tab
+   TIDAK lagi menutup struk (membalik perilaku v2.0.2); WA tidak
+   menutup struk; mic mengambang disembunyikan selama struk terbuka.
+   REL MENU DESKTOP (hanya >= 900px, BERSYARAT — bila hasil akhirnya
+   tidak bagus, rel dicabut): rel tipis hijau zamrud + garis emas tipis
+   untuk menu aktif; layar transaksi penuh; nav bawah tetap di HP.
    v2.0.8 (30 Nov 2026, laporan ARIFIN: tombol ✕ di struk menutupi grid):
    TOMBOL ✕ STRUK DIHAPUS — penutup struk kini hanya tombol "Tutup" di
    bawah panel + tombol kembali + tab Kasir (jalur itu sudah ada sejak
@@ -1629,7 +1639,7 @@
      TANPA ?auth=, TANPA secret (secret TIDAK PERNAH masuk aplikasi).
      Mengembalikan Promise berisi isi node {versi, vc, tautan} atau
      null bila node tidak ada / fetch gagal / tidak ada internet. */
-  var VERSI_KODE = 44;   /* HARUS sama dengan versionCode AndroidManifest */
+  var VERSI_KODE = 45;   /* HARUS sama dengan versionCode AndroidManifest */
   var LINK_UPDATE = "https://lynk.id/immangarif/4dvo1rqp7r3v"; /* listing gratis */
   var KEY_UPDATE_TERAKHIR = "kasirku_update_terakhir_v1"; /* tanggal YYYY-MM-DD terakhir dialog tampil */
   function bacaInfoVersi(dbUrl, fetchFn) {
@@ -2669,6 +2679,11 @@
       var nav = document.querySelector ? document.querySelector("nav") : null;
       var tinggi = nav && nav.offsetHeight ? nav.offsetHeight : 0;
       if (tinggi > 0) bar.style.bottom = tinggi + "px";
+      /* v2.0.9 — layar lebar: nav disembunyikan oleh CSS rel menu desktop
+         (display none -> offsetHeight 0) — inline bottom HARUS
+         dibersihkan supaya aturan CSS "#bar-bayar { bottom: 0; }" yang
+         berlaku. */
+      else bar.style.bottom = "";
     } catch (e) {}
   }
   /* v2.0.1 (koreksi ARIFIN 30 Nov 2026, gambar referensi): mic TIDAK
@@ -3089,11 +3104,12 @@
     /* v1.8.6 — pindah tab: lupakan kolom suara terakhir, supaya mic
        mengambang memakai kolom utama tab baru (bukan kolom tab lama). */
     suaraKolomTerakhir = null;
-    /* v2.0.2 — pindah tab menutup panel struk (jalan keluar cadangan
-       dari struk; bila panel terbuka, tutup lewat tutupStruk() supaya
-       kasir kembali bersih). */
-    var ps = el("panel-struk");
-    if (ps && ps.style.display === "block") tutupStruk();
+    /* v2.0.9 — pindah tab TIDAK lagi menutup panel struk (perintah
+       ARIFIN 30 Nov 23:19: struk baru tertutup sesudah print atau tombol
+       Tutup — membalik perilaku v2.0.2). Selama struk layar penuh
+       terbuka, nav/rel tertutup overlay sehingga pindah tab tidak bisa
+       diketuk; satu-satunya pengecualian adalah jalan memutar Bluetooth
+       di cetakPilihBluetooth (menutup struk dulu secara eksplisit). */
     /* v2.0.4 — pindah tab menutup halaman transaksi (keranjang tetap
        utuh, hanya tampilannya yang kembali ke layar produk). */
     if (transaksiTerbuka) tutupTransaksi();
@@ -3106,6 +3122,9 @@
       if (s) s.classList.toggle("aktif", t === nama);
       var n = el("nav-" + t);
       if (n) n.classList.toggle("aktif", t === nama);
+      /* v2.0.9 — rel menu desktop ikut menandai menu aktif (garis emas). */
+      var r = el("rel-" + t);
+      if (r) r.classList.toggle("aktif", t === nama);
     });
     if (nama === "kasir") renderGridKasir();
     if (nama === "produk") renderProduk();
@@ -3254,10 +3273,12 @@
     return "kasir";
   }
   function tanganiTombolKembali() {
-    /* v2.0.2 — panel struk terbuka: tombol kembali menutupnya dulu
-       (jalan keluar cadangan; bukan dialog keluar aplikasi). */
-    var ps = el("panel-struk");
-    if (ps && ps.style.display === "block") { tutupStruk(); return; }
+    /* v2.0.9 — struk layar penuh TIDAK ditutup tombol kembali (perintah
+       ARIFIN 30 Nov 23:19: struk baru tertutup sesudah print atau tombol
+       Tutup). Bila dialog cetak sedang terbuka, kembali menutup dialog
+       itu dulu (lewat putusan "tutup-modal" di bawah); bila tidak ada
+       dialog, kembali jatuh ke putusan biasa (ke-kasir / tanya-keluar)
+       dan struk TETAP terbuka. */
     /* v2.0.4 — halaman transaksi terbuka: tombol kembali menutupnya
        dulu (kembali ke layar produk, keranjang utuh — bukan dialog
        keluar aplikasi). */
@@ -3899,14 +3920,22 @@
     if (daftar.length > 3) teks += " dan " + (daftar.length - 3) + " lagi";
     return teks + " — segera restok!";
   }
-  /* v2.0.2 — tutup panel struk (bug ARIFIN 30 Nov: ia terjebak, tombol
-     Tutup di bawah lipatan). SATU jalan keluar dipakai semua jalur:
-     tombol Tutup, tab Kasir, tombol kembali. Sesudah ditutup
+  /* v2.0.9 — tutup panel struk (STRUK LAYAR PENUH). Penutup struk
+     HANYA: tombol Tutup, Cetak (sesudah print berhasil). Tombol
+     kembali + pindah tab TIDAK lagi menutup struk (perintah ARIFIN
+     30 Nov 23:19: "ketika sudah di-print atau saya tekan tombol Tutup
+     baru tutup" — membalik perilaku v2.0.2). Mic dikembalikan lewat
+     terapkanMic() (sesuai pengaturan tampil/sembunyi). Sesudah ditutup
      kasir kembali ke tampilan awal yang bersih: keranjang kosong +
      sembunyi, kolom bayar direset. */
   function tutupStruk() {
     var p = el("panel-struk");
-    if (p) p.style.display = "none";
+    if (p) {
+      p.style.display = "none";
+      if (p.classList) p.classList.remove("struk-penuh");
+    }
+    if (document.body && document.body.classList) document.body.classList.remove("struk-terbuka");
+    terapkanMic();   /* v2.0.9 — mic kembali sesudah struk tertutup */
     var w = el("struk-stok-menipis");
     if (w) w.style.display = "none";   /* v2.0.4 — peringatan ikut hilang */
     var t = el("tab-kasir");
@@ -3940,9 +3969,19 @@
       w.style.display = teks ? "" : "none";
     }
     el("panel-struk").style.display = "block";
+    /* v2.0.9 — STRUK LAYAR PENUH: panel menjadi overlay layar penuh
+       (kelas struk-penuh); mic mengambang DISEMBUNYIKAN selama struk
+       terbuka (pernah menutupi teks struk) — inline display none +
+       kelas body (CSS !important) supaya tidak ada jalur yang
+       mengembalikannya sebelum struk tertutup. */
+    var p2 = el("panel-struk");
+    if (p2 && p2.classList) p2.classList.add("struk-penuh");
+    if (document.body && document.body.classList) document.body.classList.add("struk-terbuka");
+    var m = el("mic-mengambang");
+    if (m) m.style.display = "none";
     /* v2.0.2 — panel digulir dari atas (kepala kelihatan dulu);
-       grid menciut ke strip supaya panel dapat ruang; mic menjauh
-       dari tombol struk. */
+       mic menjauh dari tombol struk (kini mic disembunyikan — panggilan
+       ini menjadi tanpa-op bila mic display none). */
     var p = el("panel-struk");
     if (p) p.scrollTop = 0;
     var t = el("tab-kasir");
@@ -4964,13 +5003,29 @@
     var tugas = cetakPilihTugas; tutupDialogPilihCetak();
     if (!tugas) return;
     if (tugas.jenis === "label") cetakLabelPdf(tugas);
-    else cetakSistem(tugas.teks);
+    else {
+      cetakSistem(tugas.teks);
+      /* v2.0.9 — struk layar penuh tertutup sesudah print DIPERINTAHKAN
+         (tugas diserahkan ke dialog print sistem: "Simpan sebagai PDF"
+         / printer). Tugas print sudah di tangan sistem; struk tidak
+         perlu menunggu dialog itu selesai. */
+      var ps = el("panel-struk");
+      if (ps && ps.style.display === "block") tutupStruk();
+    }
   }
   function cetakPilihBluetooth() {
     var tugas = cetakPilihTugas; tutupDialogPilihCetak();
     if (!tugas) return;
     if (!printerAda() || !printerTersimpan || !printerTersimpan.mac || !statusPrinterNative().terhubung) {
       toast("Hubungkan printer dulu");
+      /* v2.0.9 — PENGECUALIAN dari "struk hanya tertutup via Cetak /
+         Tutup": pengguna memilih cetak Bluetooth tanpa printer
+         terhubung, jadi harus ke Pengaturan > Printer — struk ditutup
+         dulu secara eksplisit supaya layar Pengaturan kelihatan
+         (struk bisa dicetak ulang dari Riwayat sesudah printer
+         terhubung). */
+      var ps = el("panel-struk");
+      if (ps && ps.style.display === "block") tutupStruk();
       pindahTab("pengaturan");
       /* v2.0.2 — Pengaturan gaya WhatsApp: buka halaman detail Printer
          (bukan gulir ke kartu yang kini tersembunyi di dalam detail). */
@@ -4987,7 +5042,16 @@
         hasil = PrinterBridge.printBase64(L.escposBase64(tugas.teks));
       }
     } catch (e) { hasil = "GAGAL"; }
-    if (hasil === "OK") toast(tugas.jenis === "label" ? "Label tercetak via Bluetooth" : "Struk tercetak via Bluetooth");
+    if (hasil === "OK") {
+      toast(tugas.jenis === "label" ? "Label tercetak via Bluetooth" : "Struk tercetak via Bluetooth");
+      /* v2.0.9 — print Bluetooth BERHASIL (OK) -> struk layar penuh
+         tertutup. Bila gagal, struk TETAP terbuka (bisa coba lagi /
+         Tutup). */
+      if (tugas.jenis === "struk") {
+        var ps2 = el("panel-struk");
+        if (ps2 && ps2.style.display === "block") tutupStruk();
+      }
+    }
     else toast("Printer Bluetooth tidak bisa dipakai — periksa printer lalu coba lagi");
   }
   function cetakStrukTerakhir() {
@@ -5024,6 +5088,10 @@
       perbaruiStatusPrinter();
     } else if (ev.tipe === "tercetak") {
       toast("Struk tercetak via Bluetooth");
+      /* v2.0.9 — cadangan: bila printBase64 tidak mengembalikan "OK"
+         tetapi native melaporkan tercetak, struk tetap ditutup. */
+      var ps = el("panel-struk");
+      if (ps && ps.style.display === "block") tutupStruk();
     } else if (ev.tipe === "gagal-cetak") {
       toast("Printer Bluetooth tidak bisa mencetak — periksa printer lalu coba lagi");
       perbaruiStatusPrinter();
@@ -5708,8 +5776,15 @@
     terapkanMic();
     ["kasir", "produk", "riwayat", "laporan", "kasbon"].forEach(function (t) {
       el("nav-" + t).addEventListener("click", function () { pindahTab(t); });
+      /* v2.0.9 — rel menu desktop (>= 900px) memanggil pindahTab yang
+         sama seperti nav bawah. */
+      var r = el("rel-" + t);
+      if (r) r.addEventListener("click", function () { pindahTab(t); });
     });
     el("btn-pengaturan").addEventListener("click", function () { pindahTab("pengaturan"); });
+    /* v2.0.9 — rel Pengaturan, seperti roda gigi di kepala. */
+    var rp = el("rel-pengaturan");
+    if (rp) rp.addEventListener("click", function () { pindahTab("pengaturan"); });
     /* v2.0.0 — cari produk kini di tab Kasir (grid satu layar). */
     el("cari-kasir").addEventListener("input", function () {
       gridCari = this.value;
@@ -5830,7 +5905,8 @@
     el("btn-cetak-struk").addEventListener("click", cetakStrukTerakhir);
     /* v2.0.2 — keluar struk: tombol Tutup di bawah panel lewat
        tutupStruk() yang sama. v2.0.8 — tombol ✕ di kepala panel
-       DIHAPUS; tombol kembali + tab Kasir tetap menutup struk. */
+       DIHAPUS. v2.0.9 — tombol kembali + pindah tab TIDAK lagi
+       menutup struk (hanya Cetak sesudah print + Tutup). */
     el("btn-tutup-struk").addEventListener("click", tutupStruk);
     el("bayar").addEventListener("input", function () { formatInputUang(this); renderKeranjang(); });
     /* v2.0.2 — kolom Kode Promo di keranjang: cocok = potongan langsung

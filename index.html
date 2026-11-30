@@ -366,14 +366,26 @@
      panel struk (di bawah kepala panel, di atas teks struk) — merah muda,
      teks singkat nama + sisa stok, satu baris (elipsis bila panjang). */
   .struk-stok-menipis { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 8px; margin: 6px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  /* v2.0.2 — panel struk BISA DIGULIR di dalam tab (bug ARIFIN 30 Nov:
-     tombol Tutup di bawah lipatan, ia terjebak di struk): panel mengembang
-     + gulir sendiri sampai Tutup; kepala panel menempel di atas (sticky);
-     saat struk terbuka grid menciut ke strip 120px supaya panel dapat
-     ruang. v2.0.8 — tombol ✕ di kepala panel DIHAPUS (menutupi grid di
-     belakangnya); satu-satunya penutup di panel adalah tombol Tutup. */
+  /* v2.0.9 — STRUK LAYAR PENUH (perintah ARIFIN 30 Nov 23:18-23:19:
+     struk mengambang menutupi grid sehingga produk dan struk saling
+     menghalangi, tidak kelihatan jelas): panel struk menjadi overlay
+     layar penuh (fixed, inset 0, z-index 45 — di atas header/nav/bar
+     bayar/mic) sehingga TIDAK ADA grid yang kelihatan di belakangnya;
+     isi menggulir di dalam panel, bar aksi (WA/Cetak/Tutup) menempel
+     di bawah (sticky) supaya Tutup SELALU terjangkau tanpa gulir.
+     Aturan v2.0.2 (grid menciut ke strip 120px saat struk terbuka)
+     DIHAPUS — tidak lagi relevan. v2.0.8 — tombol ✕ di kepala panel
+     sudah DIHAPUS; penutup struk hanya Cetak (sesudah print berhasil)
+     + tombol Tutup. */
   #panel-struk { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
-  #tab-kasir.ada-struk #grid-kasir { flex: 0 0 120px; }
+  #panel-struk.struk-penuh { position: fixed; inset: 0; z-index: 45; margin: 0; border-radius: 0; box-shadow: none; background: #fff; padding: 12px 12px 0; overflow-y: auto; }
+  #panel-struk.struk-penuh .struk-kepala { background: #fff; }
+  .struk-aksi { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--garis); margin: 10px -12px 0; padding: 10px 12px calc(14px + env(safe-area-inset-bottom, 0px)); }
+  /* v2.0.9 — mic SEMBUNYI selama struk layar penuh terbuka (mic pernah
+     menutupi teks struk, mis. ujung "Rp42.00…" — perilaku lama v2.0.0);
+     mic kembali sesudah struk tertutup (tutupStruk memanggil
+     terapkanMic). */
+  body.struk-terbuka #mic-mengambang { display: none !important; }
   .struk-kepala { position: sticky; top: 0; z-index: 2; background: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 4px; }
   .struk-kepala h2 { margin: 0; }
   .pengaturan-opsi label { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--teks); margin: 0; padding: 12px 4px; border-bottom: 1px solid var(--garis); cursor: pointer; }
@@ -490,6 +502,30 @@
     /* v2.0.3 — bar bayar selebar konten tablet (main 960px). */
     .bar-bayar-dalam { max-width: 960px; }
   }
+  /* v2.0.9 — REL MENU DESKTOP MEWAH (hanya layar lebar >= 900px;
+     BERSYARAT — bila hasil akhirnya tidak bagus, rel DICABUT dan
+     tampilan kembali seperti sekarang, lihat laporan v2.0.9).
+     Rel tipis 72px di kiri: gradien hijau zamrud gelap, ikon + label
+     kecil; menu aktif HANYA garis emas tipis + latar sedikit lebih
+     terang (tanpa lencana "ANDA DI SINI", tanpa sapuan emas, tanpa
+     label "Menu aktif" — vonis ARIFIN "terlalu memaksa" atas sampel
+     pertama). Layar transaksi (Kasir) PENUH — produk + keranjang
+     gabung mengisi layar; judul "Kasir — Transaksi" bergaris bawah
+     emas tipis 1px. Di layar sempit (< 900px) TIDAK ADA perubahan:
+     nav bawah tetap persis seperti sekarang. */
+  #rel-menu { display: none; }
+  .judul-desktop { display: none; }
+  @media screen and (min-width: 900px) {
+    body { padding-left: 72px; padding-bottom: 12px; }
+    nav { display: none; }
+    #bar-bayar { bottom: 0; }
+    #rel-menu { display: flex; position: fixed; left: 0; top: 0; bottom: 0; width: 72px; z-index: 30; flex-direction: column; align-items: stretch; background: linear-gradient(180deg, #0B3D36 0%, #0E5A4A 100%); padding: 10px 0; }
+    #rel-menu .rel-merek { width: 36px; height: 36px; margin: 0 auto 10px; border-radius: 10px; background: rgba(212,175,55,.16); border: 1px solid rgba(212,175,55,.45); color: #D4AF37; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    #rel-menu button { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none; border-left: 2px solid transparent; color: #CFE3DC; font-size: 10px; padding: 9px 2px; cursor: pointer; font: inherit; }
+    #rel-menu button svg { width: 18px; height: 18px; }
+    #rel-menu button.aktif { background: rgba(255,255,255,.07); border-left-color: #D4AF37; color: #fff; font-weight: 700; }
+    .judul-desktop { display: block; font-size: 20px; margin: 4px 2px 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(212,175,55,.55); }
+  }
   @media print {
     body * { visibility: hidden; }
     #area-cetak, #area-cetak * { visibility: visible; }
@@ -522,6 +558,8 @@
 <main>
   <section id="tab-kasir" class="tab aktif">
     <div id="layar-produk">
+    <!-- v2.0.9 — judul layar transaksi (hanya layar lebar >= 900px). -->
+    <h2 class="judul-desktop">Kasir — Transaksi</h2>
     <div class="baris-cari-kasir">
       <button id="btn-scan" class="btn btn-utama btn-scan-besar">📷 Scan Barcode</button>
       <input id="cari-kasir" type="search" placeholder="Cari produk..." autocomplete="off" aria-label="Cari produk">
@@ -555,13 +593,19 @@
            tile produk sama sekali, tidak menghalangi Tutup. Tampil hanya
            bila ada produk yang baru dijual dan stoknya kini <= batas
            menipis (atau habis); teks singkat: nama + sisa stok. -->
+      <!-- v2.0.9 — struk layar penuh: isi menggulir, bar aksi menempel di
+           bawah (sticky) supaya Tutup selalu terjangkau. -->
+      <div class="struk-isi">
       <div id="struk-stok-menipis" class="struk-stok-menipis" style="display:none"></div>
       <div class="struk-teks" id="struk-teks"></div>
       <label for="wa-nomor">Nomor WA pelanggan (opsional — kosong = pilih kontak sendiri di WA)</label>
       <input id="wa-nomor" type="tel" inputmode="tel" placeholder="cth: 082353013214">
+      </div>
+      <div class="struk-aksi">
       <button id="btn-kirim-wa" class="btn btn-utama">💬 Kirim Struk via WA</button>
       <button id="btn-cetak-struk" class="btn btn-garis">🖨️ Cetak Struk</button>
       <button id="btn-tutup-struk" class="btn btn-garis">Tutup</button>
+      </div>
     </div>
     </div>
     <!-- v2.0.4 — HALAMAN TRANSAKSI LAYAR PENUH (perintah ARIFIN 30 Nov 2026,
@@ -948,6 +992,19 @@
   </section>
 </main>
 
+<!-- v2.0.9 — REL MENU DESKTOP MEWAH (hanya layar lebar >= 900px;
+     BERSYARAT — bila hasil akhirnya tidak bagus, rel ini DICABUT).
+     Ikon garis tipis (SVG) + label kecil; menu aktif hanya garis emas
+     tipis + latar sedikit lebih terang. -->
+<div id="rel-menu" role="navigation" aria-label="Menu KasirKu">
+  <div class="rel-merek" aria-hidden="true">K</div>
+  <button type="button" id="rel-kasir" class="aktif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h10v18l-1.7-1.2L13.6 21l-1.6-1.2L10.4 21l-1.7-1.2L7 21z"/><path d="M9.5 8h5M9.5 12h5"/></svg><span>Kasir</span></button>
+  <button type="button" id="rel-produk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg><span>Produk</span></button>
+  <button type="button" id="rel-riwayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Riwayat</span></button>
+  <button type="button" id="rel-laporan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-6M11 20V6M17 20v-9"/><path d="M3 20h18"/></svg><span>Laporan</span></button>
+  <button type="button" id="rel-kasbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6"/></svg><span>Kasbon</span></button>
+  <button type="button" id="rel-pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 12h3M13 12h7M4 17h11M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>Atur</span></button>
+</div>
 <nav>
   <button id="nav-kasir" class="aktif"><span class="ikon">🧾</span>Kasir</button>
   <button id="nav-produk"><span class="ikon">📦</span>Produk</button>
