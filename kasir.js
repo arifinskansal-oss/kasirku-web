@@ -1,4 +1,20 @@
-/* KasirKu v2.0.5 — logika kasir toko lokal (web standar murni).
+/* KasirKu v2.0.7 — logika kasir toko lokal (web standar murni).
+   v2.0.7 (30 Nov 2026, laporan ARIFIN: ketuk "0,5 Liter" tidak masuk keranjang):
+   PANEL JUMLAH — tombol cepat kini LANGSUNG menambah ke keranjang (dulu
+   hanya mengisi kotak jumlah, produk baru masuk bila ketuk "Masukkan ke
+   Keranjang"); tombol cepat Liter kini 1 dan 2 Liter saja (0,5 Liter
+   dihapus atas permintaan ARIFIN); ketik "0,5" di kotak jumlah kini
+   tetap terbaca 0,5 (koma Indonesia dinormalisasi jadi titik sebelum
+   diurai). Satuan lain tidak berubah (Kg 0.25/0.5/1, mili/Gram
+   100/250/500, Pcs 1/2/5). Tidak ada perubahan produk, harga, atau
+   satuan apa pun.
+   v2.0.6 (30 Nov 2026, laporan ARIFIN: tile contoh di HP masih kotak):
+   FOTO CONTOH UNTUK DATA LAMA — produk contoh yang tersimpan di HP
+   sebelum v2.0.5 tidak punya foto, jadi tile tetap tampil 📦 walau
+   foto sudah ada di aplikasi. migrasikanProduk() kini mengisi foto
+   contoh (id p1–p7) yang masih kosong saat data dimuat; foto buatan
+   pengguna tidak pernah ditimpa, produk asli (Beras, Oreo) tetap
+   tanpa foto. Tidak ada perubahan fitur lain dari v2.0.5.
    v2.0.5 (30 Nov 2026, perintah ARIFIN): (1) GULIR PENGATURAN — kembali
    dari halaman detail tidak lagi lompat ke atas (posisi gulir daftar
    disimpan + dipulihkan); (2) RIWAYAT + LAPORAN MODEL PENGATURAN —
@@ -543,11 +559,12 @@
     return 1;
   }
 
-  /* Tombol cepat jumlah: Liter -> 1/2, 1, 2 ; mili -> 100, 250, 500 ;
+  /* Tombol cepat jumlah (v2.0.7: Liter 0,5 dihapus atas permintaan
+     ARIFIN): Liter -> 1, 2 ; mili -> 100, 250, 500 ;
      Kg -> 1/4, 1/2, 1 ; Gram -> 100, 250, 500. */
   function jumlahCepat(p) {
     var s = satuanLabel(p);
-    if (s === "Liter") return [0.5, 1, 2];
+    if (s === "Liter") return [1, 2];
     if (s === "mili") return [100, 250, 500];
     if (s === "Kg") return [0.25, 0.5, 1];
     if (s === "Gram") return [100, 250, 500];
@@ -1608,7 +1625,7 @@
      TANPA ?auth=, TANPA secret (secret TIDAK PERNAH masuk aplikasi).
      Mengembalikan Promise berisi isi node {versi, vc, tautan} atau
      null bila node tidak ada / fetch gagal / tidak ada internet. */
-  var VERSI_KODE = 41;   /* HARUS sama dengan versionCode AndroidManifest */
+  var VERSI_KODE = 43;   /* HARUS sama dengan versionCode AndroidManifest */
   var LINK_UPDATE = "https://lynk.id/immangarif/4dvo1rqp7r3v"; /* listing gratis */
   var KEY_UPDATE_TERAKHIR = "kasirku_update_terakhir_v1"; /* tanggal YYYY-MM-DD terakhir dialog tampil */
   function bacaInfoVersi(dbUrl, fetchFn) {
@@ -3534,9 +3551,16 @@
     el("jml-cepat").innerHTML = html;
     var chips = el("jml-cepat").querySelectorAll(".chip");
     for (var i = 0; i < chips.length; i++) {
+      /* v2.0.7 — ketuk chip LANGSUNG menambah ke keranjang (dulu hanya
+         mengisi kotak, produk baru masuk bila ketuk "Masukkan ke
+         Keranjang" — laporan ARIFIN: ketuk "0,5 Liter" tidak ada
+         hasilnya). Toast sama seperti masukkanJumlah(). */
       pasangKetuk(chips[i], function () {
-        el("jml-input").value = this.getAttribute("data-v");
-        el("jml-input").focus();
+        var q = angka(this.getAttribute("data-v"), 0);
+        if (!(q > 0)) return;
+        tambahKeKeranjang(p.id, q);
+        toast(p.nama + " " + L.formatQty(q) + " " + L.satuanLabel(p) + " masuk keranjang");
+        tutupPanelJumlah();
       });
     }
     el("panel-jumlah").style.display = "block";
@@ -3550,7 +3574,10 @@
   function masukkanJumlah() {
     var p = produkById(panelProdukId);
     if (!p) { tutupPanelJumlah(); return; }
-    var q = angka(el("jml-input").value, 0);
+    /* v2.0.7 — normalisasi koma Indonesia: ketik "0,5" tetap terbaca
+       0,5 (angka() memakai parseFloat mentah: "0,5" terbaca 0). Pola
+       sama seperti ubahQtyKeranjang. */
+    var q = angka(String(el("jml-input").value || "").replace(",", "."), 0);
     if (!(q > 0)) { toast("Isi jumlahnya dulu"); return; }
     tambahKeKeranjang(p.id, q);
     toast(p.nama + " " + L.formatQty(q) + " " + L.satuanLabel(p) + " masuk keranjang");

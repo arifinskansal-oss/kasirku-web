@@ -170,6 +170,15 @@
   .chip { flex: 1; padding: 9px 4px; font-size: 15px; font-weight: 700; border-radius: 10px; border: 1px solid #D1D5DB; background: #E5E7EB; color: #374151; cursor: pointer; }
   .chip:active { background: var(--hijau); color: #fff; }
   .chip-aktif { background: var(--hijau); color: #fff; border-color: var(--hijau); }
+  /* v2.0.7 — chip jumlah di panel-jumlah: huruf 16px (sama seperti teks
+     isi tab Kasir; laporan ARIFIN: huruf chip di web terlihat kecil) +
+     padding horizontal 8px supaya label tidak menempel tepi; baris
+     boleh membungkus dan chip boleh mengecil (min-width: 0) supaya
+     tidak ada chip yang terdorong keluar layar bila huruf sistem HP
+     diperbesar. Hanya panel jumlah — chip kategori + metode bayar
+     tidak berubah. */
+  #jml-cepat { flex-wrap: wrap; }
+  #jml-cepat .chip { flex: 1 1 0; min-width: 0; font-size: 16px; padding: 10px 8px; }
   /* v2.0.1 — tombol metode bayar di keranjang (Tunai/QRIS): yang tidak
      aktif garis tepi pucat + latar mint sangat pucat, seperti di gambar
      referensi ARIFIN 30 Nov 2026; yang aktif teal penuh (chip-aktif). */
@@ -531,7 +540,7 @@
       <h2 id="jml-nama">Produk</h2>
       <div class="jml-harga" id="jml-harga">Rp0</div>
       <label for="jml-input">Jumlah yang dibeli</label>
-      <input id="jml-input" type="number" min="0" step="any" inputmode="decimal" placeholder="Jumlah">
+      <input id="jml-input" type="text" inputmode="decimal" placeholder="Jumlah">
       <div class="chip-baris" id="jml-cepat"></div>
       <button id="btn-jml-masuk" class="btn btn-utama">Masukkan ke Keranjang</button>
       <button id="btn-jml-batal" class="btn btn-garis">Batal</button>
