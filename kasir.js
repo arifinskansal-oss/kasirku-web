@@ -586,6 +586,10 @@
      (field `barcode`) diubah jadi array `barcodes` berisi satu barcode.
      Tidak ada data yang dihapus. */
   function migrasikanProduk(products) {
+    /* v2.0.6: peta foto contoh — data lama (sebelum v2.0.5) tersimpan tanpa
+       foto; produk contoh (id p1–p7) diisi fotonya otomatis di bawah. */
+    var fotoContoh = {};
+    produkContoh().forEach(function (x) { fotoContoh[x.id] = x.foto; });
     return (products || []).map(function (p) {
       var c = {}; for (var k in p) c[k] = p[k];
       if (!c.satuan) c.satuan = "Pcs";
@@ -595,6 +599,10 @@
       if (c.hpp === undefined || c.hpp === null || c.hpp === "") c.hpp = 0;
       /* v1.4: foto produk — dipertahankan bila ada, null bila belum ada */
       if (c.foto === undefined) c.foto = null;
+      /* v2.0.6: foto contoh yang hilang diisi ulang — hanya bila produk ini
+         memang produk contoh (id p1–p7) dan belum punya foto; foto buatan
+         pengguna tidak pernah ditimpa. */
+      if (!c.foto && fotoContoh[c.id]) c.foto = fotoContoh[c.id];
       /* v1.3: barcode tunggal -> array barcodes (satu produk boleh banyak barcode) */
       if (!c.barcodes || !c.barcodes.length) {
         c.barcodes = c.barcode ? [String(c.barcode).trim()] : [];
