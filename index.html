@@ -234,7 +234,11 @@
   #tab-kasir.ukuran-kecil .grid-pilih { grid-template-columns: repeat(3, 1fr); }
   #tab-kasir.ukuran-kecil .grid-judul { display: none; }
   #tab-kasir.ukuran-kecil .tile { padding: 6px; border-radius: 10px; contain-intrinsic-size: 118px; }
-  #tab-kasir.ukuran-kecil .tile-nama { font-size: 13px; }
+  #tab-kasir.ukuran-kecil .tile-nama { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; }
+  /* v2.0.6 — nama boleh 2 baris di Kecil (laporan ARIFIN: nama produk
+     tidak kelihatan utuh di aplikasi — "Minyak Goreng 2L" dan "Minyak
+     Goreng Curah" sama-sama terpotong jadi "Minyak Goren..." 1 baris);
+     hanya foto yang mengecil, baris teks tetap flex:none. */
   #tab-kasir.ukuran-kecil .tile-harga { font-size: 13px; }
   #tab-kasir.ukuran-kecil .tile-harga-baris { min-height: 26px; }
   #tab-kasir.ukuran-kecil .tile-stok { font-size: 11px; }
